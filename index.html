@@ -112,19 +112,20 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pct=v=>v==null?'sem resposta':Math.round(v)+'%';
 const hoje=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const br=d=>(d||'').split('-').reverse().join('/');
-const vazio=()=>({id:'av'+Date.now(),regiao:'',sala:'',data:hoje(),funcao:'',respondente:'',r:{}});
+const vazio=()=>({id:'av'+Date.now(),salaId:'',regiao:'',sala:'',data:hoje(),funcao:'',respondente:'',r:{}});
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const nome=a=>[a.sala,a.regiao].filter(Boolean).join(', ')||'Avaliação sem identificação';
+const nome=a=>a.sala||'Avaliação sem identificação';
+const SALA=id=>INS.salas.find(x=>x.id===id);
 
 function exemplo(){
-  const a=vazio();Object.assign(a,{id:'exemplo',regiao:'Região Norte',sala:'Sala de Situação regional',funcao:'Monitor(a) do PET-Saúde',respondente:'Coordenação e residentes juntos',exemplo:true});
+  const a=vazio();Object.assign(a,{id:'exemplo',salaId:'SDS-NORTE',regiao:'Região Norte',sala:'Sala de Situação da Região Norte',funcao:'Monitor(a) do PET-Saúde',respondente:'Coordenação e residentes juntos',exemplo:true});
   const av=[[3,3,2,2,2],[3,2,2,1,1],[2,1,1,2,2],[3,2,1,2,0],[2,2,1,0,1],[1,1,0,1,0]],eq=[[3,3,3,3,2],[3,3,2,2,2],[3,2,2,2,2],[3,3,2,2,1],[3,2,2,1,1],[2,2,1,1,1]];
   DIM.forEach((d,i)=>d.itens.forEach((_,j)=>{a.r[`${i}.${j}`]={a:av[i][j],e:eq[i][j],v:av[i][j]>=2?0:av[i][j]===1?1:2}}));return a}
-let lista=store.get('sds-avaliacoes-v2',null);if(!lista){lista=[exemplo()];store.set('sds-avaliacoes-v2',lista)}
-let atual=store.get('sds-rascunho-v2',null)||JSON.parse(JSON.stringify(lista[0]));
+let lista=store.get('sds-avaliacoes-v3',null);if(!lista){lista=[exemplo()];store.set('sds-avaliacoes-v3',lista)}
+let atual=store.get('sds-rascunho-v3',null)||JSON.parse(JSON.stringify(lista[0]));
 let aba=location.hash.slice(1)||'avaliacao',aberta=0;
 const ABAS=[['identificacao','Identificação'],['avaliacao','Avaliação'],['pdf','Formulário PDF'],['resultado','Resultado'],['salvas','Avaliações salvas'],['sobre','Como aplicar']];
-const rasc=()=>store.set('sds-rascunho-v2',atual);
+const rasc=()=>store.set('sds-rascunho-v3',atual);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 
 function calc(a){
@@ -137,7 +138,7 @@ function calc(a){
 const sel=(f,rot,ops)=>`<label class="f">${rot}<select data-f="${f}"><option value="">Selecione</option>${ops.map(o=>`<option${atual[f]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
 const V={
 identificacao(){return `<div class="bar"><h1>Identificação da avaliação</h1><div class="acts"><button class="btn" data-act="nova">Nova avaliação</button><button class="btn p" data-act="salvar">Salvar avaliação</button></div></div>
- <div class="card"><div class="grid">${sel('regiao','Região de saúde',INS.regioes)}${sel('sala','Sala avaliada',INS.salas)}
+ <div class="card"><div class="grid"><label class="f">Sala avaliada<select data-f="salaId"><option value="">Selecione</option>${INS.salas.map(x=>`<option value="${esc(x.id)}"${atual.salaId===x.id?' selected':''}>${esc(x.nome)}</option>`).join('')}</select></label><label class="f">Região de saúde<input value="${esc(atual.regiao)}" readonly aria-readonly="true" tabindex="-1"></label>
   <label class="f">Data da visita<input type="date" data-f="data" value="${esc(atual.data)}"></label>${sel('funcao','Função de quem avalia',INS.funcoes)}${sel('respondente','Quem respondeu pela equipe',INS.respondentes)}</div>
   ${atual.exemplo?'<p class="sample">Avaliação de exemplo, com respostas fictícias. Use "Nova avaliação" para começar uma real.</p>':''}</div>`},
 avaliacao(){const c=calc(atual);
@@ -190,8 +191,8 @@ sobre(){return `<div class="bar"><h1>Como aplicar</h1></div><div class="card"><o
 
 function render(){$('nav').innerHTML=ABAS.map(([k,n])=>`<button type="button" data-a="${k}"${k===aba?' aria-current="page"':''}>${n}</button>`).join('');$('main').innerHTML=(V[aba]||V.avaliacao)();if(aba==='pdf')ligarPdf()}
 function go(a){aba=ABAS.some(x=>x[0]===a)?a:'avaliacao';render();window.scrollTo(0,0)}
-function linhas(a){const c=calc(a),out=[];c.itens.forEach(x=>out.push([a.id,a.regiao,a.sala,a.data,a.funcao,a.respondente,x.dim,x.k,x.t,x.a??'',x.e??'',x.v!=null?INS.evidencia[x.v]:''].map(v=>String(v).replace(/;/g,',')).join(';')));return out}
-const CAB='AvaliacaoID;Região;Sala;Data;Função;Respondente;Dimensão;Item;Descrição;NotaAvaliador;NotaEquipe;Evidência';
+function linhas(a){const c=calc(a),out=[];c.itens.forEach(x=>out.push([a.id,a.salaId||'',a.regiao,a.sala,a.data,a.funcao,a.respondente,x.dim,x.k,x.t,x.a??'',x.e??'',x.v!=null?INS.evidencia[x.v]:''].map(v=>String(v).replace(/;/g,',')).join(';')));return out}
+const CAB='AvaliacaoID;SalaID;Região;Sala;Data;Função;Respondente;Dimensão;Item;Descrição;NotaAvaliador;NotaEquipe;Evidência';
 function copiar(t,ok){try{navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast('O navegador bloqueou a cópia. Tente de novo pelo botão.'))}catch(e){toast('O navegador bloqueou a cópia.')}}
 function resumo(){const c=calc(atual);let t=`Avaliação da Sala de Situação: ${nome(atual)}\nData: ${br(atual.data)}. Avaliou: ${atual.funcao||''}. Respondeu: ${atual.respondente||''}\n\nNota do avaliador: ${pct(c.ga)} (${c.nivel?c.nivel[0]:''}). Visão da equipe: ${pct(c.ge)}.\n\nPor dimensão (avaliador | equipe):\n`;
   c.dims.forEach((d,i)=>t+=`${i+1}. ${d.n}: ${pct(d.a)} | ${pct(d.e)}\n`);
@@ -205,7 +206,7 @@ async function lerPdf(file){
     const rd=n=>{try{return fm.getRadioGroup(n).getSelected()}catch(e){return undefined}},dd=n=>{try{return fm.getDropdown(n).getSelected()[0]}catch(e){return undefined}};
     if(rd('av_1_1')===undefined&&!fm.getFields().some(f=>f.getName().startsWith('av_')))throw new Error('este PDF não é o formulário do instrumento');
     const a=vazio(),ix=(n,l)=>{const v=rd(n);return v==null?'':l[Number(v)]||''};
-    a.regiao=ix('id_regiao',INS.regioes);a.sala=ix('id_sala',INS.salas);a.funcao=ix('id_funcao',INS.funcoes);a.respondente=ix('id_respondente',INS.respondentes);
+    {const v=rd('id_sala'),sl=v==null?null:INS.salas[Number(v)];if(sl){a.salaId=sl.id;a.sala=sl.nome;a.regiao=sl.regiao}}a.funcao=ix('id_funcao',INS.funcoes);a.respondente=ix('id_respondente',INS.respondentes);
     const dia=dd('id_dia'),mes=dd('id_mes'),ano=dd('id_ano');if(dia&&mes&&ano)a.data=`${ano}-${String(MESES.indexOf(mes)+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
     let n=0;DIM.forEach((d,i)=>d.itens.forEach((_,j)=>{const s=`${i+1}_${j+1}`,r={},av=rd('av_'+s),eq=rd('eq_'+s),ev=rd('ev_'+s);
       if(av!=null){r.a=Number(av);n++}if(eq!=null)r.e=Number(eq);if(ev!=null)r.v=Number(ev);if(Object.keys(r).length)a.r[`${i}.${j}`]=r}));
@@ -223,15 +224,15 @@ $('main').addEventListener('click',e=>{
   if(it&&b.dataset.set){const k=it.dataset.k,c=b.dataset.set,v=Number(b.dataset.v);atual.r[k]=atual.r[k]||{};if(atual.r[k][c]===v)delete atual.r[k][c];else atual.r[k][c]=v;
     aberta=Number(k.split('.')[0]);rasc();const y=window.scrollY;render();window.scrollTo(0,y);return}
   const act=b.dataset.act;
-  if(act==='salvar'){const i=lista.findIndex(a=>a.id===atual.id),c=JSON.parse(JSON.stringify(atual));if(i>=0)lista[i]=c;else lista.unshift(c);store.set('sds-avaliacoes-v2',lista);toast('Avaliação salva')}
+  if(act==='salvar'){const i=lista.findIndex(a=>a.id===atual.id),c=JSON.parse(JSON.stringify(atual));if(i>=0)lista[i]=c;else lista.unshift(c);store.set('sds-avaliacoes-v3',lista);toast('Avaliação salva')}
   if(act==='nova'){atual=vazio();rasc();location.hash='identificacao';go('identificacao');toast('Nova avaliação iniciada')}
   if(act==='abrir'){const a=lista.find(x=>x.id===b.dataset.id);if(a){atual=JSON.parse(JSON.stringify(a));rasc();location.hash='resultado'}}
-  if(act==='excluir'){if(b.dataset.ok){lista=lista.filter(x=>x.id!==b.dataset.id);store.set('sds-avaliacoes-v2',lista);render();toast('Avaliação excluída')}else{b.dataset.ok='1';b.textContent='Confirmar exclusão'}}
+  if(act==='excluir'){if(b.dataset.ok){lista=lista.filter(x=>x.id!==b.dataset.id);store.set('sds-avaliacoes-v3',lista);render();toast('Avaliação excluída')}else{b.dataset.ok='1';b.textContent='Confirmar exclusão'}}
   if(act==='copiar')copiar(resumo(),'Resumo copiado');
   if(act==='csv1')copiar([CAB,...linhas(atual)].join('\n'),'Dados copiados: cole em avaliacoes.csv');
   if(act==='csv')copiar([CAB,...lista.flatMap(linhas)].join('\n'),`${lista.length} avaliações copiadas: cole em avaliacoes.csv`);
 });
-$('main').addEventListener('change',e=>{const t=e.target;if(t.dataset.f){atual[t.dataset.f]=t.value;rasc()}});
+$('main').addEventListener('change',e=>{const t=e.target;if(t.dataset.f){atual[t.dataset.f]=t.value;if(t.dataset.f==='salaId'){const sl=SALA(t.value);atual.sala=sl?sl.nome:'';atual.regiao=sl?sl.regiao:'';render()}rasc()}});
 $('main').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.dim')&&d.open)aberta=Number(d.dataset.dim)},true);
 go(aba);
 }

@@ -4,7 +4,11 @@ window.INSTRUMENTO = {
 "escala": ["Inexistente", "Incipiente", "Em desenvolvimento", "Consolidado"],
 "evidencia": ["Vista", "Só relatada", "Não apresentada"],
 "regioes": ["Região Norte", "Região Leste", "Região Sul"],
-"salas": ["Sala de Situação regional", "Sala de Situação de UBS", "Sala de Situação da UnB (SDS)"],
+"salas": [
+ {"id": "SDS-NORTE", "nome": "Sala de Situação da Região Norte", "regiao": "Região Norte", "tipo": "Regional"},
+ {"id": "SDS-LESTE", "nome": "Sala de Situação da Região Leste", "regiao": "Região Leste", "tipo": "Regional"},
+ {"id": "SDS-SUL", "nome": "Sala de Situação da Região Sul", "regiao": "Região Sul", "tipo": "Regional"},
+ {"id": "SDS-UNB", "nome": "Sala de Situação da UnB (SDS)", "regiao": "UnB", "tipo": "Universidade"}],
 "funcoes": ["Monitor(a) do PET-Saúde", "Preceptor(a) do PET-Saúde", "Residente", "Coordenação do GT 2", "Gerência da região"],
 "respondentes": ["Coordenação da sala", "Residentes da sala", "Equipe da UBS", "Gerência", "Coordenação e residentes juntos"],
 "dimensoes": [
