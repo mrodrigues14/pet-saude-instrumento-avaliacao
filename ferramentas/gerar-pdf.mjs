@@ -69,7 +69,7 @@ function lista(nome, x, w, ops) {
 
 // página 1: identificação
 nova(true);
-texto('Como preencher: marque uma opção por linha. Este PDF pode ser preenchido no computador ou no celular e depois carregado no sistema, que lê as marcações e gera o resultado. Não escreva fora dos campos.', { tam: 8.5, cor: MUT });
+texto('Como preencher: marque uma opção por linha. No computador ou no celular, salve o PDF e carregue no sistema, que lê as marcações. Impresso, marque com caneta e depois passe as respostas para o formulário web.', { tam: 8.5, cor: MUT });
 y -= 8;
 page.drawText('1. Identificação', { x: M, y, size: 12, font: fb, color: NAVY }); y -= 20;
 grade('id_regiao', 'Região de saúde', INS.regioes, 3);

@@ -3,7 +3,7 @@ window.INSTRUMENTO = {
 "niveis": [["Inicial", 0, 40, "A sala ainda está se formando: falta o básico em várias dimensões."], ["Em estruturação", 40, 70, "A sala funciona, mas de forma irregular; consolidar rotina e registro."], ["Consolidada", 70, 101, "A sala é regular e usa os dados para decidir."]],
 "escala": ["Inexistente", "Incipiente", "Em desenvolvimento", "Consolidado"],
 "evidencia": ["Vista", "Só relatada", "Não apresentada"],
-"regioes": ["Região Central", "Região Centro-Sul", "Região Leste", "Região Norte", "Região Oeste", "Região Sudoeste", "Região Sul"],
+"regioes": ["Região Norte", "Região Leste", "Região Sul"],
 "salas": ["Sala de Situação regional", "Sala de Situação de UBS", "Sala de Situação da UnB (SDS)"],
 "funcoes": ["Monitor(a) do PET-Saúde", "Preceptor(a) do PET-Saúde", "Residente", "Coordenação do GT 2", "Gerência da região"],
 "respondentes": ["Coordenação da sala", "Residentes da sala", "Equipe da UBS", "Gerência", "Coordenação e residentes juntos"],
