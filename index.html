@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrumento de avaliação das Salas de Situação</title>
+<meta name="claude:search" content="Formulário de seleção para avaliar o desempenho de uma Sala de Situação em Saúde da Atenção Primária, aplicado por avaliador externo com a visão da equipe. Seis dimensões e trinta itens, cada um com quatro opções descritas, mais a evidência. Lê o formulário PDF preenchido, gera nota por dimensão, nível de maturidade, divergências e prioridades, guarda avaliações e copia os dados para o painel. Visual azul e dourado do GT 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#26346c;--gold:#ba9317;
+--bg:light-dark(#f4f5f9,#0f1324);--card:light-dark(#fff,#171c33);--ink:light-dark(#1d2340,#eef0f7);--mut:light-dark(#5f6680,#a3a9c1);--head:light-dark(#26346c,#cdd5f5);
+--line:light-dark(#e2e5ee,#2a3152);--soft:light-dark(#eef0f6,#202744);--sel:light-dark(#26346c,#6f86e0);--eq:light-dark(#b08a10,#d3a92a);--selbg:light-dark(#e6eaf8,#24305e);
+--z0:light-dark(#b3261e,#f08080)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;color:var(--head);line-height:1.2}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.hd{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
+.hd img{height:44px;width:auto}
+.hd .t{border-left:1px solid rgba(255,255,255,.3);padding-left:18px}
+.hd .t b{display:block;font-size:19px}.hd .t span{font-size:13px;color:#c9d2f4}
+nav{max-width:1180px;margin:auto;display:flex;gap:2px;padding:0 12px;overflow-x:auto}
+nav button{flex:none;min-height:46px;padding:0 16px;border:0;background:none;color:#c9d2f4;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+nav button[aria-current=page]{color:#fff;border-bottom-color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:20px 20px 60px}
+.note{font-size:13px;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bar h1{font-size:clamp(20px,2.6vw,26px)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.btn.p{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.d{color:var(--z0)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 18px}
+label.f{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+label.f select,label.f input{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px;font-size:16px;font-weight:500;color:var(--ink);min-height:44px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.prog .t{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.prog .t i{display:block;height:100%;background:var(--gold)}
+details.dim{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+details.dim>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px}
+details.dim>summary::-webkit-details-marker{display:none}
+.num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+summary h2{font-size:17px}summary p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item{padding:14px 18px;border-top:1px solid var(--line)}
+.item .q b{font-weight:700}.item .q small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.opts{margin-top:10px;display:grid;gap:4px}
+.oh{display:grid;grid-template-columns:52px 52px minmax(0,1fr);gap:8px;font-size:11px;font-weight:700;color:var(--mut);padding:0 6px}
+.op{display:grid;grid-template-columns:52px 52px minmax(0,1fr);gap:8px;align-items:center;padding:3px 6px;border-radius:6px}
+.op.on{background:var(--selbg)}
+.op button{height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px}
+.op button.av[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.op button.eq[aria-pressed=true]{background:var(--eq);border-color:var(--eq);color:#fff}
+.op span{font-size:14px}
+.evr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)}
+.evr button{min-height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:13px;font-weight:600}
+.evr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.warn{font-size:12px;color:var(--z0);margin-left:6px}
+.esc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut)}
+.esc b{color:var(--ink)}
+.big{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center}
+.score{background:var(--navy);color:#fff;border-radius:8px;padding:20px}
+.score b{font-size:56px;line-height:1;font-weight:800;display:block}
+.score span{color:#c9d2f4;font-size:14px}.score em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;background:var(--gold);color:#1d2340;padding:3px 10px;border-radius:4px}
+.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.lvl div{padding:8px;border-radius:6px;background:var(--soft);font-size:13px}.lvl div.on{background:var(--navy);color:#fff}
+.lvl b{display:block}
+.dimres{display:grid;gap:12px}
+.dr{display:grid;grid-template-columns:minmax(140px,240px) minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14px}
+.dr .bs{display:grid;gap:4px}.dr .bs div{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.dr .bs i{display:block;height:100%}.dr .bs .a i{background:var(--sel)}.dr .bs .e i{background:var(--eq)}
+.dr .v{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:10px}.leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+ul.lst,ol.lst{margin:0;padding-left:20px;display:grid;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;border-bottom:2px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:8px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--soft)}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:22px;text-align:center}
+.drop.over{border-color:var(--gold);background:var(--selbg)}
+.drop input{display:none}
+.sample{font-size:12px;color:var(--mut);margin-top:8px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+@media(max-width:760px){.big{grid-template-columns:minmax(0,1fr)}.dr{grid-template-columns:minmax(0,1fr) 90px}.dr .bs{grid-column:1/-1;grid-row:2}.oh,.op{grid-template-columns:44px 44px minmax(0,1fr)}}
+@media(max-width:600px){main{padding:14px 12px 60px}.hd{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd"><img src="logo-branco.png" alt="GT 2 Sala de Situação na Atenção Primária à Saúde" width="94" height="44">
+    <div class="t"><b>Instrumento de avaliação das Salas de Situação</b><span>GT 2 PET-Saúde Digital UnB | versão 1 para validação</span></div></div>
+  <nav id="nav" aria-label="Etapas"></nav>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="instrumento.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+const INS=window.INSTRUMENTO,DIM=INS.dimensoes,ESC=INS.escala,NIV=INS.niveis;
+const N=DIM.reduce((s,d)=>s+d.itens.length,0);
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>v==null?'sem resposta':Math.round(v)+'%';
+const hoje=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const br=d=>(d||'').split('-').reverse().join('/');
+const vazio=()=>({id:'av'+Date.now(),regiao:'',sala:'',data:hoje(),funcao:'',respondente:'',r:{}});
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const nome=a=>[a.sala,a.regiao].filter(Boolean).join(', ')||'Avaliação sem identificação';
+
+function exemplo(){
+  const a=vazio();Object.assign(a,{id:'exemplo',regiao:'Região Norte',sala:'Sala de Situação regional',funcao:'Monitor(a) do PET-Saúde',respondente:'Coordenação e residentes juntos',exemplo:true});
+  const av=[[3,3,2,2,2],[3,2,2,1,1],[2,1,1,2,2],[3,2,1,2,0],[2,2,1,0,1],[1,1,0,1,0]],eq=[[3,3,3,3,2],[3,3,2,2,2],[3,2,2,2,2],[3,3,2,2,1],[3,2,2,1,1],[2,2,1,1,1]];
+  DIM.forEach((d,i)=>d.itens.forEach((_,j)=>{a.r[`${i}.${j}`]={a:av[i][j],e:eq[i][j],v:av[i][j]>=2?0:av[i][j]===1?1:2}}));return a}
+let lista=store.get('sds-avaliacoes-v2',null);if(!lista){lista=[exemplo()];store.set('sds-avaliacoes-v2',lista)}
+let atual=store.get('sds-rascunho-v2',null)||JSON.parse(JSON.stringify(lista[0]));
+let aba=location.hash.slice(1)||'avaliacao',aberta=0;
+const ABAS=[['identificacao','Identificação'],['avaliacao','Avaliação'],['pdf','Formulário PDF'],['resultado','Resultado'],['salvas','Avaliações salvas'],['sobre','Como aplicar']];
+const rasc=()=>store.set('sds-rascunho-v2',atual);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+function calc(a){
+  const dims=DIM.map((d,i)=>{let sa=0,na=0,se=0,ne=0;d.itens.forEach((_,j)=>{const r=a.r[`${i}.${j}`]||{};if(r.a!=null){sa+=r.a;na++}if(r.e!=null){se+=r.e;ne++}});return{n:d.n,a:na?sa/(3*na)*100:null,e:ne?se/(3*ne)*100:null}});
+  const va=dims.filter(d=>d.a!=null),ve=dims.filter(d=>d.e!=null);
+  const ga=va.length?va.reduce((s,d)=>s+d.a,0)/va.length:null,ge=ve.length?ve.reduce((s,d)=>s+d.e,0)/ve.length:null;
+  const itens=[];DIM.forEach((d,i)=>d.itens.forEach((t,j)=>{const r=a.r[`${i}.${j}`]||{};itens.push({k:`${i+1}.${j+1}`,dim:d.n,t:t[0],op:t[2],...r})}));
+  return{dims,ga,ge,resp:itens.filter(x=>x.a!=null).length,nivel:ga==null?null:NIV.find(n=>ga>=n[1]&&ga<n[2]),itens}}
+
+const sel=(f,rot,ops)=>`<label class="f">${rot}<select data-f="${f}"><option value="">Selecione</option>${ops.map(o=>`<option${atual[f]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+const V={
+identificacao(){return `<div class="bar"><h1>Identificação da avaliação</h1><div class="acts"><button class="btn" data-act="nova">Nova avaliação</button><button class="btn p" data-act="salvar">Salvar avaliação</button></div></div>
+ <div class="card"><div class="grid">${sel('regiao','Região de saúde',INS.regioes)}${sel('sala','Sala avaliada',INS.salas)}
+  <label class="f">Data da visita<input type="date" data-f="data" value="${esc(atual.data)}"></label>${sel('funcao','Função de quem avalia',INS.funcoes)}${sel('respondente','Quem respondeu pela equipe',INS.respondentes)}</div>
+  ${atual.exemplo?'<p class="sample">Avaliação de exemplo, com respostas fictícias. Use "Nova avaliação" para começar uma real.</p>':''}</div>`},
+avaliacao(){const c=calc(atual);
+ return `<div class="bar"><div><h1>${esc(nome(atual))}</h1><p class="note" style="margin:4px 0 0">${esc(br(atual.data))}${atual.funcao?`. Avaliou: ${esc(atual.funcao)}`:''}</p></div><button class="btn p" data-act="salvar">Salvar avaliação</button></div>
+ <div class="card"><div class="prog"><span>${c.resp} de ${N} itens avaliados</span><div class="t"><i style="width:${c.resp/N*100}%"></i></div></div>
+  <p class="note" style="margin:10px 0 0">Em cada item, marque na coluna <b>AV</b> a opção que a evidência comprova e na coluna <b>EQ</b> a opção que a equipe diz ter. Depois registre a evidência. Sem evidência vista, o avaliador não deve marcar acima de 1.</p></div>
+ ${DIM.map((d,i)=>`<details class="dim"${aberta===i?' open':''} data-dim="${i}"><summary><span class="num">${i+1}</span><div><h2>${esc(d.n)}</h2><p>${esc(d.d)}</p></div><span class="sc">${pct(c.dims[i].a)}</span></summary>
+  ${d.itens.map(([t,ev,ops],j)=>{const k=`${i}.${j}`,r=atual.r[k]||{};const alerta=r.a>1&&r.v!=null&&r.v!==0;
+   return `<div class="item" data-k="${k}"><div class="q"><b>${i+1}.${j+1} ${esc(t)}</b><small>Evidência a verificar: ${esc(ev)}</small></div>
+   <div class="opts"><div class="oh"><span>AV</span><span>EQ</span><span>Opção</span></div>
+   ${ops.map((o,v)=>`<div class="op${r.a===v?' on':''}"><button type="button" class="av" data-set="a" data-v="${v}" aria-pressed="${r.a===v}" aria-label="Avaliador: ${v} ${esc(o)}">${v}</button><button type="button" class="eq" data-set="e" data-v="${v}" aria-pressed="${r.e===v}" aria-label="Equipe: ${v} ${esc(o)}">${v}</button><span>${esc(o)}</span></div>`).join('')}</div>
+   <div class="evr" role="group" aria-label="Evidência"><span>Evidência:</span>${INS.evidencia.map((e,v)=>`<button type="button" data-set="v" data-v="${v}" aria-pressed="${r.v===v}">${esc(e)}</button>`).join('')}${alerta?'<span class="warn">Nota acima de 1 sem evidência vista</span>':''}</div></div>`}).join('')}</details>`).join('')}`},
+pdf(){return `<div class="bar"><h1>Formulário PDF</h1></div>
+ <div class="grid" style="align-items:start"><div class="card"><h2 style="font-size:16px;margin-bottom:8px">1. Abrir o formulário em branco</h2>
+  <p>O PDF tem as mesmas opções desta tela, para marcar no computador ou no celular, até sem internet. São 6 páginas e 97 campos.</p>
+  <a class="btn p" href="formulario-avaliacao.pdf" target="_blank" rel="noopener">Abrir formulário PDF</a>
+  <p class="note">Preencha num leitor de PDF que aceite formulários (Adobe Acrobat Reader, navegador do computador ou o app de arquivos do celular) e salve. Formulário impresso e marcado à caneta não é lido.</p></div>
+ <div class="card"><h2 style="font-size:16px;margin-bottom:8px">2. Carregar o PDF preenchido</h2>
+  <label class="drop" id="drop"><input type="file" id="arq" accept="application/pdf,.pdf"><b>Clique para escolher o PDF</b><br><span class="note">ou arraste o arquivo para cá</span></label>
+  <p class="note" id="pdfmsg">O sistema lê as marcações, preenche a avaliação e abre o resultado.</p></div></div>`},
+resultado(){const c=calc(atual);if(!c.resp)return `<div class="card"><h1>Sem respostas ainda</h1><p>Preencha a aba Avaliação ou carregue um PDF preenchido.</p></div>`;
+ const fortes=c.itens.filter(x=>x.a===3),prio=c.itens.filter(x=>x.a!=null&&x.a<=1).sort((a,b)=>a.a-b.a),div=c.itens.filter(x=>x.a!=null&&x.e!=null&&Math.abs(x.a-x.e)>=2);
+ const vd=c.dims.filter(d=>d.a!=null),pior=vd.reduce((a,b)=>b.a<a.a?b:a),melhor=vd.reduce((a,b)=>b.a>a.a?b:a);
+ return `<div class="bar"><div><h1>${esc(nome(atual))}: sala ${c.nivel?c.nivel[0].toLowerCase():''}, com ${pct(c.ga)} do esperado</h1><p class="note" style="margin:4px 0 0">Ponto mais forte: ${esc(melhor.n)} (${pct(melhor.a)}). Mais frágil: ${esc(pior.n)} (${pct(pior.a)}).</p></div><div class="acts"><button class="btn" data-act="copiar">Copiar resumo</button><button class="btn" data-act="csv1">Copiar dados para o painel</button></div></div>
+ <div class="card big"><div class="score"><b>${pct(c.ga)}</b><span>nota do avaliador</span><br><em>${c.nivel?c.nivel[0]:''}</em><div style="color:#c9d2f4;margin-top:10px;font-size:13px">Visão da equipe: ${pct(c.ge)}</div></div>
+  <div><h2 style="font-size:16px">Nível de maturidade</h2><div class="lvl">${NIV.map(n=>`<div class="${c.nivel&&c.nivel[0]===n[0]?'on':''}"><b>${n[0]}</b>${n[1]===0?'abaixo de 40%':n[2]>100?'70% ou mais':'40% a 69%'}</div>`).join('')}</div><p class="note">${c.nivel?esc(c.nivel[3]):''}</p></div></div>
+ <div class="card"><h2 style="font-size:16px;margin-bottom:10px">Resultado por dimensão</h2><div class="leg"><span><i style="background:var(--sel)"></i>Avaliador</span><span><i style="background:var(--eq)"></i>Equipe</span></div>
+  <div class="dimres">${c.dims.map((d,i)=>`<div class="dr"><span>${i+1}. ${esc(d.n)}</span><div class="bs"><div class="a"><i style="width:${d.a||0}%"></i></div><div class="e"><i style="width:${d.e||0}%"></i></div></div><span class="v"><b>${pct(d.a)}</b> | ${pct(d.e)}</span></div>`).join('')}</div></div>
+ <div class="grid" style="align-items:start">
+  <div class="card"><h2 style="font-size:16px;margin-bottom:8px">Prioridades (nota 0 ou 1)</h2>${prio.length?`<ul class="lst">${prio.map(x=>`<li><b>${x.k}</b> ${esc(x.t)}<br><span class="note">Hoje: ${esc(x.op[x.a])}</span></li>`).join('')}</ul>`:'<p class="note">Nenhum item com nota 0 ou 1.</p>'}</div>
+  <div class="card"><h2 style="font-size:16px;margin-bottom:8px">Divergências entre avaliador e equipe</h2>${div.length?`<ul class="lst">${div.map(x=>`<li><b>${x.k}</b> ${esc(x.t)}<br><span class="note">Avaliador: ${esc(x.op[x.a])}. Equipe: ${esc(x.op[x.e])}.</span></li>`).join('')}</ul>`:'<p class="note">Nenhuma diferença de 2 pontos ou mais.</p>'}</div>
+  <div class="card"><h2 style="font-size:16px;margin-bottom:8px">Pontos fortes (nota 3)</h2>${fortes.length?`<ul class="lst">${fortes.map(x=>`<li><b>${x.k}</b> ${esc(x.t)}</li>`).join('')}</ul>`:'<p class="note">Nenhum item consolidado ainda.</p>'}</div></div>
+ ${atual.exemplo?'<p class="sample">Resultado de exemplo, com respostas fictícias.</p>':''}`},
+salvas(){return `<div class="bar"><h1>Avaliações salvas</h1><div class="acts"><button class="btn" data-act="csv">Copiar todas para o painel</button><button class="btn" data-act="nova">Nova avaliação</button></div></div>
+ <div class="card scroll"><table><thead><tr><th>Sala</th><th>Data</th><th>Avaliou</th>${DIM.map((d,i)=>`<th title="${esc(d.n)}">D${i+1}</th>`).join('')}<th>Nota</th><th>Nível</th><th></th></tr></thead><tbody>
+ ${lista.map(a=>{const c=calc(a);return `<tr><td>${esc(nome(a))}${a.exemplo?' <span class="tag">exemplo</span>':''}</td><td>${esc(br(a.data))}</td><td>${esc(a.funcao)}</td>${c.dims.map(d=>`<td>${d.a==null?'':Math.round(d.a)}</td>`).join('')}<td><b>${pct(c.ga)}</b></td><td>${c.nivel?c.nivel[0]:''}</td>
+  <td style="white-space:nowrap"><button class="btn" data-act="abrir" data-id="${esc(a.id)}">Abrir</button> <button class="btn d" data-act="excluir" data-id="${esc(a.id)}">Excluir</button></td></tr>`}).join('')}
+ </tbody></table><p class="note">D1 a D6 são as dimensões, em % do esperado. As avaliações ficam neste navegador. "Copiar todas para o painel" copia uma tabela (separada por ponto e vírgula) para colar em avaliacoes.csv, na pasta de dados do painel.</p></div>`},
+sobre(){return `<div class="bar"><h1>Como aplicar</h1></div><div class="card"><ol class="lst">
+ <li><b>Antes da visita:</b> combine com a coordenação da sala e peça que separem as evidências (atas, boletins, painel, plano de ação).</li>
+ <li><b>Na visita:</b> use esta tela ou o formulário PDF. Para cada item, pergunte qual opção a equipe acha que tem (EQ) e marque a que a evidência mostra (AV).</li>
+ <li><b>Evidência:</b> sem evidência vista, a nota do avaliador não passa de 1.</li>
+ <li><b>Feche com a equipe:</b> mostre o Resultado, converse sobre as divergências e escolha de 2 a 3 prioridades para o plano de ação.</li>
+ <li><b>Leve ao painel:</b> salve a avaliação e use "Copiar dados para o painel".</li>
+ <li><b>Reaplique</b> a cada quadrimestre, junto com o fechamento dos indicadores.</li></ol>
+ <h2 style="font-size:16px;margin:16px 0 8px">Como a nota é calculada</h2>
+ <p>Cada item vale de 0 a 3. A nota da dimensão é a soma das notas dividida pelo máximo possível. A nota da sala é a média das 6 dimensões. Inicial: abaixo de 40%. Em estruturação: de 40% a 69%. Consolidada: 70% ou mais.</p>
+ <h2 style="font-size:16px;margin:16px 0 8px">Base</h2>
+ <p class="note">Dimensões construídas a partir do POP de Criação de Sala de Situação da SDS/UnB, do conceito de Sala de Situação da OPAS e do Ministério da Saúde e das notas metodológicas do Componente Qualidade da APS. Versão ${esc(INS.versao)}, para validação com a coordenação do GT 2 e piloto na Sala de Situação da Região Norte.</p></div>`}};
+
+function render(){$('nav').innerHTML=ABAS.map(([k,n])=>`<button type="button" data-a="${k}"${k===aba?' aria-current="page"':''}>${n}</button>`).join('');$('main').innerHTML=(V[aba]||V.avaliacao)();if(aba==='pdf')ligarPdf()}
+function go(a){aba=ABAS.some(x=>x[0]===a)?a:'avaliacao';render();window.scrollTo(0,0)}
+function linhas(a){const c=calc(a),out=[];c.itens.forEach(x=>out.push([a.id,a.regiao,a.sala,a.data,a.funcao,a.respondente,x.dim,x.k,x.t,x.a??'',x.e??'',x.v!=null?INS.evidencia[x.v]:''].map(v=>String(v).replace(/;/g,',')).join(';')));return out}
+const CAB='AvaliacaoID;Região;Sala;Data;Função;Respondente;Dimensão;Item;Descrição;NotaAvaliador;NotaEquipe;Evidência';
+function copiar(t,ok){try{navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast('O navegador bloqueou a cópia. Tente de novo pelo botão.'))}catch(e){toast('O navegador bloqueou a cópia.')}}
+function resumo(){const c=calc(atual);let t=`Avaliação da Sala de Situação: ${nome(atual)}\nData: ${br(atual.data)}. Avaliou: ${atual.funcao||''}. Respondeu: ${atual.respondente||''}\n\nNota do avaliador: ${pct(c.ga)} (${c.nivel?c.nivel[0]:''}). Visão da equipe: ${pct(c.ge)}.\n\nPor dimensão (avaliador | equipe):\n`;
+  c.dims.forEach((d,i)=>t+=`${i+1}. ${d.n}: ${pct(d.a)} | ${pct(d.e)}\n`);
+  const p=c.itens.filter(x=>x.a!=null&&x.a<=1);if(p.length)t+=`\nPrioridades:\n`+p.map(x=>`- ${x.k} ${x.t}: ${x.op[x.a]}`).join('\n');return t}
+
+async function lerPdf(file){
+  const msg=$('pdfmsg');msg.textContent='Lendo o PDF...';
+  try{
+    if(!window.PDFLib)throw new Error('a biblioteca de leitura de PDF não carregou (verifique a internet)');
+    const doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());const fm=doc.getForm();
+    const rd=n=>{try{return fm.getRadioGroup(n).getSelected()}catch(e){return undefined}},dd=n=>{try{return fm.getDropdown(n).getSelected()[0]}catch(e){return undefined}};
+    if(rd('av_1_1')===undefined&&!fm.getFields().some(f=>f.getName().startsWith('av_')))throw new Error('este PDF não é o formulário do instrumento');
+    const a=vazio(),ix=(n,l)=>{const v=rd(n);return v==null?'':l[Number(v)]||''};
+    a.regiao=ix('id_regiao',INS.regioes);a.sala=ix('id_sala',INS.salas);a.funcao=ix('id_funcao',INS.funcoes);a.respondente=ix('id_respondente',INS.respondentes);
+    const dia=dd('id_dia'),mes=dd('id_mes'),ano=dd('id_ano');if(dia&&mes&&ano)a.data=`${ano}-${String(MESES.indexOf(mes)+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+    let n=0;DIM.forEach((d,i)=>d.itens.forEach((_,j)=>{const s=`${i+1}_${j+1}`,r={},av=rd('av_'+s),eq=rd('eq_'+s),ev=rd('ev_'+s);
+      if(av!=null){r.a=Number(av);n++}if(eq!=null)r.e=Number(eq);if(ev!=null)r.v=Number(ev);if(Object.keys(r).length)a.r[`${i}.${j}`]=r}));
+    a.origem='pdf';atual=a;rasc();toast(`PDF lido: ${n} de ${N} itens marcados pelo avaliador`);location.hash='resultado';
+  }catch(e){msg.textContent='Não foi possível ler: '+e.message+'.'}}
+function ligarPdf(){const inp=$('arq'),dr=$('drop');if(!inp)return;
+  inp.addEventListener('change',()=>inp.files[0]&&lerPdf(inp.files[0]));
+  dr.addEventListener('dragover',e=>{e.preventDefault();dr.classList.add('over')});dr.addEventListener('dragleave',()=>dr.classList.remove('over'));
+  dr.addEventListener('drop',e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)lerPdf(f)})}
+
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)location.hash=b.dataset.a});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+$('main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const it=b.closest('.item');
+  if(it&&b.dataset.set){const k=it.dataset.k,c=b.dataset.set,v=Number(b.dataset.v);atual.r[k]=atual.r[k]||{};if(atual.r[k][c]===v)delete atual.r[k][c];else atual.r[k][c]=v;
+    aberta=Number(k.split('.')[0]);rasc();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  const act=b.dataset.act;
+  if(act==='salvar'){const i=lista.findIndex(a=>a.id===atual.id),c=JSON.parse(JSON.stringify(atual));if(i>=0)lista[i]=c;else lista.unshift(c);store.set('sds-avaliacoes-v2',lista);toast('Avaliação salva')}
+  if(act==='nova'){atual=vazio();rasc();location.hash='identificacao';go('identificacao');toast('Nova avaliação iniciada')}
+  if(act==='abrir'){const a=lista.find(x=>x.id===b.dataset.id);if(a){atual=JSON.parse(JSON.stringify(a));rasc();location.hash='resultado'}}
+  if(act==='excluir'){if(b.dataset.ok){lista=lista.filter(x=>x.id!==b.dataset.id);store.set('sds-avaliacoes-v2',lista);render();toast('Avaliação excluída')}else{b.dataset.ok='1';b.textContent='Confirmar exclusão'}}
+  if(act==='copiar')copiar(resumo(),'Resumo copiado');
+  if(act==='csv1')copiar([CAB,...linhas(atual)].join('\n'),'Dados copiados: cole em avaliacoes.csv');
+  if(act==='csv')copiar([CAB,...lista.flatMap(linhas)].join('\n'),`${lista.length} avaliações copiadas: cole em avaliacoes.csv`);
+});
+$('main').addEventListener('change',e=>{const t=e.target;if(t.dataset.f){atual[t.dataset.f]=t.value;rasc()}});
+$('main').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.dim')&&d.open)aberta=Number(d.dataset.dim)},true);
+go(aba);
+}
+</script>
+</body>
+</html>

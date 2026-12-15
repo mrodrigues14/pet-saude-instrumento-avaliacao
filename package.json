@@ -1,0 +1,7 @@
+{
+  "name": "pet-saude-instrumento-avaliacao",
+  "private": true,
+  "type": "module",
+  "scripts": { "pdf": "node ferramentas/gerar-pdf.mjs" },
+  "dependencies": { "pdf-lib": "1.17.1" }
+}
