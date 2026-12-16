@@ -9,8 +9,8 @@ window.INSTRUMENTO = {
  {"id": "SDS-LESTE", "nome": "Sala de Situação da Região Leste", "regiao": "Região Leste", "tipo": "Regional"},
  {"id": "SDS-SUL", "nome": "Sala de Situação da Região Sul", "regiao": "Região Sul", "tipo": "Regional"},
  {"id": "SDS-UNB", "nome": "Sala de Situação da UnB (SDS)", "regiao": "UnB", "tipo": "Universidade"}],
-"funcoes": ["Monitor(a) do PET-Saúde", "Preceptor(a) do PET-Saúde", "Residente", "Coordenação do GT 2", "Gerência da região"],
-"respondentes": ["Coordenação da sala", "Residentes da sala", "Equipe da UBS", "Gerência", "Coordenação e residentes juntos"],
+"funcoes": ["Monitor(a) do PET-Saúde", "Preceptor(a) do PET-Saúde", "Residente", "Coordenação do GT 2", "Gerência da região", "Outra função (teste ou apoio)"],
+"respondentes": ["Coordenação da sala", "Residentes da sala", "Equipe da UBS", "Gerência", "Coordenação e residentes juntos", "Outra pessoa (teste ou apoio)"],
 "dimensoes": [
  {"n": "Estrutura", "d": "O espaço e as ferramentas para a sala funcionar.", "itens": [
   ["Espaço definido para a sala, físico ou virtual", "Ver o local, a sala virtual ou o link de acesso.",
@@ -57,8 +57,8 @@ window.INSTRUMENTO = {
   ["Uso das listas nominais de quem não cumpriu as boas práticas", "Lista do módulo Acompanhamento de condições de saúde.",
    ["Não usam listas nominais", "Conhecem, mas não usam", "Usam em algumas linhas de cuidado", "Usam em todas as linhas de cuidado"]]]},
  {"n": "Produção e divulgação", "d": "Se a informação sai da sala e chega a quem precisa.", "itens": [
-  ["Boletim periódico (epidemiológico ou gerencial)", "Último boletim e sua data.",
-   ["Não há boletim", "Boletim feito uma vez", "Boletim irregular", "Boletim na periodicidade prevista"]],
+  ["Boletim ou relatório situacional (SITREP) periódico", "Último boletim ou SITREP e sua data. Vale boletim epidemiológico, gerencial ou relatório situacional.",
+   ["Não há boletim nem SITREP", "Boletim ou SITREP feito uma vez", "Boletim ou SITREP irregular", "Boletim ou SITREP na periodicidade prevista"]],
   ["Resultados apresentados às equipes da UBS", "Registro da última apresentação.",
    ["Nunca apresentados", "Apresentados uma vez", "Apresentados de vez em quando", "Apresentados com regularidade"]],
   ["Resultados levados à gestão (gerência, região)", "Documento ou ata de reunião com a gestão.",

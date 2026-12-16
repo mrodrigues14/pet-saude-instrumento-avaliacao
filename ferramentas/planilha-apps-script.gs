@@ -26,15 +26,27 @@ function aba_(nome, cab) {
 function resposta_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
-function doGet() { return resposta_({ ok: true, servico: 'lista de avaliações do GT 2' }); }
+function acessoOk_(chave, usuario) {
+  const certa = PropertiesService.getScriptProperties().getProperty('CHAVE');
+  const usuarios = (PropertiesService.getScriptProperties().getProperty('USUARIOS') || '').split(',').map(norm_).filter(Boolean);
+  return !!certa && chave === certa && (!usuarios.length || usuarios.includes(norm_(usuario)));
+}
+
+// Leitura pelo Power BI: ?formato=csv&chave=...&usuario=... devolve a aba itens_painel no formato de avaliacoes.csv.
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.formato !== 'csv') return resposta_({ ok: true, servico: 'lista de avaliações do GT 2' });
+  if (!acessoOk_(p.chave, p.usuario)) return ContentService.createTextOutput('erro: chave ou usuario').setMimeType(ContentService.MimeType.TEXT);
+  const v = aba_(ABA_ITENS, CAB_ITENS).getDataRange().getDisplayValues();
+  const csv = v.map(r => r.map(x => String(x).replace(/[;\r\n]/g, ',')).join(';')).join('\n');
+  return ContentService.createTextOutput(csv).setMimeType(ContentService.MimeType.CSV);
+}
 
 function doPost(e) {
   let corpo;
   try { corpo = JSON.parse(e.postData.contents); } catch (err) { return resposta_({ ok: false, erro: 'formato' }); }
-  const chave = PropertiesService.getScriptProperties().getProperty('CHAVE');
-  // Quem pode entrar na coordenação (vazio = qualquer nome). Comparação sem acento e sem maiúsculas.
-  const usuarios = (PropertiesService.getScriptProperties().getProperty('USUARIOS') || '').split(',').map(norm_).filter(Boolean);
-  const temChave = !!chave && corpo.chave === chave && (!usuarios.length || usuarios.includes(norm_(corpo.usuario)));
+  // Quem pode entrar na coordenação: chave e nome (propriedades CHAVE e USUARIOS, definidas em definirChave).
+  const temChave = acessoOk_(corpo.chave, corpo.usuario);
   const trava = LockService.getScriptLock();
   trava.waitLock(20000);
   try {
@@ -103,7 +115,7 @@ function salvar_(corpo) {
   if (i > 0) s.getRange(i, 1, 1, linha.length).setValues([linha]); else s.appendRow(linha);
   excluirItens_(id);
   const L = corpo.linhas || [];
-  if (L.length) { const t = aba_(ABA_ITENS, CAB_ITENS); t.getRange(t.getLastRow() + 1, 1, L.length, CAB_ITENS.length).setValues(L.map(l => CAB_ITENS.map((_, k) => l[k] == null ? '' : l[k]))); }
+  if (L.length) { const t = aba_(ABA_ITENS, CAB_ITENS); const rg = t.getRange(t.getLastRow() + 1, 1, L.length, CAB_ITENS.length); rg.setNumberFormat('@'); rg.setValues(L.map(l => CAB_ITENS.map((_, k) => l[k] == null ? '' : String(l[k])))); }
 }
 
 function excluirItens_(id) {
