@@ -42,8 +42,8 @@ function doPost(e) {
         .sort((x, y) => String(y.data || '').localeCompare(String(x.data || '')))[0] || null;
       return resposta_({ ok: true, convite: c, autoavaliacao: auto, salas: jsons_(ABA_SALAS, CAB_SALAS), instrumento: jsons_(ABA_VERSOES, CAB_VERSOES) });
     }
-    const porLink = corpo.acao === 'salvar' && corpo.colecao === 'avaliacoes' && corpo.convite &&
-      jsons_(ABA_CONVITES, CAB_CONVITES).some(x => x.id === String(corpo.convite));
+    // Protótipo: aceita a avaliação de qualquer link de convite (id começando com "cv"). Endurecer na etapa de segurança.
+    const porLink = corpo.acao === 'salvar' && corpo.colecao === 'avaliacoes' && /^cv[a-z0-9]+$/.test(String(corpo.convite || ''));
     if (!temChave && !porLink) return resposta_({ ok: false, erro: 'chave' });
     if (corpo.acao === 'listar') return resposta_({ ok: true, avaliacoes: listar_(), convites: jsons_(ABA_CONVITES, CAB_CONVITES), salas: jsons_(ABA_SALAS, CAB_SALAS), instrumento: jsons_(ABA_VERSOES, CAB_VERSOES) });
     if (corpo.acao === 'salvar') {

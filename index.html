@@ -434,7 +434,7 @@ async function salvar(){
   doc.historico=[...(atual.historico||[]),{em:agora,por,acao:novo?(atual.conviteId?'enviada pelo link':atual.origem==='pdf'?'criada a partir do PDF':'criada'):'editada'}].slice(-30);
   if(semLista||modo==='local'){salvarLocal(doc);atual=doc;rasc();if(viaLink){location.hash='enviado';toast('Salva neste navegador.');return}render();toast(modo==='local'?'Salva neste navegador.':'Salva neste navegador (sem acesso à lista compartilhada).');return}
   salvando=true;rodape();
-  try{await gravar(doc);atual=doc;rasc();toast(ehEquipe(doc)?'Autoavaliação enviada. Obrigado!':novo?'Avaliação salva na lista':'Alterações salvas');if(viaLink){salvando=false;location.hash='enviado';return}}
+  try{await gravar(doc);if(doc.conviteId){const env=store.get('sds-enviadas',[])||[];if(!env.includes(doc.id)){env.push(doc.id);store.set('sds-enviadas',env)}}atual=doc;rasc();toast(ehEquipe(doc)?'Autoavaliação enviada. Obrigado!':novo?'Avaliação salva na lista':'Alterações salvas');if(viaLink){salvando=false;location.hash='enviado';return}}
   catch(e){toast(e&&e.code==='chave'?'Chave ou link sem permissão. Peça um link novo à coordenação.':e&&e.code==='invalid_argument'?'Você não tem permissão para salvar nesta lista. Peça acesso de Colaborador a quem compartilhou.':e&&e.code==='quota_exceeded'?'A lista está cheia. Exclua avaliações antigas.':'Não foi possível salvar agora. Tente de novo.')}
   salvando=false;render()}
 
@@ -444,6 +444,11 @@ async function enviarLocais(){
     try{await gravar(d);n++}catch(e){toast('Não foi possível enviar todas. Tente de novo.');break}}
   if(n){toast(`${n} avaliação(ões) enviadas para a lista`);if(modo==='planilha')render()}}
 
+// Respostas por link que ficaram só neste aparelho (antes da planilha estar ligada): reenvia sozinho.
+async function reenviarLinks(){
+  const env=store.get('sds-enviadas',[])||[],pend=locais.filter(a=>a.conviteId&&!env.includes(a.id));let n=0;
+  for(const a of pend){try{await api({acao:'salvar',colecao:'avaliacoes',avaliacao:limpa(a),resumo:resumoPlan(a),linhas:ehEquipe(a)?[]:linhas(a).map(l=>l.split(';')),convite:a.conviteId});env.push(a.id);n++}catch(e){}}
+  if(n){store.set('sds-enviadas',env);toast(`${n} resposta(s) que estavam só neste aparelho foram enviadas para a planilha.`)}}
 // Configurações
 function cfgCampo(t){
   if(t.dataset.cfglista){cfgEd[t.dataset.cfglista]=t.value.split('\n').map(x=>x.trim()).filter(Boolean)}
@@ -573,6 +578,7 @@ async function nomesDe(ids){if(!user)return;const falta=[...new Set(ids)].filter
   const c=window.claude;
   if(!c||!c.use){
     if(!PLAN){if(aba!=='preencher')render();return}
+    reenviarLinks();
     if(acesso.chave)carregarPlanilha();
     setInterval(()=>{if(acesso.chave&&document.visibilityState==='visible'&&(aba==='avaliacoes'||aba==='gestao'))carregarPlanilha()},60000);return}
   c.use('downloads').then(d=>{dl=d;if(dl&&aba!=='preencher')render()}).catch(()=>{});
