@@ -39,6 +39,7 @@ main{max-width:1180px;margin:auto;padding:20px 20px 90px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 18px}
 label.f{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+label.f textarea{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px;font:500 15px/1.4 Montserrat,system-ui,sans-serif;color:var(--ink);resize:vertical;width:100%}
 label.f select,label.f input{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px;font-size:16px;font-weight:500;color:var(--ink);min-height:44px}
 .prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
 .prog .t{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.prog .t i{display:block;height:100%;background:var(--gold)}
@@ -136,8 +137,13 @@ td small{display:block;color:var(--mut);font-size:12px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
 {
-const INS=window.INSTRUMENTO,DIM=INS.dimensoes,NIV=INS.niveis;
-const N=DIM.reduce((s,d)=>s+d.itens.length,0);
+// Instrumento: a versão base vem de instrumento.js; as Configurações criam versões novas (v1, v2...).
+const BASE=JSON.parse(JSON.stringify(window.INSTRUMENTO));BASE.rotulo=BASE.versao;BASE.versao='base';BASE.numero=0;BASE.reavaliacaoDias=90;BASE.divergencia=2;BASE.travaEvidencia=true;BASE.dimensoes.forEach(d=>{if(d.peso==null)d.peso=1});
+let versoes={base:BASE},INS=BASE,DIM=BASE.dimensoes,NIV=BASE.niveis,N=0;
+function aplicar(cfg){INS={...BASE,...cfg,salas:BASE.salas,regioes:BASE.regioes};DIM=INS.dimensoes;NIV=INS.niveis;N=DIM.reduce((s,d)=>s+d.itens.length,0)}
+aplicar(BASE);
+const cfgDe=a=>(a&&versoes[a.versao])||INS;
+function receberVersoes(lista){(lista||[]).forEach(v=>{if(v&&v.versao)versoes[v.versao]=v});const ult=Object.values(versoes).sort((x,y)=>(y.numero||0)-(x.numero||0))[0];if(ult&&ult.versao!==INS.versao){aplicar(ult);if(typeof atual!=='undefined'&&!atual.atualizadoEm&&!atual.exemplo&&atual.origem!=='pdf'&&!Object.keys(atual.r||{}).length){atual.versao=INS.versao;try{localStorage.setItem('sds-rascunho-v3',JSON.stringify(atual))}catch(e){}}}}
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const LINK_CLAUDE='https://claude.ai/artifact/CusyfsGemDjNWxZEYDu5KM';
 const $=id=>document.getElementById(id);
@@ -148,12 +154,12 @@ const hoje=()=>ymd(new Date());
 const somaDias=(d,n)=>{const [y,m,dd]=d.split('-').map(Number);return ymd(new Date(y,m-1,dd+n))};
 const br=d=>(d||'').split('-').reverse().join('/');
 const quando=iso=>{if(!iso)return '';const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
-const mais3=d=>{if(!d)return '';const [y,m,dd]=d.split('-').map(Number);return ymd(new Date(y,m-1+3,dd))};
+const mais3=d=>d?somaDias(d,Number(INS.reavaliacaoDias)||90):'';
 const novoId=p=>(p||'av')+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const vazio=()=>({id:novoId(),tipo:'avaliacao',salaId:'',regiao:'',sala:'',data:hoje(),avaliador:'',funcao:'',respondente:'',r:{}});
+const vazio=()=>({id:novoId(),versao:INS.versao,tipo:'avaliacao',salaId:'',regiao:'',sala:'',data:hoje(),avaliador:'',funcao:'',respondente:'',r:{}});
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const nome=a=>a.sala||'Avaliação sem sala';
-const CAMPOS=['id','tipo','conviteId','salaId','regiao','sala','data','avaliador','funcao','respondente','r','origem','criadoPor','criadoEm','atualizadoPor','atualizadoEm','historico'];
+const CAMPOS=['id','versao','tipo','conviteId','salaId','regiao','sala','data','avaliador','funcao','respondente','r','origem','criadoPor','criadoEm','atualizadoPor','atualizadoEm','historico'];
 const limpa=a=>{const o={};CAMPOS.forEach(k=>{if(a[k]!==undefined)o[k]=a[k]});return JSON.parse(JSON.stringify(o))};
 const ehEquipe=a=>a&&a.tipo==='autoavaliacao';
 const TIPOS_SALA=['Regional','UBS','Universidade','Outra'];
@@ -168,12 +174,17 @@ let remotas=[],convites=[],salasExtra=[],carregou=false,semLista=false,db=null,d
 const PLAN=window.SDS_PLANILHA||'';let acesso=store.get('sds-acesso',{nome:'',chave:''})||{nome:'',chave:''};
 if(window.claude&&window.claude.use)modo='claude';else if(PLAN){modo='planilha';uid=acesso.nome}
 const locais=(store.get('sds-avaliacoes-v3',[])||[]).filter(a=>a&&!a.exemplo);
-if(modo==='local'){convites=store.get('sds-convites',[])||[];salasExtra=store.get('sds-salas',[])||[]}
+if(modo==='local'){convites=store.get('sds-convites',[])||[];salasExtra=store.get('sds-salas',[])||[];receberVersoes(store.get('sds-instrumento',[]))}
 let atual=store.get('sds-rascunho-v3',null)||vazio();
 if(!atual.id||atual.id==='exemplo'&&!atual.exemplo)atual=vazio();
+try{viaLink=!!atual.conviteId&&sessionStorage.getItem('sds-vialink')===atual.conviteId}catch(e){}
 const ROTAS={identificacao:'preencher',avaliacao:'preencher',salvas:'avaliacoes'};
 let aba='avaliacoes',aberta=0,filtro={sala:'',regiao:''},salvando=false,novoConvite={salaId:'',tipo:'avaliador',para:'',prazo:somaDias(hoje(),15)},ultimoLink='';
-const ABAS=[['avaliacoes','Avaliações'],['preencher','Preencher'],['resultado','Resultado'],['gestao','Gestão'],['pdf','Formulário PDF'],['sobre','Como aplicar']];
+const ABAS=[['avaliacoes','Avaliações'],['gestao','Gestão'],['resultado','Resultado'],['config','Configurações'],['pdf','Formulário PDF'],['sobre','Como aplicar']];
+let cfgEd=null,cfgSujo=false;
+const CFG_CAMPOS=['dimensoes','escala','evidencia','funcoes','respondentes','niveis','reavaliacaoDias','divergencia','travaEvidencia'];
+const copiaCfg=C=>{const o={};CFG_CAMPOS.forEach(k=>o[k]=JSON.parse(JSON.stringify(C[k])));return o};
+let viaLink=false;
 const rasc=()=>store.set('sds-rascunho-v3',atual);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3400)}
 const todas=()=>semLista?locais:remotas;
@@ -189,18 +200,22 @@ const statusConvite=c=>todas().some(a=>a.conviteId===c.id)?'ok':c.prazo&&c.prazo
 const ST_TXT={ok:'Respondido',pend:'Pendente',venc:'Vencido'};
 
 function calc(a){
-  const dims=DIM.map((d,i)=>{let sa=0,na=0,se=0,ne=0;d.itens.forEach((_,j)=>{const r=(a.r||{})[`${i}.${j}`]||{};if(r.a!=null){sa+=r.a;na++}if(r.e!=null){se+=r.e;ne++}});return{n:d.n,a:na?sa/(3*na)*100:null,e:ne?se/(3*ne)*100:null}});
+  const C=cfgDe(a),D=C.dimensoes;
+  const dims=D.map((d,i)=>{let sa=0,na=0,se=0,ne=0;d.itens.forEach((_,j)=>{const r=(a.r||{})[`${i}.${j}`]||{};if(r.a!=null){sa+=r.a;na++}if(r.e!=null){se+=r.e;ne++}});return{n:d.n,w:d.peso==null?1:Number(d.peso)||0,a:na?sa/(3*na)*100:null,e:ne?se/(3*ne)*100:null}});
   const va=dims.filter(d=>d.a!=null),ve=dims.filter(d=>d.e!=null);
-  const ga=va.length?va.reduce((s,d)=>s+d.a,0)/va.length:null,ge=ve.length?ve.reduce((s,d)=>s+d.e,0)/ve.length:null;
-  const itens=[];DIM.forEach((d,i)=>d.itens.forEach((t,j)=>{const r=(a.r||{})[`${i}.${j}`]||{};itens.push({k:`${i+1}.${j+1}`,dim:d.n,t:t[0],op:t[2],...r})}));
+  const med=(l,k)=>{const sw=l.reduce((s,d)=>s+d.w,0);return l.length&&sw?l.reduce((s,d)=>s+d[k]*d.w,0)/sw:null};
+  const ga=med(va,'a'),ge=med(ve,'e');
+  const itens=[];D.forEach((d,i)=>d.itens.forEach((t,j)=>{const r=(a.r||{})[`${i}.${j}`]||{};itens.push({k:`${i+1}.${j+1}`,dim:d.n,t:t[0],op:t[2],...r})}));
   const resp=itens.filter(x=>ehEquipe(a)?x.e!=null:x.a!=null).length,g=ehEquipe(a)?ge:ga;
-  return{dims,ga,ge,g,resp,nivel:g==null?null:NIV.find(n=>g>=n[1]&&g<n[2]),itens}}
+  return{dims,ga,ge,g,resp,n:itens.length,C,nivel:g==null?null:C.niveis.find(n=>g>=n[1]&&g<n[2]),itens}}
 
+const faixa=n=>n[1]<=0?`abaixo de ${n[2]}%`:n[2]>100?`${n[1]}% ou mais`:`${n[1]}% a ${n[2]-1}%`;
+const rotuloV=C=>C.versao==='base'?'original':C.versao;
 const opt=(f,ops)=>`<option value="">Selecione</option>${ops.map(o=>`<option${atual[f]===o?' selected':''}>${esc(o)}</option>`).join('')}`;
 const selSala=(attr,val,dis)=>`<select ${attr}${dis?' disabled':''}><option value="">Selecione</option>${REGIOES().map(r=>{const ss=SALAS().filter(s=>s.regiao===r);return ss.length?`<optgroup label="${esc(r)}">${ss.map(x=>`<option value="${esc(x.id)}"${val===x.id?' selected':''}>${esc(x.nome)}</option>`).join('')}</optgroup>`:''}).join('')}</select>`;
 const entrar=()=>`<div class="bar"><h1>Entrar na lista do GT 2</h1></div><div class="card" style="max-width:560px"><p class="note">As avaliações ficam numa planilha do grupo. Informe seu nome, que aparece como quem salvou, e a chave da equipe, que a coordenação passa.</p>${erroAcesso==='chave'?'<p class="warn">Chave incorreta. Confira com a coordenação.</p>':''}
    <div class="grid" style="margin-top:10px"><label class="f">Seu nome<input id="ac-nome" type="text" autocomplete="name" value="${esc(acesso.nome)}"></label><label class="f">Chave da equipe<input id="ac-chave" type="password" autocomplete="off" value=""></label></div>
-   <div class="acts" style="margin-top:12px"><button class="btn p" data-act="entrar">Entrar</button><button class="btn" data-act="nova">Preencher sem entrar</button></div></div>`;
+   <div class="acts" style="margin-top:12px"><button class="btn p" data-act="entrar">Entrar</button></div><p class="note" style="margin-top:12px">Recebeu um link para avaliar uma sala? Abra o próprio link: ele não pede a chave.</p></div>`;
 const precisaEntrar=()=>modo==='planilha'&&(!acesso.chave||!acesso.nome||erroAcesso==='chave');
 
 const V={
@@ -209,10 +224,10 @@ avaliacoes(){
   const L=todas().filter(a=>(!filtro.sala||a.salaId===filtro.sala)&&(!filtro.regiao||a.regiao===filtro.regiao)).slice().sort((x,y)=>(y.data||'').localeCompare(x.data||'')||(y.atualizadoEm||'').localeCompare(x.atualizadoEm||''));
   const pend=!semLista&&carregou?locais.filter(a=>!remotas.some(r=>r.id===a.id)):[];
   const top=`<div class="bar"><div><h1>Avaliações das salas</h1><p class="note" style="margin:4px 0 0">${semLista?'Sem acesso à lista compartilhada agora: mostrando só as avaliações salvas neste navegador.':modo==='planilha'?`Lista compartilhada na planilha do GT 2. Você está como <b>${esc(acesso.nome)}</b>. <button class="btn s" data-act="sair">Trocar</button>`:modo==='claude'?'Lista compartilhada: todo mundo com acesso a esta página vê as mesmas avaliações.':'Protótipo sem planilha ligada: as avaliações ficam neste navegador.'}</p></div>
-   <div class="acts">${podeBaixar()?'<button class="btn" data-act="baixarcsv">Baixar planilha (CSV)</button>':''}<button class="btn" data-act="csv">Copiar para o painel</button><button class="btn p" data-act="nova">Nova avaliação</button></div></div>`;
+   <div class="acts">${podeBaixar()?'<button class="btn" data-act="baixarcsv">Baixar planilha (CSV)</button>':''}<button class="btn" data-act="csv">Copiar para o painel</button><button class="btn p" data-a="gestao">Gerar link de avaliação</button></div></div>`;
   const aviso=pend.length?`<div class="aviso"><span>${pend.length} avaliação(ões) ficaram salvas só neste navegador, na versão anterior.</span><button class="btn s p" data-act="enviar">Enviar para a lista</button></div>`:'';
   if(!carregou&&!semLista&&modo!=='local')return top+'<div class="card"><p class="note">Carregando avaliações...</p></div>';
-  if(!todas().length)return top+aviso+`<div class="card"><h2 style="font-size:17px;margin-bottom:6px">Nenhuma avaliação salva ainda</h2><p>Comece uma avaliação, gere um link na aba Gestão ou carregue um formulário PDF preenchido. Cada avaliação salva aparece aqui, com a data da visita, quem avaliou e quem salvou.</p><div class="acts"><button class="btn p" data-act="nova">Nova avaliação</button><button class="btn" data-a="gestao">Gerar link de avaliação</button><button class="btn" data-act="exemplo">Ver um exemplo</button></div></div>`;
+  if(!todas().length)return top+aviso+`<div class="card"><h2 style="font-size:17px;margin-bottom:6px">Nenhuma avaliação salva ainda</h2><p>As avaliações são preenchidas pelo link que a coordenação gera na aba Gestão, ou chegam pelo formulário PDF. Cada avaliação salva aparece aqui, com a data da visita, quem avaliou e quem salvou.</p><div class="acts"><button class="btn p" data-a="gestao">Gerar link de avaliação</button><button class="btn" data-a="pdf">Carregar PDF preenchido</button><button class="btn" data-act="exemplo">Ver um exemplo</button></div></div>`;
   const porSala=SALAS().map(s=>({s,av:avaliacoesSo().filter(a=>a.salaId===s.id).sort((x,y)=>(x.data||'').localeCompare(y.data||''))})).filter(x=>x.av.length&&(!filtro.sala||x.s.id===filtro.sala)&&(!filtro.regiao||x.s.regiao===filtro.regiao));
   const cards=porSala.length?`<div class="salas">${porSala.map(({s,av})=>{const ult=av[av.length-1],c=calc(ult),prox=mais3(ult.data),late=prox&&prox<hoje(),ant=av.length>1?calc(av[av.length-2]).ga:null;
     return `<div class="sala"><div><h3>${esc(s.nome)}</h3><div class="r">${esc(s.regiao)} | ${av.length} avaliação(ões)</div></div>
@@ -223,15 +238,15 @@ avaliacoes(){
   const filtros=`<div class="filt"><label class="f">Sala${selSala('data-filtro="sala"',filtro.sala).replace('<option value="">Selecione</option>','<option value="">Todas</option>')}</label>
    <label class="f">Região<select data-filtro="regiao"><option value="">Todas</option>${REGIOES().map(r=>`<option${filtro.regiao===r?' selected':''}>${esc(r)}</option>`).join('')}</select></label></div>`;
   const tabela=`<div class="card"><h2 style="font-size:17px;margin-bottom:10px">Todas as avaliações (${L.length})</h2>${filtros}<div class="scroll"><table class="stack"><thead><tr><th>Visita</th><th>Sala</th><th>Nota</th><th>Quem preencheu</th><th>Quem respondeu</th><th>Salva</th><th></th></tr></thead><tbody>
-   ${L.map(a=>{const c=calc(a);return `<tr><td><b>${esc(br(a.data))}</b>${ehEquipe(a)?'<small><span class="tag eq">autoavaliação</span></small>':''}</td><td>${esc(nome(a))}<small>${esc(a.regiao)}</small></td><td><b>${pct(c.g)}</b><small>${ehEquipe(a)?'visão da equipe':c.nivel?esc(c.nivel[0]):''}${c.resp<N?` | ${c.resp} de ${N} itens`:''}</small></td>
+   ${L.map(a=>{const c=calc(a);return `<tr><td><b>${esc(br(a.data))}</b>${ehEquipe(a)?'<small><span class="tag eq">autoavaliação</span></small>':''}</td><td>${esc(nome(a))}<small>${esc(a.regiao)}</small></td><td><b>${pct(c.g)}</b><small>${ehEquipe(a)?'visão da equipe':c.nivel?esc(c.nivel[0]):''}${c.resp<c.n?` | ${c.resp} de ${c.n} itens`:''}</small></td>
     <td>${esc(a.avaliador||'sem nome')}<small>${esc(a.funcao)}</small></td><td>${esc(a.respondente)}</td><td>${esc(quando(a.atualizadoEm))}<small>${a.atualizadoPor?'por '+esc(quem(a.atualizadoPor)):''}${a.origem==='pdf'?' | veio de PDF':''}${a.conviteId?' | por link':''}</small></td>
-    <td style="white-space:nowrap"><button class="btn s" data-act="ver" data-id="${esc(a.id)}">Resultado</button> <button class="btn s" data-act="editar" data-id="${esc(a.id)}">Editar</button> ${podeEscrever?`<button class="btn s d" data-act="excluir" data-id="${esc(a.id)}">Excluir</button>`:''}</td></tr>`}).join('')||`<tr><td colspan="7" class="note">Nenhuma avaliação com esse filtro.</td></tr>`}
+    <td style="white-space:nowrap"><button class="btn s" data-act="ver" data-id="${esc(a.id)}">Resultado</button> <button class="btn s" data-act="editar" data-id="${esc(a.id)}">Corrigir</button> ${podeEscrever?`<button class="btn s d" data-act="excluir" data-id="${esc(a.id)}">Excluir</button>`:''}</td></tr>`}).join('')||`<tr><td colspan="7" class="note">Nenhuma avaliação com esse filtro.</td></tr>`}
    </tbody></table></div><p class="note">Nota em % do esperado. Na autoavaliação, a nota é a visão da equipe. "Salva" é a última vez que alguém salvou. A planilha para o painel leva só as avaliações feitas pelo avaliador, que já trazem a visão da equipe.</p></div>`;
   return top+aviso+cards+tabela},
 
 gestao(){
   if(precisaEntrar())return entrar();
-  const ini=somaDias(hoje(),-90),AV=avaliacoesSo(),S=SALAS();
+  const ini=somaDias(hoje(),-(Number(INS.reavaliacaoDias)||90)),AV=avaliacoesSo(),S=SALAS();
   const ultima=s=>AV.filter(a=>a.salaId===s.id).sort((x,y)=>(y.data||'').localeCompare(x.data||''))[0];
   const emDia=S.filter(s=>{const u=ultima(s);return u&&u.data>=ini}),nunca=S.filter(s=>!ultima(s)),atras=S.filter(s=>{const u=ultima(s);return u&&u.data<ini});
   const cp=convites.filter(c=>statusConvite(c)==='pend'),cv=convites.filter(c=>statusConvite(c)==='venc');
@@ -264,30 +279,65 @@ gestao(){
    <div class="acts" style="margin-top:12px"><button class="btn" data-act="addsala">Cadastrar</button></div>
    <p class="note">As 4 salas do cadastro original não podem ser removidas por aqui. As novas entram em todas as listas de sala.</p></div>`},
 
-preencher(){const c=calc(atual),eq=ehEquipe(atual),cv=atual.conviteId?convites.find(x=>x.id===atual.conviteId)||conviteAtivo||atual.conviteInfo||{}:null;
+preencher(){
+ if(!viaLink&&!atual.atualizadoEm&&atual.origem!=='pdf')return `<div class="card" style="max-width:640px"><h1 style="font-size:22px;margin-bottom:8px">O preenchimento é feito pelo link</h1><p>Cada avaliação é preenchida num link próprio, gerado na aba Gestão para o avaliador ou para a equipe da sala. Quem recebe o link vê só o formulário daquela sala.</p><div class="acts"><button class="btn p" data-a="gestao">Gerar link de avaliação</button><button class="btn" data-a="avaliacoes">Ver avaliações</button></div></div>`;
+ const c=calc(atual),eq=ehEquipe(atual),cv=atual.conviteId?convites.find(x=>x.id===atual.conviteId)||conviteAtivo||atual.conviteInfo||{}:null;
  const st=atual.exemplo?'Exemplo com respostas fictícias: não é salvo. Use "Nova avaliação" para começar uma real.':atual.atualizadoEm?`Salva em ${quando(atual.atualizadoEm)} por ${quem(atual.atualizadoPor)}. O que você mudar aqui só vale depois de salvar de novo.`:'Ainda não salva: as respostas ficam como rascunho neste navegador até você clicar em Salvar.';
  const trava=cv?`<div class="trava">${eq?'<b>Autoavaliação da equipe</b>':'<b>Avaliação por link</b>'}: ${esc(nome(atual))}${cv.prazo?`, prazo ${esc(br(cv.prazo))}`:''}${cv.para?`, para ${esc(cv.para)}`:''}.${atual.daEquipe?` As respostas da autoavaliação da equipe (${esc(br(atual.daEquipe))}) já aparecem como "equipe disse".`:''}</div>`:'';
- return `<div class="bar"><div><h1>${eq?'Autoavaliação da equipe':atual.atualizadoEm?'Editar avaliação':'Nova avaliação'}</h1><p class="note" style="margin:4px 0 0">${esc(nome(atual))}${atual.data?' | '+(eq?'respondida em ':'visita em ')+esc(br(atual.data)):''}</p></div>${cv?'':'<div class="acts"><button class="btn" data-act="nova">Começar outra</button></div>'}</div>
+ return `<div class="bar"><div><h1>${eq?'Autoavaliação da equipe':viaLink?'Avaliação da sala':atual.origem==='pdf'&&!atual.atualizadoEm?'Conferir avaliação do PDF':'Corrigir avaliação'}</h1><p class="note" style="margin:4px 0 0">${esc(nome(atual))}${atual.data?' | '+(eq?'respondida em ':'visita em ')+esc(br(atual.data)):''}</p></div>${viaLink?'':'<div class="acts"><button class="btn" data-a="avaliacoes">Voltar para as avaliações</button></div>'}</div>
  ${trava}
  <div class="card"><h2 style="font-size:16px;margin-bottom:12px">1. Identificação</h2><div class="idc">
   <label class="f">Sala avaliada${selSala('data-f="salaId"',atual.salaId,!!cv)}</label>
   <label class="f">${eq?'Data da resposta':'Data da visita'}<input type="date" data-f="data" value="${esc(atual.data)}"></label>
   <label class="f">${eq?'Nome de quem preenche':'Nome de quem avalia'}<input type="text" data-f="avaliador" value="${esc(atual.avaliador)}" autocomplete="name" placeholder="Nome e sobrenome"></label>
-  ${eq?'':`<label class="f">Função de quem avalia<select data-f="funcao">${opt('funcao',INS.funcoes)}</select></label>`}
-  <label class="f">${eq?'Quem respondeu':'Quem respondeu pela equipe'}<select data-f="respondente">${opt('respondente',INS.respondentes)}</select></label></div>
+  ${eq?'':`<label class="f">Função de quem avalia<select data-f="funcao">${opt('funcao',c.C.funcoes)}</select></label>`}
+  <label class="f">${eq?'Quem respondeu':'Quem respondeu pela equipe'}<select data-f="respondente">${opt('respondente',c.C.respondentes)}</select></label></div>
   <p class="st${atual.atualizadoEm?' ok':''}">${esc(st)}</p></div>
- <div class="card"><h2 style="font-size:16px;margin-bottom:8px">2. Itens</h2><div class="prog"><span>${c.resp} de ${N} itens ${eq?'respondidos':'avaliados'}</span><div class="t"><i style="width:${c.resp/N*100}%"></i></div></div>
+ <div class="card"><h2 style="font-size:16px;margin-bottom:8px">2. Itens</h2><div class="prog"><span>${c.resp} de ${c.n} itens ${eq?'respondidos':'avaliados'}</span><div class="t"><i style="width:${c.resp/c.n*100}%"></i></div></div>
   <p class="note" style="margin:10px 0 0">${eq?'Em cada item, marque a opção que melhor descreve a sala hoje, na visão da equipe. Não há resposta certa: isso ajuda a preparar a visita.':'Em cada item, marque a opção que você confirmou na visita. Depois registre a evidência e se a equipe disse a mesma coisa. Sem evidência vista, não marque acima de 1.'}</p></div>
- ${DIM.map((d,i)=>`<details class="dim"${aberta===i?' open':''} data-dim="${i}"><summary><span class="num">${i+1}</span><div><h2>${esc(d.n)}</h2><p>${esc(d.d)}</p></div><span class="sc">${pct(eq?c.dims[i].e:c.dims[i].a)}</span></summary>
+ ${c.C.dimensoes.map((d,i)=>`<details class="dim"${aberta===i?' open':''} data-dim="${i}"><summary><span class="num">${i+1}</span><div><h2>${esc(d.n)}</h2><p>${esc(d.d)}</p></div><span class="sc">${pct(eq?c.dims[i].e:c.dims[i].a)}</span></summary>
   ${d.itens.map(([t,ev,ops],j)=>{const k=`${i}.${j}`,r=atual.r[k]||{};
    if(eq)return `<div class="item" data-k="${k}"><div class="q"><b>${i+1}.${j+1} ${esc(t)}</b></div><div class="lista" role="radiogroup" aria-label="Como a equipe vê">${ops.map((o,v)=>`<button type="button" role="radio" aria-checked="${r.e===v}" data-set="e" data-v="${v}"><span class="rd"></span><span><span class="n">${v}</span>${esc(o)}</span></button>`).join('')}</div></div>`;
-   const alerta=r.a>1&&r.v!=null&&r.v!==0;
+   const alerta=c.C.travaEvidencia!==false&&r.a>1&&r.v!=null&&r.v!==0;
    return `<div class="item" data-k="${k}"><div class="q"><b>${i+1}.${j+1} ${esc(t)}</b><small>Evidência a verificar: ${esc(ev)}</small></div>
    <div class="lista" role="radiogroup" aria-label="O que você confirmou">${ops.map((o,v)=>`<button type="button" role="radio" aria-checked="${r.a===v}" data-set="a" data-v="${v}"><span class="rd"></span><span><span class="n">${v}</span>${esc(o)}</span>${r.e===v&&r.a!==v?'<span class="tag eq">equipe disse</span>':''}</button>`).join('')}</div>
-   ${r.a!=null?`<div class="lbl">Evidência</div><div class="seg" role="group" aria-label="Evidência">${INS.evidencia.map((e,v)=>`<button type="button" data-set="v" data-v="${v}" aria-pressed="${r.v===v}">${esc(e)}</button>`).join('')}</div>${alerta?'<span class="warn">Nota acima de 1 sem evidência vista. Confira antes de seguir.</span>':''}
+   ${r.a!=null?`<div class="lbl">Evidência</div><div class="seg" role="group" aria-label="Evidência">${c.C.evidencia.map((e,v)=>`<button type="button" data-set="v" data-v="${v}" aria-pressed="${r.v===v}">${esc(e)}</button>`).join('')}</div>${alerta?'<span class="warn">Nota acima de 1 sem evidência vista. Confira antes de seguir.</span>':''}
    <div class="lbl">A equipe disse a mesma coisa?</div><div class="seg" role="group" aria-label="Visão da equipe"><button type="button" data-set="e" data-v="${r.a}" aria-pressed="${r.e===r.a}">Sim</button>${ops.map((o,v)=>v===r.a?'':`<button type="button" data-set="e" data-v="${v}" aria-pressed="${r.e===v}">Não, disse ${v}</button>`).join('')}</div>`:`<p class="dica">${r.e!=null?`A equipe disse ${r.e}. Marque o que você confirmou na visita.`:'Marque o que você confirmou na visita.'}</p>`}
 </div>`}).join('')}</details>`).join('')}`},
 
+config(){
+  if(precisaEntrar())return entrar();
+  if(!cfgEd){cfgEd=copiaCfg(INS);cfgSujo=false}
+  const E=cfgEd,inp=(path,val,extra='')=>`<input data-cfg="${path}" value="${esc(val)}" ${extra}>`,area=(path,val)=>`<textarea data-cfg="${path}" rows="2">${esc(val)}</textarea>`;
+  const lista=(k,rot)=>`<label class="f">${rot}<textarea data-cfglista="${k}" rows="${Math.max(3,E[k].length)}">${esc(E[k].join('\n'))}</textarea><span class="note">Uma opção por linha.</span></label>`;
+  const hist=Object.values(versoes).sort((x,y)=>(y.numero||0)-(x.numero||0));
+  const usos=v=>todas().filter(a=>(a.versao||'base')===v.versao).length;
+  return `<div class="bar"><div><h1>Configurações do instrumento</h1><p class="note" style="margin:4px 0 0">Versão em uso: <b>${esc(rotuloV(INS))}</b>. Salvar cria uma versão nova: quem preencher depois usa a nova, e as avaliações já salvas continuam calculadas com a versão em que foram feitas.</p></div></div>
+  <div class="card"><h2 style="font-size:17px;margin-bottom:12px">Métricas</h2>
+   <div class="grid">${E.niveis.map((n,i)=>`<div><label class="f">Nível ${i+1}${inp(`niveis.${i}.0`,n[0])}</label><label class="f" style="margin-top:6px">A partir de (% do esperado)${inp(`niveis.${i}.1`,n[1],'type="number" min="0" max="100" data-num="1"'+(i===0?' disabled':''))}</label><label class="f" style="margin-top:6px">O que significa${area(`niveis.${i}.3`,n[3]||'')}</label></div>`).join('')}</div>
+   <div class="grid" style="margin-top:14px"><label class="f">Reavaliar a cada (dias)${inp('reavaliacaoDias',E.reavaliacaoDias,'type="number" min="7" data-num="1"')}</label>
+    <label class="f">Divergência avaliador x equipe a partir de (pontos)${inp('divergencia',E.divergencia,'type="number" min="1" max="3" data-num="1"')}</label>
+    <label class="f">Regra da evidência<select data-cfg="travaEvidencia" data-bool="1"><option value="1"${E.travaEvidencia!==false?' selected':''}>Sem evidência vista, avisar se a nota passar de 1</option><option value="0"${E.travaEvidencia===false?' selected':''}>Não avisar</option></select></label></div>
+   <p class="note">A nota da sala é a média das dimensões ponderada pelo peso de cada uma (em Perguntas). Peso 1 em todas dá a média simples.</p></div>
+  <div class="card"><h2 style="font-size:17px;margin-bottom:12px">Respostas</h2>
+   <div class="grid">${E.escala.map((n,i)=>`<label class="f">Nome da nota ${i}${inp(`escala.${i}`,n)}</label>`).join('')}</div>
+   <div class="grid" style="margin-top:12px">${lista('evidencia','Opções de evidência')}${lista('funcoes','Função de quem avalia')}${lista('respondentes','Quem respondeu pela equipe')}</div>
+   <p class="note">Cada item tem 4 opções, da nota 0 à nota 3: o texto delas fica em cada pergunta, abaixo. A primeira opção de evidência é a "vista", usada na regra da evidência.</p></div>
+  <div class="bar" style="margin-top:20px"><h2 style="font-size:20px">Perguntas (${E.dimensoes.reduce((s,d)=>s+d.itens.length,0)} itens em ${E.dimensoes.length} dimensões)</h2><button class="btn" data-act="cfg-adddim">Adicionar dimensão</button></div>
+  ${E.dimensoes.map((d,i)=>`<details class="dim"${i===aberta?' open':''} data-dim="${i}"><summary><span class="num">${i+1}</span><div><h2>${esc(d.n)}</h2><p>${d.itens.length} itens | peso ${esc(d.peso??1)}</p></div><span></span></summary>
+   <div class="item"><div class="grid"><label class="f">Nome da dimensão${inp(`dimensoes.${i}.n`,d.n)}</label><label class="f">Descrição${inp(`dimensoes.${i}.d`,d.d||'')}</label><label class="f">Peso${inp(`dimensoes.${i}.peso`,d.peso??1,'type="number" min="0" step="0.5" data-num="1"')}</label></div>
+    <div class="acts" style="margin-top:10px"><button class="btn s" data-act="cfg-movdim" data-i="${i}" data-dir="-1"${i===0?' disabled':''}>Subir</button><button class="btn s" data-act="cfg-movdim" data-i="${i}" data-dir="1"${i===E.dimensoes.length-1?' disabled':''}>Descer</button><button class="btn s d" data-act="cfg-deldim" data-i="${i}"${E.dimensoes.length<2?' disabled':''}>Remover dimensão</button></div></div>
+   ${d.itens.map((it,j)=>`<div class="item"><div class="grid"><label class="f">Pergunta ${i+1}.${j+1}${area(`dimensoes.${i}.itens.${j}.0`,it[0])}</label><label class="f">Evidência a verificar${area(`dimensoes.${i}.itens.${j}.1`,it[1])}</label></div>
+    <div class="grid" style="margin-top:8px">${[0,1,2,3].map(v=>`<label class="f">Opção ${v} (${esc(E.escala[v]||'')})${area(`dimensoes.${i}.itens.${j}.2.${v}`,(it[2]||[])[v]||'')}</label>`).join('')}</div>
+    <div class="acts" style="margin-top:8px"><button class="btn s" data-act="cfg-movitem" data-i="${i}" data-j="${j}" data-dir="-1"${j===0?' disabled':''}>Subir</button><button class="btn s" data-act="cfg-movitem" data-i="${i}" data-j="${j}" data-dir="1"${j===d.itens.length-1?' disabled':''}>Descer</button><button class="btn s d" data-act="cfg-delitem" data-i="${i}" data-j="${j}"${d.itens.length<2?' disabled':''}>Remover pergunta</button></div></div>`).join('')}
+   <div class="item"><button class="btn s" data-act="cfg-additem" data-i="${i}">Adicionar pergunta</button></div></details>`).join('')}
+  <div class="card"><h2 style="font-size:17px;margin-bottom:10px">Versões</h2><div class="scroll"><table class="stack"><thead><tr><th>Versão</th><th>Criada</th><th>Itens</th><th>Avaliações feitas nela</th></tr></thead><tbody>${hist.map(v=>`<tr><td><b>${esc(rotuloV(v))}</b>${v.versao===INS.versao?' <span class="tag">em uso</span>':''}</td><td>${v.criadoEm?esc(quando(v.criadoEm))+'<small>por '+esc(quem(v.criadoPor))+'</small>':'instrumento.js'}</td><td>${v.dimensoes.reduce((s,d)=>s+d.itens.length,0)}</td><td>${usos(v)}</td></tr>`).join('')}</tbody></table></div>
+   <p class="note">O formulário PDF segue a versão original. Se mudar as perguntas, o PDF precisa ser gerado de novo (ferramentas/gerar-pdf.mjs).</p></div>`},
+enviado(){const c=calc(atual),eq=ehEquipe(atual);
+ return `<div class="card" style="max-width:680px"><h1 style="font-size:24px;margin-bottom:8px">${eq?'Autoavaliação enviada':'Avaliação enviada'}</h1>
+  <p>${esc(nome(atual))}, ${eq?'respondida':'visita'} em ${esc(br(atual.data))}. ${c.resp} de ${c.n} itens ${eq?'respondidos':'avaliados'}${c.g!=null?`, ${pct(c.g)} do esperado (${c.nivel?esc(c.nivel[0]):''})`:''}.</p>
+  <p class="note">${eq?'Obrigado! A coordenação já recebeu as respostas, e o avaliador vai encontrá-las na visita.':'A coordenação já recebeu a avaliação. Mostre o resultado à equipe e combine de 2 a 3 prioridades para o plano de ação.'}</p>
+  <div class="acts">${eq?'':'<button class="btn p" data-a="resultado">Ver resultado com a equipe</button>'}<button class="btn" data-a="preencher">Corrigir respostas</button></div></div>`},
 pdf(){return `<div class="bar"><h1>Formulário PDF</h1></div>
  <div class="grid" style="align-items:start"><div class="card"><h2 style="font-size:16px;margin-bottom:8px">1. Baixar o formulário em branco</h2>
   <p>O PDF tem as mesmas opções da tela Preencher, para marcar no computador ou no celular, até sem internet, ou imprimir e marcar à caneta. São 6 páginas.</p>
@@ -298,15 +348,15 @@ pdf(){return `<div class="bar"><h1>Formulário PDF</h1></div>
   <label class="drop" id="drop"><input type="file" id="arq" accept="application/pdf,.pdf"><b>Clique para escolher o PDF</b><br><span class="note">ou arraste o arquivo para cá</span></label>
   <p class="note" id="pdfmsg">As marcações vão para a tela Preencher, para você conferir, completar o nome de quem avaliou e salvar na lista.</p></div></div>`},
 
-resultado(){const c=calc(atual),eq=ehEquipe(atual);if(!c.resp)return `<div class="card"><h1>Sem respostas ainda</h1><p>Abra uma avaliação na lista, preencha uma nova ou carregue um PDF preenchido.</p><div class="acts"><button class="btn p" data-a="avaliacoes">Ver avaliações</button><button class="btn" data-a="preencher">Preencher</button></div></div>`;
+resultado(){const c=calc(atual),eq=ehEquipe(atual);if(!c.resp)return `<div class="card"><h1>Sem respostas ainda</h1><p>Abra uma avaliação na lista para ver o resultado.</p><div class="acts"><button class="btn p" data-a="avaliacoes">Ver avaliações</button><button class="btn" data-a="gestao">Gerar link de avaliação</button></div></div>`;
  const nota=x=>eq?x.e:x.a;
- const fortes=c.itens.filter(x=>nota(x)===3),prio=c.itens.filter(x=>nota(x)!=null&&nota(x)<=1).sort((a,b)=>nota(a)-nota(b)),div=eq?[]:c.itens.filter(x=>x.a!=null&&x.e!=null&&Math.abs(x.a-x.e)>=2);
+ const fortes=c.itens.filter(x=>nota(x)===3),prio=c.itens.filter(x=>nota(x)!=null&&nota(x)<=1).sort((a,b)=>nota(a)-nota(b)),div=eq?[]:c.itens.filter(x=>x.a!=null&&x.e!=null&&Math.abs(x.a-x.e)>=(Number(c.C.divergencia)||2));
  const vd=c.dims.filter(d=>(eq?d.e:d.a)!=null),gd=d=>eq?d.e:d.a,pior=vd.reduce((a,b)=>gd(b)<gd(a)?b:a),melhor=vd.reduce((a,b)=>gd(b)>gd(a)?b:a);
  const hist=(atual.historico||[]).slice().reverse();
- return `<div class="bar"><div><h1>${esc(nome(atual))}: ${eq?'na visão da equipe, ':''}sala ${c.nivel?esc(c.nivel[0].toLowerCase()):''}, com ${pct(c.g)} do esperado</h1><p class="note" style="margin:4px 0 0">Ponto mais forte: ${esc(melhor.n)} (${pct(gd(melhor))}). Mais frágil: ${esc(pior.n)} (${pct(gd(pior))}).</p></div><div class="acts"><button class="btn" data-a="preencher">Editar respostas</button>${podeBaixar()?'<button class="btn" data-act="baixarres">Baixar resumo</button>':''}<button class="btn" data-act="copiar">Copiar resumo</button>${eq?'':'<button class="btn" data-act="csv1">Copiar para o painel</button>'}</div></div>
+ return `<div class="bar"><div><h1>${esc(nome(atual))}: ${eq?'na visão da equipe, ':''}sala ${c.nivel?esc(c.nivel[0].toLowerCase()):''}, com ${pct(c.g)} do esperado</h1><p class="note" style="margin:4px 0 0">Ponto mais forte: ${esc(melhor.n)} (${pct(gd(melhor))}). Mais frágil: ${esc(pior.n)} (${pct(gd(pior))}).</p></div><div class="acts"><button class="btn" data-a="preencher">${viaLink?'Voltar ao formulário':'Corrigir respostas'}</button>${podeBaixar()?'<button class="btn" data-act="baixarres">Baixar resumo</button>':''}<button class="btn" data-act="copiar">Copiar resumo</button>${eq?'':'<button class="btn" data-act="csv1">Copiar para o painel</button>'}</div></div>
  <div class="card meta"><div><span>${eq?'Respondida em':'Visita'}</span>${esc(br(atual.data))||'sem data'}</div><div><span>${eq?'Quem preencheu':'Quem avaliou'}</span>${esc(atual.avaliador||'sem nome')}${atual.funcao&&!eq?', '+esc(atual.funcao):''}</div><div><span>Quem respondeu</span>${esc(atual.respondente||'não informado')}</div><div><span>Situação</span>${atual.exemplo?'exemplo, não salvo':atual.atualizadoEm?`salva em ${esc(quando(atual.atualizadoEm))} por ${esc(quem(atual.atualizadoPor))}`:'rascunho, ainda não salva'}</div></div>
  <div class="card big"><div class="score"><b>${pct(c.g)}</b><span>${eq?'autoavaliação da equipe':'nota do avaliador'}</span><br><em>${c.nivel?esc(c.nivel[0]):''}</em>${eq?'':`<div style="color:#c9d2f4;margin-top:10px;font-size:13px">Visão da equipe: ${pct(c.ge)}</div>`}</div>
-  <div><h2 style="font-size:16px">Nível de maturidade</h2><div class="lvl">${NIV.map(n=>`<div class="${c.nivel&&c.nivel[0]===n[0]?'on':''}"><b>${esc(n[0])}</b>${n[1]===0?'abaixo de 40%':n[2]>100?'70% ou mais':'40% a 69%'}</div>`).join('')}</div><p class="note">${c.nivel?esc(c.nivel[3]):''}</p></div></div>
+  <div><h2 style="font-size:16px">Nível de maturidade</h2><div class="lvl">${c.C.niveis.map(n=>`<div class="${c.nivel&&c.nivel[0]===n[0]?'on':''}"><b>${esc(n[0])}</b>${faixa(n)}</div>`).join('')}</div>${c.C.versao!==INS.versao?`<p class="note">Calculada com a versão ${esc(rotuloV(c.C))} do instrumento.</p>`:''}<p class="note">${c.nivel?esc(c.nivel[3]):''}</p></div></div>
  <div class="card"><h2 style="font-size:16px;margin-bottom:10px">Resultado por dimensão</h2><div class="leg">${eq?'':'<span><i style="background:var(--sel)"></i>Avaliador</span>'}<span><i style="background:var(--eq)"></i>Equipe</span></div>
   <div class="dimres">${c.dims.map((d,i)=>`<div class="dr"><span>${i+1}. ${esc(d.n)}</span><div class="bs">${eq?'':`<div class="a"><i style="width:${d.a||0}%"></i></div>`}<div class="e"><i style="width:${d.e||0}%"></i></div></div><span class="v">${eq?`<b>${pct(d.e)}</b>`:`<b>${pct(d.a)}</b> | ${pct(d.e)}`}</span></div>`).join('')}</div></div>
  <div class="grid" style="align-items:start">
@@ -318,7 +368,7 @@ resultado(){const c=calc(atual),eq=ehEquipe(atual);if(!c.resp)return `<div class
 sobre(){return `<div class="bar"><h1>Como aplicar</h1></div><div class="card"><ol class="lst">
  <li><b>Planeje:</b> na aba Gestão, veja que salas estão atrasadas e gere os links. Um link para a equipe responder a autoavaliação antes da visita e outro para o avaliador usar na visita.</li>
  <li><b>Antes da visita:</b> combine com a coordenação da sala e peça que separem as evidências (atas, boletins, painel, plano de ação).</li>
- <li><b>Na visita:</b> use o link, a tela Preencher ou o formulário PDF. Para cada item, pergunte à equipe, peça para ver a evidência e marque a opção que você confirmou (é a que vale para a nota). Se a equipe já respondeu a autoavaliação, a resposta dela aparece como "equipe disse".</li>
+ <li><b>Na visita:</b> o avaliador abre o link dele (ou usa o formulário PDF, depois carregado na aba Formulário PDF). Para cada item, pergunte à equipe, peça para ver a evidência e marque a opção que você confirmou (é a que vale para a nota). Se a equipe já respondeu a autoavaliação, a resposta dela aparece como "equipe disse".</li>
  <li><b>Evidência:</b> sem evidência vista, a nota do avaliador não passa de 1.</li>
  <li><b>Salve:</b> a avaliação entra na lista com a data da visita, quem avaliou e quem salvou. Edições ficam registradas no histórico.</li>
  <li><b>Feche com a equipe:</b> mostre o Resultado, converse sobre as divergências e escolha de 2 a 3 prioridades para o plano de ação.</li>
@@ -329,14 +379,16 @@ sobre(){return `<div class="bar"><h1>Como aplicar</h1></div><div class="card"><o
  <h2 style="font-size:16px;margin:16px 0 8px">Base</h2>
  <p class="note">Dimensões construídas a partir do POP de Criação de Sala de Situação da SDS/UnB, do conceito de Sala de Situação da OPAS e do Ministério da Saúde e das notas metodológicas do Componente Qualidade da APS. Versão ${esc(INS.versao)}, para validação com a coordenação do GT 2 e piloto na Sala de Situação da Região Norte.</p></div>`}};
 
-function rodape(){const f=$('foot');if(aba!=='preencher'){f.hidden=true;return}
+function rodape(){const f=$('foot');
+  if(aba==='config'&&cfgEd&&!precisaEntrar()){f.hidden=false;f.innerHTML=`<div><span class="note">${cfgSujo?'Alterações ainda não salvas':'Sem alterações'}</span><div class="acts"><button class="btn" data-act="cfg-desc"${cfgSujo?'':' disabled'}>Descartar alterações</button><button class="btn" data-act="cfg-padrao">Voltar ao original</button><button class="btn p" data-act="cfg-salvar"${cfgSujo&&!salvando?'':' disabled'}>${salvando?'Salvando...':'Salvar nova versão'}</button></div></div>`;return}
+  if(aba!=='preencher'){f.hidden=true;return}
   const c=calc(atual);f.hidden=false;
-  f.innerHTML=`<div><span class="note">${c.resp} de ${N} itens | ${esc(nome(atual))}</span><div class="acts"><button class="btn" data-a="resultado">Ver resultado</button><button class="btn p" data-act="salvar"${atual.exemplo||salvando?' disabled':''}>${salvando?'Salvando...':atual.atualizadoEm?'Salvar alterações':ehEquipe(atual)?'Enviar autoavaliação':'Salvar avaliação'}</button></div></div>`}
-function render(){$('nav').innerHTML=ABAS.map(([k,n])=>`<button type="button" data-a="${k}"${k===aba?' aria-current="page"':''}>${n}</button>`).join('');$('main').innerHTML=(V[aba]||V.avaliacoes)();rodape();if(aba==='pdf')ligarPdf()}
+  f.innerHTML=`<div><span class="note">${c.resp} de ${c.n} itens | ${esc(nome(atual))}</span><div class="acts"><button class="btn" data-a="resultado">Ver resultado</button><button class="btn p" data-act="salvar"${atual.exemplo||salvando?' disabled':''}>${salvando?'Salvando...':atual.atualizadoEm?'Salvar alterações':ehEquipe(atual)?'Enviar autoavaliação':'Salvar avaliação'}</button></div></div>`}
+function render(){const iso=viaLink&&['preencher','resultado','enviado'].includes(aba);$('nav').hidden=iso;$('nav').innerHTML=iso?'':ABAS.map(([k,n])=>`<button type="button" data-a="${k}"${k===aba?' aria-current="page"':''}>${n}</button>`).join('');$('main').innerHTML=(V[aba]||V.avaliacoes)();rodape();if(aba==='pdf')ligarPdf()}
 function go(a){
   if(a&&a.startsWith('convite-')){abrirConvite(a.slice(8));return}
-  aba=ROTAS[a]||(ABAS.some(x=>x[0]===a)?a:'avaliacoes');render();window.scrollTo(0,0)}
-function linhas(a){const c=calc(a),out=[];c.itens.forEach(x=>out.push([a.id,a.salaId||'',a.regiao,a.sala,a.data,a.funcao,a.respondente,x.dim,x.k,x.t,x.a??'',x.e??'',x.v!=null?INS.evidencia[x.v]:''].map(v=>String(v).replace(/[;\n\r]/g,',')).join(';')));return out}
+  aba=ROTAS[a]||(ABAS.some(x=>x[0]===a)||a==='preencher'||a==='enviado'?a:'avaliacoes');if(viaLink&&!['preencher','resultado','enviado'].includes(aba)){viaLink=false;try{sessionStorage.removeItem('sds-vialink')}catch(e){}}render();window.scrollTo(0,0)}
+function linhas(a){const c=calc(a),out=[];c.itens.forEach(x=>out.push([a.id,a.salaId||'',a.regiao,a.sala,a.data,a.funcao,a.respondente,x.dim,x.k,x.t,x.a??'',x.e??'',x.v!=null?(cfgDe(a).evidencia[x.v]||''):''].map(v=>String(v).replace(/[;\n\r]/g,',')).join(';')));return out}
 const CAB='AvaliacaoID;SalaID;Região;Sala;Data;Função;Respondente;Dimensão;Item;Descrição;NotaAvaliador;NotaEquipe;Evidência';
 const csvTodas=()=>[CAB,...avaliacoesSo().flatMap(linhas)].join('\n');
 function copiar(t,ok){try{navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast('O navegador bloqueou a cópia. Selecione o texto e copie.'))}catch(e){toast('O navegador bloqueou a cópia.')}}
@@ -349,7 +401,7 @@ async function baixar(nomeArq,data,ok){if(!dl){if(modo==='claude')return;const a
 // Armazenamento: claude.ai (db), planilha Google (Apps Script) ou este navegador
 async function api(corpo){const r=await fetch(PLAN,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...corpo,chave:acesso.chave})});const j=await r.json();if(!j.ok)throw {code:j.erro||'erro'};return j}
 function resumoPlan(a){const c=calc(a);return{nota:c.g==null?'':Math.round(c.g),nivel:c.nivel?c.nivel[0]:'',itens:c.resp}}
-const LOCAL={convites:'sds-convites',salas:'sds-salas'};
+const LOCAL={convites:'sds-convites',salas:'sds-salas',instrumento:'sds-instrumento'};
 async function gravarCol(col,doc){
   if(modo==='claude')return db.collection(col).doc(doc.id).set(doc);
   if(modo==='planilha'){await api({acao:'salvar',colecao:col,doc});return}
@@ -364,7 +416,7 @@ async function gravar(doc){
   const i=remotas.findIndex(a=>a.id===doc.id);if(i>=0)remotas[i]=doc;else remotas.push(doc)}
 async function apagar(id){if(modo==='claude')return db.collection('avaliacoes').doc(id).delete();await api({acao:'excluir',colecao:'avaliacoes',id});remotas=remotas.filter(a=>a.id!==id)}
 async function carregarPlanilha(){
-  try{const j=await api({acao:'listar'});remotas=j.avaliacoes||[];convites=j.convites||[];salasExtra=j.salas||[];carregou=true;semLista=false;erroAcesso=''}
+  try{const j=await api({acao:'listar'});remotas=j.avaliacoes||[];convites=j.convites||[];salasExtra=j.salas||[];receberVersoes(j.instrumento);carregou=true;semLista=false;erroAcesso=''}
   catch(e){erroAcesso=e&&e.code==='chave'?'chave':'rede';if(erroAcesso==='rede'&&!carregou)semLista=true}
   if(aba!=='preencher')render();else rodape()}
 const salvarLocal=doc=>{const L=store.get('sds-avaliacoes-v3',[])||[];const i=L.findIndex(a=>a.id===doc.id);if(i>=0)L[i]=doc;else L.unshift(doc);store.set('sds-avaliacoes-v3',L);locais.splice(0,locais.length,...L.filter(a=>!a.exemplo))};
@@ -377,9 +429,9 @@ async function salvar(){
   const agora=new Date().toISOString(),novo=!atual.atualizadoEm,por=uid||atual.avaliador||'';
   const doc=limpa(atual);doc.atualizadoEm=agora;doc.atualizadoPor=por;if(novo){doc.criadoEm=agora;doc.criadoPor=por}
   doc.historico=[...(atual.historico||[]),{em:agora,por,acao:novo?(atual.conviteId?'enviada pelo link':atual.origem==='pdf'?'criada a partir do PDF':'criada'):'editada'}].slice(-30);
-  if(semLista||modo==='local'){salvarLocal(doc);atual=doc;rasc();render();toast(modo==='local'?'Salva neste navegador.':'Salva neste navegador (sem acesso à lista compartilhada).');return}
+  if(semLista||modo==='local'){salvarLocal(doc);atual=doc;rasc();if(viaLink){location.hash='enviado';toast('Salva neste navegador.');return}render();toast(modo==='local'?'Salva neste navegador.':'Salva neste navegador (sem acesso à lista compartilhada).');return}
   salvando=true;rodape();
-  try{await gravar(doc);atual=doc;rasc();toast(ehEquipe(doc)?'Autoavaliação enviada. Obrigado!':novo?'Avaliação salva na lista':'Alterações salvas')}
+  try{await gravar(doc);atual=doc;rasc();toast(ehEquipe(doc)?'Autoavaliação enviada. Obrigado!':novo?'Avaliação salva na lista':'Alterações salvas');if(viaLink){salvando=false;location.hash='enviado';return}}
   catch(e){toast(e&&e.code==='chave'?'Chave ou link sem permissão. Peça um link novo à coordenação.':e&&e.code==='invalid_argument'?'Você não tem permissão para salvar nesta lista. Peça acesso de Colaborador a quem compartilhou.':e&&e.code==='quota_exceeded'?'A lista está cheia. Exclua avaliações antigas.':'Não foi possível salvar agora. Tente de novo.')}
   salvando=false;render()}
 
@@ -389,23 +441,57 @@ async function enviarLocais(){
     try{await gravar(d);n++}catch(e){toast('Não foi possível enviar todas. Tente de novo.');break}}
   if(n){toast(`${n} avaliação(ões) enviadas para a lista`);if(modo==='planilha')render()}}
 
+// Configurações
+function cfgCampo(t){
+  if(t.dataset.cfglista){cfgEd[t.dataset.cfglista]=t.value.split('\n').map(x=>x.trim()).filter(Boolean)}
+  else{const ks=t.dataset.cfg.split('.');let o=cfgEd;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];let v=t.value;if(t.dataset.num)v=v===''?'':Number(v);if(t.dataset.bool)v=v==='1';o[ks[ks.length-1]]=v;
+    if(ks[0]==='niveis'&&ks[2]==='1'){cfgEd.niveis.forEach((n,i)=>{n[2]=i<cfgEd.niveis.length-1?Number(cfgEd.niveis[i+1][1]):101})}}
+  const era=cfgSujo;cfgSujo=true;if(!era)rodape()}
+function cfgValida(E){
+  if(!E.dimensoes.length)return 'Deixe pelo menos uma dimensão.';
+  for(const [i,d] of E.dimensoes.entries()){if(!String(d.n).trim())return `A dimensão ${i+1} está sem nome.`;if(!d.itens.length)return `A dimensão ${i+1} está sem perguntas.`;
+    for(const [j,it] of d.itens.entries()){if(!String(it[0]).trim())return `A pergunta ${i+1}.${j+1} está sem texto.`;if((it[2]||[]).length<4||it[2].some(o=>!String(o).trim()))return `A pergunta ${i+1}.${j+1} precisa das 4 opções.`}}
+  if(E.escala.some(x=>!String(x).trim()))return 'Dê nome às 4 notas da escala.';
+  if(!E.evidencia.length||!E.funcoes.length||!E.respondentes.length)return 'As listas de evidência, função e quem respondeu não podem ficar vazias.';
+  for(let i=1;i<E.niveis.length;i++)if(!(Number(E.niveis[i][1])>Number(E.niveis[i-1][1])))return 'As faixas dos níveis precisam crescer de um nível para o outro.';
+  if(!(Number(E.reavaliacaoDias)>0))return 'Informe de quantos em quantos dias reavaliar.';
+  return ''}
+async function cfgAcao(act,b){
+  const E=cfgEd,i=Number(b.dataset.i),j=Number(b.dataset.j),dir=Number(b.dataset.dir);let mudou=true;
+  if(act==='cfg-adddim'){E.dimensoes.push({n:'Nova dimensão',d:'',peso:1,itens:[['Nova pergunta','',['','','','']]]});aberta=E.dimensoes.length-1}
+  else if(act==='cfg-deldim'){if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Confirmar remoção';return}E.dimensoes.splice(i,1)}
+  else if(act==='cfg-movdim'){const [x]=E.dimensoes.splice(i,1);E.dimensoes.splice(i+dir,0,x);aberta=i+dir}
+  else if(act==='cfg-additem'){E.dimensoes[i].itens.push(['Nova pergunta','',['','','','']]);aberta=i}
+  else if(act==='cfg-delitem'){if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Confirmar';return}E.dimensoes[i].itens.splice(j,1);aberta=i}
+  else if(act==='cfg-movitem'){const L=E.dimensoes[i].itens,[x]=L.splice(j,1);L.splice(j+dir,0,x);aberta=i}
+  else if(act==='cfg-desc'){cfgEd=null;mudou=false}
+  else if(act==='cfg-padrao'){cfgEd=copiaCfg(BASE)}
+  else if(act==='cfg-salvar'){const erro=cfgValida(E);if(erro){toast(erro);return}
+    const num=Math.max(0,...Object.values(versoes).map(v=>v.numero||0))+1,v={...JSON.parse(JSON.stringify(E)),id:'v'+num,versao:'v'+num,numero:num,criadoEm:new Date().toISOString(),criadoPor:uid||acesso.nome||''};
+    v.dimensoes.forEach(d=>d.peso=d.peso===''?1:Number(d.peso));
+    salvando=true;rodape();
+    try{await gravarCol('instrumento',v);receberVersoes([v]);cfgEd=null;cfgSujo=false;toast(`Versão ${v.versao} salva: vale para as próximas avaliações.`)}catch(e){toast('Não foi possível salvar a configuração agora.')}
+    salvando=false;render();return}
+  if(mudou)cfgSujo=true;else cfgSujo=false;
+  const y=window.scrollY;render();window.scrollTo(0,y)}
+
 // Links (convites)
 async function gerarLink(){const nc=novoConvite;if(!nc.salaId){toast('Escolha a sala.');return}
   const c={id:novoId('cv'),salaId:nc.salaId,tipo:nc.tipo,para:nc.para.trim(),prazo:nc.prazo,criadoEm:new Date().toISOString(),criadoPor:uid||acesso.nome||''};
   try{await gravarCol('convites',c);if(modo!=='claude')convites.push(c);ultimoLink=linkConvite(c);novoConvite={...nc,para:''};render();copiar(ultimoLink,'Link gerado e copiado')}
   catch(e){toast('Não foi possível gerar o link agora.')}}
 function prepararConvite(c,auto){
-  if(atual.conviteId===c.id&&!atual.atualizadoEm){aba='preencher';location.hash='preencher';return}
+  if(atual.conviteId===c.id){conviteAtivo=c;viaLink=true;try{sessionStorage.setItem('sds-vialink',c.id)}catch(e){}if(location.hash==='#preencher')go('preencher');else location.hash='preencher';return}
   const s=SALA(c.salaId)||{nome:c.salaId,regiao:''};
   const a=vazio();Object.assign(a,{conviteInfo:{prazo:c.prazo,para:c.para},tipo:c.tipo==='equipe'?'autoavaliacao':'avaliacao',conviteId:c.id,salaId:c.salaId,sala:s.nome,regiao:s.regiao,avaliador:c.para||''});
-  if(c.tipo!=='equipe'){const eq=auto||todas().filter(x=>ehEquipe(x)&&x.salaId===c.salaId&&x.data>=somaDias(hoje(),-90)).sort((x,y)=>(y.data||'').localeCompare(x.data||''))[0];
-    if(eq){Object.entries(eq.r||{}).forEach(([k,v])=>{if(v&&v.e!=null)a.r[k]={e:v.e}});a.daEquipe=eq.data}}
-  atual=a;conviteAtivo=c;rasc();location.hash='preencher'}
+  if(c.tipo!=='equipe'){const eq0=auto||todas().filter(x=>ehEquipe(x)&&x.salaId===c.salaId&&x.data>=somaDias(hoje(),-90)).sort((x,y)=>(y.data||'').localeCompare(x.data||''))[0];
+    const eq=eq0&&(eq0.versao||'base')===a.versao?eq0:null;if(eq){Object.entries(eq.r||{}).forEach(([k,v])=>{if(v&&v.e!=null)a.r[k]={e:v.e}});a.daEquipe=eq.data}}
+  atual=a;conviteAtivo=c;viaLink=true;try{sessionStorage.setItem('sds-vialink',c.id)}catch(e){}rasc();location.hash='preencher'}
 async function abrirConvite(id){
   aba='preencher';$('main').innerHTML='<div class="card"><p class="note">Abrindo o link de avaliação...</p></div>';
   const tenta=async(n)=>{
     let c=convites.find(x=>x.id===id);
-    if(!c&&modo==='planilha'){try{const j=await api({acao:'convite',id});c=j.convite;if(j.salas)salasExtra=j.salas;if(c){prepararConvite(c,j.autoavaliacao);return}}catch(e){}}
+    if(!c&&modo==='planilha'){try{const j=await api({acao:'convite',id});c=j.convite;if(j.salas)salasExtra=j.salas;receberVersoes(j.instrumento);if(c){prepararConvite(c,j.autoavaliacao);return}}catch(e){}}
     if(c){prepararConvite(c);return}
     if(n>0&&modo==='claude'){setTimeout(()=>tenta(n-1),1000);return}
     $('main').innerHTML='<div class="card"><h1>Link não encontrado</h1><p>Este link de avaliação não existe mais ou foi excluído. Peça um link novo à coordenação.</p><button class="btn p" data-a="avaliacoes">Ir para as avaliações</button></div>'};
@@ -418,19 +504,19 @@ async function lerPdf(file){
     const doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());const fm=doc.getForm();
     const rd=n=>{try{return fm.getRadioGroup(n).getSelected()}catch(e){return undefined}},dd=n=>{try{return fm.getDropdown(n).getSelected()[0]}catch(e){return undefined}};
     if(rd('av_1_1')===undefined&&!fm.getFields().some(f=>f.getName().startsWith('av_')))throw new Error('este PDF não é o formulário do instrumento');
-    const a=vazio(),ix=(n,l)=>{const v=rd(n);return v==null?'':l[Number(v)]||''};
-    {const v=rd('id_sala'),sl=v==null?null:INS.salas[Number(v)];if(sl){a.salaId=sl.id;a.sala=sl.nome;a.regiao=sl.regiao}}a.funcao=ix('id_funcao',INS.funcoes);a.respondente=ix('id_respondente',INS.respondentes);
+    const a=vazio();a.versao='base';const ix=(n,l)=>{const v=rd(n);return v==null?'':l[Number(v)]||''};
+    {const v=rd('id_sala'),sl=v==null?null:INS.salas[Number(v)];if(sl){a.salaId=sl.id;a.sala=sl.nome;a.regiao=sl.regiao}}a.funcao=ix('id_funcao',BASE.funcoes);a.respondente=ix('id_respondente',BASE.respondentes);
     const dia=dd('id_dia'),mes=dd('id_mes'),ano=dd('id_ano');if(dia&&mes&&ano)a.data=`${ano}-${String(MESES.indexOf(mes)+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
-    let n=0;DIM.forEach((d,i)=>d.itens.forEach((_,j)=>{const s=`${i+1}_${j+1}`,r={},av=rd('av_'+s),eq=rd('eq_'+s),ev=rd('ev_'+s);
+    let n=0;BASE.dimensoes.forEach((d,i)=>d.itens.forEach((_,j)=>{const s=`${i+1}_${j+1}`,r={},av=rd('av_'+s),eq=rd('eq_'+s),ev=rd('ev_'+s);
       if(av!=null){r.a=Number(av);n++}if(eq!=null)r.e=Number(eq);if(ev!=null)r.v=Number(ev);if(Object.keys(r).length)a.r[`${i}.${j}`]=r}));
-    a.origem='pdf';atual=a;rasc();toast(`PDF lido: ${n} de ${N} itens. Confira, complete o nome e salve.`);location.hash='preencher';
+    a.origem='pdf';atual=a;rasc();toast(`PDF lido: ${n} de ${BASE.dimensoes.reduce((s,d)=>s+d.itens.length,0)} itens. Confira, complete o nome e salve.`);location.hash='preencher';
   }catch(e){msg.textContent='Não foi possível ler: '+e.message+'.'}}
 function ligarPdf(){const inp=$('arq'),dr=$('drop');if(!inp)return;
   inp.addEventListener('change',()=>inp.files[0]&&lerPdf(inp.files[0]));
   dr.addEventListener('dragover',e=>{e.preventDefault();dr.classList.add('over')});dr.addEventListener('dragleave',()=>dr.classList.remove('over'));
   dr.addEventListener('drop',e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)lerPdf(f)})}
 
-function abrir(id,destino){const a=todas().find(x=>x.id===id);if(!a)return;atual=JSON.parse(JSON.stringify(a));conviteAtivo=null;rasc();if(location.hash==='#'+destino)go(destino);else location.hash=destino}
+function abrir(id,destino){const a=todas().find(x=>x.id===id);if(!a)return;atual=JSON.parse(JSON.stringify(a));conviteAtivo=null;viaLink=false;try{sessionStorage.removeItem('sds-vialink')}catch(e){}rasc();if(location.hash==='#'+destino)go(destino);else location.hash=destino}
 document.addEventListener('click',e=>{
   const nav=e.target.closest('[data-a]');if(nav&&!nav.closest('.item')){location.hash=nav.dataset.a;return}
   const b=e.target.closest('button');if(!b)return;const it=b.closest('.item');
@@ -439,7 +525,7 @@ document.addEventListener('click',e=>{
   const act=b.dataset.act,id=b.dataset.id;
   if(act==='salvar')salvar();
   if(act==='nova'){atual=vazio();conviteAtivo=null;rasc();if(location.hash==='#preencher')go('preencher');else location.hash='preencher';toast('Nova avaliação iniciada')}
-  if(act==='exemplo'){atual=exemplo();rasc();location.hash='resultado'}
+  if(act==='exemplo'){atual=exemplo();viaLink=false;rasc();location.hash='resultado'}
   if(act==='ver')abrir(id,'resultado');
   if(act==='editar')abrir(id,'preencher');
   if(act==='excluir'){if(b.dataset.ok){if(semLista||modo==='local'){const L=(store.get('sds-avaliacoes-v3',[])||[]).filter(x=>x.id!==id);store.set('sds-avaliacoes-v3',L);locais.splice(0,locais.length,...L.filter(a=>!a.exemplo));render();toast('Avaliação excluída')}
@@ -457,6 +543,7 @@ document.addEventListener('click',e=>{
     const s={id:'S-'+arq(n).toUpperCase().slice(0,40)+'-'+Math.random().toString(36).slice(2,5),nome:n,regiao:r,tipo:t};
     gravarCol('salas',s).then(()=>{if(modo!=='claude')salasExtra.push(s);render();toast('Sala cadastrada')},()=>toast('Não foi possível cadastrar agora.'))}
   if(act==='excsala'){if(b.dataset.ok){apagarCol('salas',id).then(()=>{salasExtra=salasExtra.filter(x=>x.id!==id);render();toast('Sala removida')},()=>toast('Não foi possível remover.'))}else{b.dataset.ok='1';b.textContent='Confirmar'}}
+  if(act&&act.startsWith('cfg-'))cfgAcao(act,b);
   if(act==='copiar')copiar(resumo(),'Resumo copiado');
   if(act==='csv1')copiar([CAB,...linhas(atual)].join('\n'),'Dados copiados: cole em avaliacoes.csv');
   if(act==='csv')copiar(csvTodas(),`${avaliacoesSo().length} avaliações copiadas: cole em avaliacoes.csv`);
@@ -464,11 +551,11 @@ document.addEventListener('click',e=>{
   if(act==='baixarres')baixar(`avaliacao-${arq(atual.sala)}-${atual.data}.txt`,resumo(),'Resumo baixado');
   if(act==='baixarpdf'){const m=$('dlmsg');if(m)m.textContent='Preparando o PDF...';fetch('formulario-avaliacao.pdf').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>baixar('formulario-avaliacao-salas.pdf',bl,'Formulário baixado')).catch(()=>toast('Não foi possível carregar o PDF. Use "Abrir o PDF".')).finally(()=>{if(m)m.textContent=''})}
 });
-$('main').addEventListener('change',e=>{const t=e.target;
+$('main').addEventListener('change',e=>{const t=e.target;if(t.dataset.cfg&&t.tagName==='SELECT'){cfgCampo(t);return}
   if(t.dataset.filtro){filtro[t.dataset.filtro]=t.value;render();return}
   if(t.dataset.nc){novoConvite[t.dataset.nc]=t.value;if(t.dataset.nc!=='para'){ultimoLink='';render()}return}
   if(t.dataset.f){atual[t.dataset.f]=t.value;if(t.dataset.f==='salaId'){const sl=SALA(t.value);atual.sala=sl?sl.nome:'';atual.regiao=sl?sl.regiao:'';render()}rasc()}});
-$('main').addEventListener('input',e=>{const t=e.target;if(t.dataset.f==='avaliador'){atual.avaliador=t.value;rasc()}if(t.dataset.nc==='para')novoConvite.para=t.value});
+$('main').addEventListener('input',e=>{const t=e.target;if(t.dataset.cfg||t.dataset.cfglista){cfgCampo(t);return}if(t.dataset.f==='avaliador'){atual.avaliador=t.value;rasc()}if(t.dataset.nc==='para')novoConvite.para=t.value});
 $('main').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.dim')&&d.open)aberta=Number(d.dataset.dim)},true);
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 go(location.hash.slice(1)||'avaliacoes');
@@ -490,6 +577,7 @@ async function nomesDe(ids){if(!user)return;const falta=[...new Set(ids)].filter
   if(!db){clearTimeout(espera);semLista=true;render();return}
   const rerender=()=>{if(aba!=='preencher')render();else rodape()};
   db.collection('convites').onSnapshot(s=>{convites=s.docs.map(d=>({...d.data(),id:d.id}));rerender()},()=>{});
+  db.collection('instrumento').onSnapshot(s=>{receberVersoes(s.docs.map(d=>({...d.data(),id:d.id})));rerender()},()=>{});
   db.collection('salas').onSnapshot(s=>{salasExtra=s.docs.map(d=>({...d.data(),id:d.id}));rerender()},()=>{});
   db.collection('avaliacoes').onSnapshot(s=>{
     remotas=s.docs.map(d=>({...d.data(),id:d.id}));

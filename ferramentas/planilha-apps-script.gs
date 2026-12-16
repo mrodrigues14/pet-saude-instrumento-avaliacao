@@ -10,6 +10,8 @@ const ABA_CONVITES = 'links';
 const CAB_CONVITES = ['ID', 'SalaID', 'Tipo', 'Para', 'Prazo', 'Criado em', 'Criado por', 'Dados (não editar)'];
 const ABA_SALAS = 'salas_cadastradas';
 const CAB_SALAS = ['ID', 'Nome', 'Região', 'Tipo', 'Dados (não editar)'];
+const ABA_VERSOES = 'instrumento_versoes';
+const CAB_VERSOES = ['Versão', 'Criada em', 'Criada por', 'Itens', 'Dados (não editar)'];
 const CAB_ITENS = ['AvaliacaoID', 'SalaID', 'Região', 'Sala', 'Data', 'Função', 'Respondente', 'Dimensão', 'Item',
   'Descrição', 'NotaAvaliador', 'NotaEquipe', 'Evidência'];
 
@@ -38,14 +40,15 @@ function doPost(e) {
       if (!c) return resposta_({ ok: false, erro: 'convite' });
       const auto = c.tipo === 'equipe' ? null : listar_().filter(a => a.tipo === 'autoavaliacao' && a.salaId === c.salaId)
         .sort((x, y) => String(y.data || '').localeCompare(String(x.data || '')))[0] || null;
-      return resposta_({ ok: true, convite: c, autoavaliacao: auto, salas: jsons_(ABA_SALAS, CAB_SALAS) });
+      return resposta_({ ok: true, convite: c, autoavaliacao: auto, salas: jsons_(ABA_SALAS, CAB_SALAS), instrumento: jsons_(ABA_VERSOES, CAB_VERSOES) });
     }
     const porLink = corpo.acao === 'salvar' && corpo.colecao === 'avaliacoes' && corpo.convite &&
       jsons_(ABA_CONVITES, CAB_CONVITES).some(x => x.id === String(corpo.convite));
     if (!temChave && !porLink) return resposta_({ ok: false, erro: 'chave' });
-    if (corpo.acao === 'listar') return resposta_({ ok: true, avaliacoes: listar_(), convites: jsons_(ABA_CONVITES, CAB_CONVITES), salas: jsons_(ABA_SALAS, CAB_SALAS) });
+    if (corpo.acao === 'listar') return resposta_({ ok: true, avaliacoes: listar_(), convites: jsons_(ABA_CONVITES, CAB_CONVITES), salas: jsons_(ABA_SALAS, CAB_SALAS), instrumento: jsons_(ABA_VERSOES, CAB_VERSOES) });
     if (corpo.acao === 'salvar') {
       if (corpo.colecao === 'convites') { const c = corpo.doc || {}; gravaJson_(ABA_CONVITES, CAB_CONVITES, [c.id, c.salaId, c.tipo, c.para || '', c.prazo || '', c.criadoEm || '', c.criadoPor || '', JSON.stringify(c)]); }
+      else if (corpo.colecao === 'instrumento') { const v = corpo.doc || {}; gravaJson_(ABA_VERSOES, CAB_VERSOES, [v.versao, v.criadoEm || '', v.criadoPor || '', (v.dimensoes || []).reduce((n, d) => n + (d.itens || []).length, 0), JSON.stringify(v)]); }
       else if (corpo.colecao === 'salas') { const s = corpo.doc || {}; gravaJson_(ABA_SALAS, CAB_SALAS, [s.id, s.nome, s.regiao, s.tipo || '', JSON.stringify(s)]); }
       else salvar_(corpo);
       return resposta_({ ok: true });

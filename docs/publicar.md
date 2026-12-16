@@ -28,6 +28,7 @@ Faça commit e push. O GitHub Pages publica sozinho em alguns minutos.
 - Aba **avaliacoes**: uma linha por avaliação, com sala, data da visita, quem avaliou, nota, nível, quando e por quem foi salva. A última coluna guarda os dados completos: não edite à mão.
 - Aba **links**: os links de avaliação gerados na Gestão (sala, tipo, para quem, prazo).
 - Aba **salas_cadastradas**: salas e UBS acrescentadas pela Gestão, além das 4 do cadastro original.
+- Aba **instrumento_versoes**: cada versão do instrumento salva na aba Configurações (perguntas, opções de resposta e métricas). Avaliações guardam a versão em que foram feitas.
 - Aba **itens_painel**: uma linha por item avaliado, no mesmo formato de `avaliacoes.csv` do painel. O Power BI pode ler esta aba direto.
 
 ## Segurança
