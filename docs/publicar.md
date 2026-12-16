@@ -26,8 +26,10 @@ Faça commit e push. O GitHub Pages publica sozinho em alguns minutos.
 ## Como fica a planilha
 
 - Aba **avaliacoes**: uma linha por avaliação, com sala, data da visita, quem avaliou, nota, nível, quando e por quem foi salva. A última coluna guarda os dados completos: não edite à mão.
+- Aba **links**: os links de avaliação gerados na Gestão (sala, tipo, para quem, prazo).
+- Aba **salas_cadastradas**: salas e UBS acrescentadas pela Gestão, além das 4 do cadastro original.
 - Aba **itens_painel**: uma linha por item avaliado, no mesmo formato de `avaliacoes.csv` do painel. O Power BI pode ler esta aba direto.
 
 ## Segurança
 
-Só quem tem a chave lê ou grava. Para trocar a chave, mude o texto em `definirChave`, execute de novo e avise a equipe. O endereço do script fica público na página, mas sem a chave ele não entrega nem aceita dados.
+Só quem tem a chave lê ou grava. Para trocar a chave, mude o texto em `definirChave`, execute de novo e avise a equipe. O endereço do script fica público na página, mas sem a chave ele não entrega nem aceita dados. A exceção são os links de avaliação: quem tem um link abre só aquele link e salva só a avaliação dele, sem ver as outras. Por enquanto a Gestão abre para qualquer pessoa com a chave da equipe; separar uma chave da coordenação fica para a próxima etapa.

@@ -3,9 +3,13 @@
  * Cole este código em Extensões > Apps Script da planilha e siga docs/publicar.md.
  */
 const ABA_AVAL = 'avaliacoes';
-const CAB_AVAL = ['ID', 'Sala', 'Região', 'Data da visita', 'Quem avaliou', 'Função', 'Quem respondeu',
+const CAB_AVAL = ['ID', 'Tipo', 'Sala', 'Região', 'Data da visita', 'Quem avaliou', 'Função', 'Quem respondeu',
   'Nota (%)', 'Nível', 'Itens respondidos', 'Salva em', 'Salva por', 'Dados (não editar)'];
 const ABA_ITENS = 'itens_painel';
+const ABA_CONVITES = 'links';
+const CAB_CONVITES = ['ID', 'SalaID', 'Tipo', 'Para', 'Prazo', 'Criado em', 'Criado por', 'Dados (não editar)'];
+const ABA_SALAS = 'salas_cadastradas';
+const CAB_SALAS = ['ID', 'Nome', 'Região', 'Tipo', 'Dados (não editar)'];
 const CAB_ITENS = ['AvaliacaoID', 'SalaID', 'Região', 'Sala', 'Data', 'Função', 'Respondente', 'Dimensão', 'Item',
   'Descrição', 'NotaAvaliador', 'NotaEquipe', 'Evidência'];
 
@@ -24,23 +28,55 @@ function doPost(e) {
   let corpo;
   try { corpo = JSON.parse(e.postData.contents); } catch (err) { return resposta_({ ok: false, erro: 'formato' }); }
   const chave = PropertiesService.getScriptProperties().getProperty('CHAVE');
-  if (!chave || corpo.chave !== chave) return resposta_({ ok: false, erro: 'chave' });
+  const temChave = !!chave && corpo.chave === chave;
   const trava = LockService.getScriptLock();
   trava.waitLock(20000);
   try {
-    if (corpo.acao === 'listar') return resposta_({ ok: true, avaliacoes: listar_() });
-    if (corpo.acao === 'salvar') { salvar_(corpo); return resposta_({ ok: true }); }
-    if (corpo.acao === 'excluir') { excluir_(String(corpo.id || '')); return resposta_({ ok: true }); }
+    // Quem abre um link de avaliação não tem a chave: lê só aquele link e salva só a avaliação dele.
+    if (corpo.acao === 'convite') {
+      const c = jsons_(ABA_CONVITES, CAB_CONVITES).find(x => x.id === String(corpo.id || ''));
+      if (!c) return resposta_({ ok: false, erro: 'convite' });
+      const auto = c.tipo === 'equipe' ? null : listar_().filter(a => a.tipo === 'autoavaliacao' && a.salaId === c.salaId)
+        .sort((x, y) => String(y.data || '').localeCompare(String(x.data || '')))[0] || null;
+      return resposta_({ ok: true, convite: c, autoavaliacao: auto, salas: jsons_(ABA_SALAS, CAB_SALAS) });
+    }
+    const porLink = corpo.acao === 'salvar' && corpo.colecao === 'avaliacoes' && corpo.convite &&
+      jsons_(ABA_CONVITES, CAB_CONVITES).some(x => x.id === String(corpo.convite));
+    if (!temChave && !porLink) return resposta_({ ok: false, erro: 'chave' });
+    if (corpo.acao === 'listar') return resposta_({ ok: true, avaliacoes: listar_(), convites: jsons_(ABA_CONVITES, CAB_CONVITES), salas: jsons_(ABA_SALAS, CAB_SALAS) });
+    if (corpo.acao === 'salvar') {
+      if (corpo.colecao === 'convites') { const c = corpo.doc || {}; gravaJson_(ABA_CONVITES, CAB_CONVITES, [c.id, c.salaId, c.tipo, c.para || '', c.prazo || '', c.criadoEm || '', c.criadoPor || '', JSON.stringify(c)]); }
+      else if (corpo.colecao === 'salas') { const s = corpo.doc || {}; gravaJson_(ABA_SALAS, CAB_SALAS, [s.id, s.nome, s.regiao, s.tipo || '', JSON.stringify(s)]); }
+      else salvar_(corpo);
+      return resposta_({ ok: true });
+    }
+    if (corpo.acao === 'excluir') {
+      const id = String(corpo.id || '');
+      if (corpo.colecao === 'convites') apagaLinha_(ABA_CONVITES, CAB_CONVITES, id);
+      else if (corpo.colecao === 'salas') apagaLinha_(ABA_SALAS, CAB_SALAS, id);
+      else excluir_(id);
+      return resposta_({ ok: true });
+    }
     return resposta_({ ok: false, erro: 'acao' });
   } finally { trava.releaseLock(); }
 }
 
-function listar_() {
-  const s = aba_(ABA_AVAL, CAB_AVAL), n = s.getLastRow();
+function jsons_(nome, cab) {
+  const s = aba_(nome, cab), n = s.getLastRow();
   if (n < 2) return [];
-  return s.getRange(2, CAB_AVAL.length, n - 1, 1).getValues()
+  return s.getRange(2, cab.length, n - 1, 1).getValues()
     .map(r => { try { return JSON.parse(r[0]); } catch (err) { return null; } }).filter(Boolean);
 }
+function gravaJson_(nome, cab, linha) {
+  const s = aba_(nome, cab), i = linhaDoId_(s, String(linha[0]));
+  if (i > 0) s.getRange(i, 1, 1, linha.length).setValues([linha]); else s.appendRow(linha);
+}
+function apagaLinha_(nome, cab, id) {
+  const s = aba_(nome, cab), i = linhaDoId_(s, id);
+  if (i > 0) s.deleteRow(i);
+}
+
+function listar_() { return jsons_(ABA_AVAL, CAB_AVAL); }
 
 function linhaDoId_(s, id) {
   const n = s.getLastRow();
@@ -54,7 +90,7 @@ function salvar_(corpo) {
   const a = corpo.avaliacao || {}, r = corpo.resumo || {}, id = String(a.id || '');
   if (!id) throw new Error('avaliação sem id');
   const s = aba_(ABA_AVAL, CAB_AVAL);
-  const linha = [id, a.sala || '', a.regiao || '', a.data || '', a.avaliador || '', a.funcao || '', a.respondente || '',
+  const linha = [id, a.tipo === 'autoavaliacao' ? 'Autoavaliação da equipe' : 'Avaliação', a.sala || '', a.regiao || '', a.data || '', a.avaliador || '', a.funcao || '', a.respondente || '',
     r.nota, r.nivel || '', r.itens, a.atualizadoEm || '', a.atualizadoPor || '', JSON.stringify(a)];
   const i = linhaDoId_(s, id);
   if (i > 0) s.getRange(i, 1, 1, linha.length).setValues([linha]); else s.appendRow(linha);
