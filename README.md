@@ -22,3 +22,7 @@ O PDF é preenchido no computador ou celular (leitor que aceite formulários) e 
 "Copiar dados para o painel" gera linhas no formato `AvaliacaoID;Região;Sala;Data;Função;Respondente;Dimensão;Item;Descrição;NotaAvaliador;NotaEquipe;Evidência`, para colar em `avaliacoes.csv` na pasta de dados do painel.
 
 Base: POP de Criação de Sala de Situação (SDS/UnB), conceito de Sala de Situação da OPAS e do Ministério da Saúde, notas metodológicas do Componente Qualidade da APS.
+
+## Link próprio
+
+Fora do claude.ai, a página roda no GitHub Pages e guarda as avaliações numa Planilha Google do GT 2. O passo a passo está em `docs/publicar.md`.
