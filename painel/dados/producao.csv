@@ -1,0 +1,257 @@
+EquipeID;Quadrimestre;Tipo;Quantidade
+UBS Planaltina 01 | eSF 01;3º quad. 2025;Consultas médicas;1160
+UBS Planaltina 01 | eSF 01;3º quad. 2025;Consultas de enfermagem;1050
+UBS Planaltina 01 | eSF 01;3º quad. 2025;Atendimentos odontológicos;331
+UBS Planaltina 01 | eSF 01;3º quad. 2025;Visitas do ACS;2486
+UBS Planaltina 01 | eSF 01;1º quad. 2026;Consultas médicas;1195
+UBS Planaltina 01 | eSF 01;1º quad. 2026;Consultas de enfermagem;1092
+UBS Planaltina 01 | eSF 01;1º quad. 2026;Atendimentos odontológicos;331
+UBS Planaltina 01 | eSF 01;1º quad. 2026;Visitas do ACS;2486
+UBS Planaltina 01 | eSF 01;2º quad. 2026;Consultas médicas;1230
+UBS Planaltina 01 | eSF 01;2º quad. 2026;Consultas de enfermagem;1134
+UBS Planaltina 01 | eSF 01;2º quad. 2026;Atendimentos odontológicos;331
+UBS Planaltina 01 | eSF 01;2º quad. 2026;Visitas do ACS;2486
+UBS Planaltina 01 | eSF 01;3º quad. 2026;Consultas médicas;1264
+UBS Planaltina 01 | eSF 01;3º quad. 2026;Consultas de enfermagem;1176
+UBS Planaltina 01 | eSF 01;3º quad. 2026;Atendimentos odontológicos;331
+UBS Planaltina 01 | eSF 01;3º quad. 2026;Visitas do ACS;2486
+UBS Planaltina 01 | eSF 02;3º quad. 2025;Consultas médicas;1369
+UBS Planaltina 01 | eSF 02;3º quad. 2025;Consultas de enfermagem;1239
+UBS Planaltina 01 | eSF 02;3º quad. 2025;Atendimentos odontológicos;391
+UBS Planaltina 01 | eSF 02;3º quad. 2025;Visitas do ACS;2934
+UBS Planaltina 01 | eSF 02;1º quad. 2026;Consultas médicas;1410
+UBS Planaltina 01 | eSF 02;1º quad. 2026;Consultas de enfermagem;1288
+UBS Planaltina 01 | eSF 02;1º quad. 2026;Atendimentos odontológicos;391
+UBS Planaltina 01 | eSF 02;1º quad. 2026;Visitas do ACS;2934
+UBS Planaltina 01 | eSF 02;2º quad. 2026;Consultas médicas;1451
+UBS Planaltina 01 | eSF 02;2º quad. 2026;Consultas de enfermagem;1338
+UBS Planaltina 01 | eSF 02;2º quad. 2026;Atendimentos odontológicos;391
+UBS Planaltina 01 | eSF 02;2º quad. 2026;Visitas do ACS;2934
+UBS Planaltina 01 | eSF 02;3º quad. 2026;Consultas médicas;1492
+UBS Planaltina 01 | eSF 02;3º quad. 2026;Consultas de enfermagem;1387
+UBS Planaltina 01 | eSF 02;3º quad. 2026;Atendimentos odontológicos;391
+UBS Planaltina 01 | eSF 02;3º quad. 2026;Visitas do ACS;2934
+UBS Planaltina 02 | eSF 01;3º quad. 2025;Consultas médicas;1250
+UBS Planaltina 02 | eSF 01;3º quad. 2025;Consultas de enfermagem;1130
+UBS Planaltina 02 | eSF 01;3º quad. 2025;Atendimentos odontológicos;357
+UBS Planaltina 02 | eSF 01;3º quad. 2025;Visitas do ACS;2678
+UBS Planaltina 02 | eSF 01;1º quad. 2026;Consultas médicas;1287
+UBS Planaltina 02 | eSF 01;1º quad. 2026;Consultas de enfermagem;1176
+UBS Planaltina 02 | eSF 01;1º quad. 2026;Atendimentos odontológicos;357
+UBS Planaltina 02 | eSF 01;1º quad. 2026;Visitas do ACS;2678
+UBS Planaltina 02 | eSF 01;2º quad. 2026;Consultas médicas;1324
+UBS Planaltina 02 | eSF 01;2º quad. 2026;Consultas de enfermagem;1221
+UBS Planaltina 02 | eSF 01;2º quad. 2026;Atendimentos odontológicos;357
+UBS Planaltina 02 | eSF 01;2º quad. 2026;Visitas do ACS;2678
+UBS Planaltina 02 | eSF 01;3º quad. 2026;Consultas médicas;1362
+UBS Planaltina 02 | eSF 01;3º quad. 2026;Consultas de enfermagem;1266
+UBS Planaltina 02 | eSF 01;3º quad. 2026;Atendimentos odontológicos;357
+UBS Planaltina 02 | eSF 01;3º quad. 2026;Visitas do ACS;2678
+UBS Planaltina 02 | eSF 02;3º quad. 2025;Consultas médicas;1391
+UBS Planaltina 02 | eSF 02;3º quad. 2025;Consultas de enfermagem;1259
+UBS Planaltina 02 | eSF 02;3º quad. 2025;Atendimentos odontológicos;397
+UBS Planaltina 02 | eSF 02;3º quad. 2025;Visitas do ACS;2981
+UBS Planaltina 02 | eSF 02;1º quad. 2026;Consultas médicas;1433
+UBS Planaltina 02 | eSF 02;1º quad. 2026;Consultas de enfermagem;1309
+UBS Planaltina 02 | eSF 02;1º quad. 2026;Atendimentos odontológicos;397
+UBS Planaltina 02 | eSF 02;1º quad. 2026;Visitas do ACS;2981
+UBS Planaltina 02 | eSF 02;2º quad. 2026;Consultas médicas;1475
+UBS Planaltina 02 | eSF 02;2º quad. 2026;Consultas de enfermagem;1359
+UBS Planaltina 02 | eSF 02;2º quad. 2026;Atendimentos odontológicos;397
+UBS Planaltina 02 | eSF 02;2º quad. 2026;Visitas do ACS;2981
+UBS Planaltina 02 | eSF 02;3º quad. 2026;Consultas médicas;1516
+UBS Planaltina 02 | eSF 02;3º quad. 2026;Consultas de enfermagem;1410
+UBS Planaltina 02 | eSF 02;3º quad. 2026;Atendimentos odontológicos;397
+UBS Planaltina 02 | eSF 02;3º quad. 2026;Visitas do ACS;2981
+UBS Planaltina 02 | eSF 03;3º quad. 2025;Consultas médicas;1330
+UBS Planaltina 02 | eSF 03;3º quad. 2025;Consultas de enfermagem;1203
+UBS Planaltina 02 | eSF 03;3º quad. 2025;Atendimentos odontológicos;380
+UBS Planaltina 02 | eSF 03;3º quad. 2025;Visitas do ACS;2849
+UBS Planaltina 02 | eSF 03;1º quad. 2026;Consultas médicas;1370
+UBS Planaltina 02 | eSF 03;1º quad. 2026;Consultas de enfermagem;1251
+UBS Planaltina 02 | eSF 03;1º quad. 2026;Atendimentos odontológicos;380
+UBS Planaltina 02 | eSF 03;1º quad. 2026;Visitas do ACS;2849
+UBS Planaltina 02 | eSF 03;2º quad. 2026;Consultas médicas;1410
+UBS Planaltina 02 | eSF 03;2º quad. 2026;Consultas de enfermagem;1299
+UBS Planaltina 02 | eSF 03;2º quad. 2026;Atendimentos odontológicos;380
+UBS Planaltina 02 | eSF 03;2º quad. 2026;Visitas do ACS;2849
+UBS Planaltina 02 | eSF 03;3º quad. 2026;Consultas médicas;1449
+UBS Planaltina 02 | eSF 03;3º quad. 2026;Consultas de enfermagem;1347
+UBS Planaltina 02 | eSF 03;3º quad. 2026;Atendimentos odontológicos;380
+UBS Planaltina 02 | eSF 03;3º quad. 2026;Visitas do ACS;2849
+UBS Arapoanga 01 | eSF 01;3º quad. 2025;Consultas médicas;1158
+UBS Arapoanga 01 | eSF 01;3º quad. 2025;Consultas de enfermagem;1047
+UBS Arapoanga 01 | eSF 01;3º quad. 2025;Atendimentos odontológicos;331
+UBS Arapoanga 01 | eSF 01;3º quad. 2025;Visitas do ACS;2480
+UBS Arapoanga 01 | eSF 01;1º quad. 2026;Consultas médicas;1192
+UBS Arapoanga 01 | eSF 01;1º quad. 2026;Consultas de enfermagem;1089
+UBS Arapoanga 01 | eSF 01;1º quad. 2026;Atendimentos odontológicos;331
+UBS Arapoanga 01 | eSF 01;1º quad. 2026;Visitas do ACS;2480
+UBS Arapoanga 01 | eSF 01;2º quad. 2026;Consultas médicas;1227
+UBS Arapoanga 01 | eSF 01;2º quad. 2026;Consultas de enfermagem;1131
+UBS Arapoanga 01 | eSF 01;2º quad. 2026;Atendimentos odontológicos;331
+UBS Arapoanga 01 | eSF 01;2º quad. 2026;Visitas do ACS;2480
+UBS Arapoanga 01 | eSF 01;3º quad. 2026;Consultas médicas;1262
+UBS Arapoanga 01 | eSF 01;3º quad. 2026;Consultas de enfermagem;1173
+UBS Arapoanga 01 | eSF 01;3º quad. 2026;Atendimentos odontológicos;331
+UBS Arapoanga 01 | eSF 01;3º quad. 2026;Visitas do ACS;2480
+UBS Arapoanga 01 | eSF 02;3º quad. 2025;Consultas médicas;1386
+UBS Arapoanga 01 | eSF 02;3º quad. 2025;Consultas de enfermagem;1254
+UBS Arapoanga 01 | eSF 02;3º quad. 2025;Atendimentos odontológicos;396
+UBS Arapoanga 01 | eSF 02;3º quad. 2025;Visitas do ACS;2969
+UBS Arapoanga 01 | eSF 02;1º quad. 2026;Consultas médicas;1427
+UBS Arapoanga 01 | eSF 02;1º quad. 2026;Consultas de enfermagem;1304
+UBS Arapoanga 01 | eSF 02;1º quad. 2026;Atendimentos odontológicos;396
+UBS Arapoanga 01 | eSF 02;1º quad. 2026;Visitas do ACS;2969
+UBS Arapoanga 01 | eSF 02;2º quad. 2026;Consultas médicas;1469
+UBS Arapoanga 01 | eSF 02;2º quad. 2026;Consultas de enfermagem;1354
+UBS Arapoanga 01 | eSF 02;2º quad. 2026;Atendimentos odontológicos;396
+UBS Arapoanga 01 | eSF 02;2º quad. 2026;Visitas do ACS;2969
+UBS Arapoanga 01 | eSF 02;3º quad. 2026;Consultas médicas;1510
+UBS Arapoanga 01 | eSF 02;3º quad. 2026;Consultas de enfermagem;1404
+UBS Arapoanga 01 | eSF 02;3º quad. 2026;Atendimentos odontológicos;396
+UBS Arapoanga 01 | eSF 02;3º quad. 2026;Visitas do ACS;2969
+UBS Arapoanga 01 | eSF 03;3º quad. 2025;Consultas médicas;1311
+UBS Arapoanga 01 | eSF 03;3º quad. 2025;Consultas de enfermagem;1186
+UBS Arapoanga 01 | eSF 03;3º quad. 2025;Atendimentos odontológicos;375
+UBS Arapoanga 01 | eSF 03;3º quad. 2025;Visitas do ACS;2809
+UBS Arapoanga 01 | eSF 03;1º quad. 2026;Consultas médicas;1350
+UBS Arapoanga 01 | eSF 03;1º quad. 2026;Consultas de enfermagem;1233
+UBS Arapoanga 01 | eSF 03;1º quad. 2026;Atendimentos odontológicos;375
+UBS Arapoanga 01 | eSF 03;1º quad. 2026;Visitas do ACS;2809
+UBS Arapoanga 01 | eSF 03;2º quad. 2026;Consultas médicas;1389
+UBS Arapoanga 01 | eSF 03;2º quad. 2026;Consultas de enfermagem;1281
+UBS Arapoanga 01 | eSF 03;2º quad. 2026;Atendimentos odontológicos;375
+UBS Arapoanga 01 | eSF 03;2º quad. 2026;Visitas do ACS;2809
+UBS Arapoanga 01 | eSF 03;3º quad. 2026;Consultas médicas;1429
+UBS Arapoanga 01 | eSF 03;3º quad. 2026;Consultas de enfermagem;1328
+UBS Arapoanga 01 | eSF 03;3º quad. 2026;Atendimentos odontológicos;375
+UBS Arapoanga 01 | eSF 03;3º quad. 2026;Visitas do ACS;2809
+UBS Sobradinho 01 | eSF 01;3º quad. 2025;Consultas médicas;1288
+UBS Sobradinho 01 | eSF 01;3º quad. 2025;Consultas de enfermagem;1165
+UBS Sobradinho 01 | eSF 01;3º quad. 2025;Atendimentos odontológicos;368
+UBS Sobradinho 01 | eSF 01;3º quad. 2025;Visitas do ACS;2760
+UBS Sobradinho 01 | eSF 01;1º quad. 2026;Consultas médicas;1327
+UBS Sobradinho 01 | eSF 01;1º quad. 2026;Consultas de enfermagem;1212
+UBS Sobradinho 01 | eSF 01;1º quad. 2026;Atendimentos odontológicos;368
+UBS Sobradinho 01 | eSF 01;1º quad. 2026;Visitas do ACS;2760
+UBS Sobradinho 01 | eSF 01;2º quad. 2026;Consultas médicas;1365
+UBS Sobradinho 01 | eSF 01;2º quad. 2026;Consultas de enfermagem;1259
+UBS Sobradinho 01 | eSF 01;2º quad. 2026;Atendimentos odontológicos;368
+UBS Sobradinho 01 | eSF 01;2º quad. 2026;Visitas do ACS;2760
+UBS Sobradinho 01 | eSF 01;3º quad. 2026;Consultas médicas;1404
+UBS Sobradinho 01 | eSF 01;3º quad. 2026;Consultas de enfermagem;1305
+UBS Sobradinho 01 | eSF 01;3º quad. 2026;Atendimentos odontológicos;368
+UBS Sobradinho 01 | eSF 01;3º quad. 2026;Visitas do ACS;2760
+UBS Sobradinho 01 | eSF 02;3º quad. 2025;Consultas médicas;1382
+UBS Sobradinho 01 | eSF 02;3º quad. 2025;Consultas de enfermagem;1251
+UBS Sobradinho 01 | eSF 02;3º quad. 2025;Atendimentos odontológicos;395
+UBS Sobradinho 01 | eSF 02;3º quad. 2025;Visitas do ACS;2962
+UBS Sobradinho 01 | eSF 02;1º quad. 2026;Consultas médicas;1424
+UBS Sobradinho 01 | eSF 02;1º quad. 2026;Consultas de enfermagem;1301
+UBS Sobradinho 01 | eSF 02;1º quad. 2026;Atendimentos odontológicos;395
+UBS Sobradinho 01 | eSF 02;1º quad. 2026;Visitas do ACS;2962
+UBS Sobradinho 01 | eSF 02;2º quad. 2026;Consultas médicas;1465
+UBS Sobradinho 01 | eSF 02;2º quad. 2026;Consultas de enfermagem;1351
+UBS Sobradinho 01 | eSF 02;2º quad. 2026;Atendimentos odontológicos;395
+UBS Sobradinho 01 | eSF 02;2º quad. 2026;Visitas do ACS;2962
+UBS Sobradinho 01 | eSF 02;3º quad. 2026;Consultas médicas;1507
+UBS Sobradinho 01 | eSF 02;3º quad. 2026;Consultas de enfermagem;1401
+UBS Sobradinho 01 | eSF 02;3º quad. 2026;Atendimentos odontológicos;395
+UBS Sobradinho 01 | eSF 02;3º quad. 2026;Visitas do ACS;2962
+UBS Sobradinho 01 | eSF 03;3º quad. 2025;Consultas médicas;1281
+UBS Sobradinho 01 | eSF 03;3º quad. 2025;Consultas de enfermagem;1159
+UBS Sobradinho 01 | eSF 03;3º quad. 2025;Atendimentos odontológicos;366
+UBS Sobradinho 01 | eSF 03;3º quad. 2025;Visitas do ACS;2744
+UBS Sobradinho 01 | eSF 03;1º quad. 2026;Consultas médicas;1319
+UBS Sobradinho 01 | eSF 03;1º quad. 2026;Consultas de enfermagem;1205
+UBS Sobradinho 01 | eSF 03;1º quad. 2026;Atendimentos odontológicos;366
+UBS Sobradinho 01 | eSF 03;1º quad. 2026;Visitas do ACS;2744
+UBS Sobradinho 01 | eSF 03;2º quad. 2026;Consultas médicas;1357
+UBS Sobradinho 01 | eSF 03;2º quad. 2026;Consultas de enfermagem;1251
+UBS Sobradinho 01 | eSF 03;2º quad. 2026;Atendimentos odontológicos;366
+UBS Sobradinho 01 | eSF 03;2º quad. 2026;Visitas do ACS;2744
+UBS Sobradinho 01 | eSF 03;3º quad. 2026;Consultas médicas;1396
+UBS Sobradinho 01 | eSF 03;3º quad. 2026;Consultas de enfermagem;1298
+UBS Sobradinho 01 | eSF 03;3º quad. 2026;Atendimentos odontológicos;366
+UBS Sobradinho 01 | eSF 03;3º quad. 2026;Visitas do ACS;2744
+UBS Sobradinho II 01 | eSF 01;3º quad. 2025;Consultas médicas;1233
+UBS Sobradinho II 01 | eSF 01;3º quad. 2025;Consultas de enfermagem;1115
+UBS Sobradinho II 01 | eSF 01;3º quad. 2025;Atendimentos odontológicos;352
+UBS Sobradinho II 01 | eSF 01;3º quad. 2025;Visitas do ACS;2642
+UBS Sobradinho II 01 | eSF 01;1º quad. 2026;Consultas médicas;1270
+UBS Sobradinho II 01 | eSF 01;1º quad. 2026;Consultas de enfermagem;1160
+UBS Sobradinho II 01 | eSF 01;1º quad. 2026;Atendimentos odontológicos;352
+UBS Sobradinho II 01 | eSF 01;1º quad. 2026;Visitas do ACS;2642
+UBS Sobradinho II 01 | eSF 01;2º quad. 2026;Consultas médicas;1307
+UBS Sobradinho II 01 | eSF 01;2º quad. 2026;Consultas de enfermagem;1205
+UBS Sobradinho II 01 | eSF 01;2º quad. 2026;Atendimentos odontológicos;352
+UBS Sobradinho II 01 | eSF 01;2º quad. 2026;Visitas do ACS;2642
+UBS Sobradinho II 01 | eSF 01;3º quad. 2026;Consultas médicas;1344
+UBS Sobradinho II 01 | eSF 01;3º quad. 2026;Consultas de enfermagem;1249
+UBS Sobradinho II 01 | eSF 01;3º quad. 2026;Atendimentos odontológicos;352
+UBS Sobradinho II 01 | eSF 01;3º quad. 2026;Visitas do ACS;2642
+UBS Sobradinho II 01 | eSF 02;3º quad. 2025;Consultas médicas;1494
+UBS Sobradinho II 01 | eSF 02;3º quad. 2025;Consultas de enfermagem;1352
+UBS Sobradinho II 01 | eSF 02;3º quad. 2025;Atendimentos odontológicos;427
+UBS Sobradinho II 01 | eSF 02;3º quad. 2025;Visitas do ACS;3202
+UBS Sobradinho II 01 | eSF 02;1º quad. 2026;Consultas médicas;1539
+UBS Sobradinho II 01 | eSF 02;1º quad. 2026;Consultas de enfermagem;1406
+UBS Sobradinho II 01 | eSF 02;1º quad. 2026;Atendimentos odontológicos;427
+UBS Sobradinho II 01 | eSF 02;1º quad. 2026;Visitas do ACS;3202
+UBS Sobradinho II 01 | eSF 02;2º quad. 2026;Consultas médicas;1584
+UBS Sobradinho II 01 | eSF 02;2º quad. 2026;Consultas de enfermagem;1460
+UBS Sobradinho II 01 | eSF 02;2º quad. 2026;Atendimentos odontológicos;427
+UBS Sobradinho II 01 | eSF 02;2º quad. 2026;Visitas do ACS;3202
+UBS Sobradinho II 01 | eSF 02;3º quad. 2026;Consultas médicas;1629
+UBS Sobradinho II 01 | eSF 02;3º quad. 2026;Consultas de enfermagem;1514
+UBS Sobradinho II 01 | eSF 02;3º quad. 2026;Atendimentos odontológicos;427
+UBS Sobradinho II 01 | eSF 02;3º quad. 2026;Visitas do ACS;3202
+UBS Sobradinho II 01 | eSF 03;3º quad. 2025;Consultas médicas;1363
+UBS Sobradinho II 01 | eSF 03;3º quad. 2025;Consultas de enfermagem;1233
+UBS Sobradinho II 01 | eSF 03;3º quad. 2025;Atendimentos odontológicos;389
+UBS Sobradinho II 01 | eSF 03;3º quad. 2025;Visitas do ACS;2920
+UBS Sobradinho II 01 | eSF 03;1º quad. 2026;Consultas médicas;1404
+UBS Sobradinho II 01 | eSF 03;1º quad. 2026;Consultas de enfermagem;1282
+UBS Sobradinho II 01 | eSF 03;1º quad. 2026;Atendimentos odontológicos;389
+UBS Sobradinho II 01 | eSF 03;1º quad. 2026;Visitas do ACS;2920
+UBS Sobradinho II 01 | eSF 03;2º quad. 2026;Consultas médicas;1445
+UBS Sobradinho II 01 | eSF 03;2º quad. 2026;Consultas de enfermagem;1332
+UBS Sobradinho II 01 | eSF 03;2º quad. 2026;Atendimentos odontológicos;389
+UBS Sobradinho II 01 | eSF 03;2º quad. 2026;Visitas do ACS;2920
+UBS Sobradinho II 01 | eSF 03;3º quad. 2026;Consultas médicas;1486
+UBS Sobradinho II 01 | eSF 03;3º quad. 2026;Consultas de enfermagem;1381
+UBS Sobradinho II 01 | eSF 03;3º quad. 2026;Atendimentos odontológicos;389
+UBS Sobradinho II 01 | eSF 03;3º quad. 2026;Visitas do ACS;2920
+UBS Fercal 01 | eSF 01;3º quad. 2025;Consultas médicas;1257
+UBS Fercal 01 | eSF 01;3º quad. 2025;Consultas de enfermagem;1137
+UBS Fercal 01 | eSF 01;3º quad. 2025;Atendimentos odontológicos;359
+UBS Fercal 01 | eSF 01;3º quad. 2025;Visitas do ACS;2693
+UBS Fercal 01 | eSF 01;1º quad. 2026;Consultas médicas;1294
+UBS Fercal 01 | eSF 01;1º quad. 2026;Consultas de enfermagem;1182
+UBS Fercal 01 | eSF 01;1º quad. 2026;Atendimentos odontológicos;359
+UBS Fercal 01 | eSF 01;1º quad. 2026;Visitas do ACS;2693
+UBS Fercal 01 | eSF 01;2º quad. 2026;Consultas médicas;1332
+UBS Fercal 01 | eSF 01;2º quad. 2026;Consultas de enfermagem;1228
+UBS Fercal 01 | eSF 01;2º quad. 2026;Atendimentos odontológicos;359
+UBS Fercal 01 | eSF 01;2º quad. 2026;Visitas do ACS;2693
+UBS Fercal 01 | eSF 01;3º quad. 2026;Consultas médicas;1370
+UBS Fercal 01 | eSF 01;3º quad. 2026;Consultas de enfermagem;1273
+UBS Fercal 01 | eSF 01;3º quad. 2026;Atendimentos odontológicos;359
+UBS Fercal 01 | eSF 01;3º quad. 2026;Visitas do ACS;2693
+UBS Fercal 01 | eSF 02;3º quad. 2025;Consultas médicas;1145
+UBS Fercal 01 | eSF 02;3º quad. 2025;Consultas de enfermagem;1036
+UBS Fercal 01 | eSF 02;3º quad. 2025;Atendimentos odontológicos;327
+UBS Fercal 01 | eSF 02;3º quad. 2025;Visitas do ACS;2453
+UBS Fercal 01 | eSF 02;1º quad. 2026;Consultas médicas;1179
+UBS Fercal 01 | eSF 02;1º quad. 2026;Consultas de enfermagem;1077
+UBS Fercal 01 | eSF 02;1º quad. 2026;Atendimentos odontológicos;327
+UBS Fercal 01 | eSF 02;1º quad. 2026;Visitas do ACS;2453
+UBS Fercal 01 | eSF 02;2º quad. 2026;Consultas médicas;1214
+UBS Fercal 01 | eSF 02;2º quad. 2026;Consultas de enfermagem;1119
+UBS Fercal 01 | eSF 02;2º quad. 2026;Atendimentos odontológicos;327
+UBS Fercal 01 | eSF 02;2º quad. 2026;Visitas do ACS;2453
+UBS Fercal 01 | eSF 02;3º quad. 2026;Consultas médicas;1248
+UBS Fercal 01 | eSF 02;3º quad. 2026;Consultas de enfermagem;1160
+UBS Fercal 01 | eSF 02;3º quad. 2026;Atendimentos odontológicos;327
+UBS Fercal 01 | eSF 02;3º quad. 2026;Visitas do ACS;2453

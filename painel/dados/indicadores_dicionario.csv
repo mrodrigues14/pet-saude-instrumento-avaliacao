@@ -1,0 +1,16 @@
+Código;Indicador;Bloco;Ordem;Unidade;Casas;Peso;Escala;Regra
+C1;Mais acesso à APS;Saúde da Família e Atenção Primária;1;%;0;1;100;gt_le
+C2;Cuidado no desenvolvimento infantil;Saúde da Família e Atenção Primária;2;%;0;2;100;gt_le
+C3;Cuidado na gestação e puerpério;Saúde da Família e Atenção Primária;3;%;0;2;100;gt_le
+C4;Cuidado da pessoa com diabetes;Saúde da Família e Atenção Primária;4;%;0;1;100;gt_le
+C5;Cuidado da pessoa com hipertensão;Saúde da Família e Atenção Primária;5;%;0;1;100;gt_le
+C6;Cuidado da pessoa idosa;Saúde da Família e Atenção Primária;6;%;0;1;100;gt_le
+C7;Cuidado da mulher na prevenção do câncer;Saúde da Família e Atenção Primária;7;%;0;2;100;gt_le
+B1;Primeira consulta odontológica programada;Saúde Bucal;8;%;2;2;2;gt_le
+B2;Tratamento odontológico concluído;Saúde Bucal;9;%;0;2;100;gt_le
+B3;Taxa de exodontias;Saúde Bucal;10;%;1;2;20;ge_lt
+B4;Escovação supervisionada (6 a 12 anos);Saúde Bucal;11;%;2;1;2;gt_le
+B5;Procedimentos odontológicos preventivos;Saúde Bucal;12;%;0;2;100;ge_lt
+B6;Tratamento restaurador atraumático;Saúde Bucal;13;%;1;1;12;gt_le
+M1;Média de atendimentos por pessoa (eMulti);Multiprofissional (eMulti);14;;2;6;5;gt_le
+M2;Ações interprofissionais da eMulti;Multiprofissional (eMulti);15;%;1;4;8;gt_le

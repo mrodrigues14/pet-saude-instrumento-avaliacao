@@ -1,0 +1,577 @@
+EquipeID;Semana;OrdemSemana;Agravo;Notificações
+UBS Planaltina 01 | eSF 01;SE 37;37;Dengue;2
+UBS Planaltina 01 | eSF 01;SE 37;37;Síndrome gripal;5
+UBS Planaltina 01 | eSF 01;SE 37;37;Violência interpessoal;1
+UBS Planaltina 01 | eSF 01;SE 38;38;Dengue;4
+UBS Planaltina 01 | eSF 01;SE 38;38;Síndrome gripal;4
+UBS Planaltina 01 | eSF 01;SE 38;38;Violência interpessoal;3
+UBS Planaltina 01 | eSF 01;SE 39;39;Dengue;4
+UBS Planaltina 01 | eSF 01;SE 39;39;Síndrome gripal;3
+UBS Planaltina 01 | eSF 01;SE 39;39;Violência interpessoal;2
+UBS Planaltina 01 | eSF 01;SE 40;40;Dengue;5
+UBS Planaltina 01 | eSF 01;SE 40;40;Síndrome gripal;2
+UBS Planaltina 01 | eSF 01;SE 40;40;Violência interpessoal;1
+UBS Planaltina 01 | eSF 01;SE 41;41;Dengue;5
+UBS Planaltina 01 | eSF 01;SE 41;41;Síndrome gripal;4
+UBS Planaltina 01 | eSF 01;SE 41;41;Violência interpessoal;0
+UBS Planaltina 01 | eSF 01;SE 42;42;Dengue;7
+UBS Planaltina 01 | eSF 01;SE 42;42;Síndrome gripal;3
+UBS Planaltina 01 | eSF 01;SE 42;42;Violência interpessoal;1
+UBS Planaltina 01 | eSF 01;SE 43;43;Dengue;4
+UBS Planaltina 01 | eSF 01;SE 43;43;Síndrome gripal;4
+UBS Planaltina 01 | eSF 01;SE 43;43;Violência interpessoal;1
+UBS Planaltina 01 | eSF 01;SE 44;44;Dengue;4
+UBS Planaltina 01 | eSF 01;SE 44;44;Síndrome gripal;3
+UBS Planaltina 01 | eSF 01;SE 44;44;Violência interpessoal;2
+UBS Planaltina 01 | eSF 01;SE 45;45;Dengue;4
+UBS Planaltina 01 | eSF 01;SE 45;45;Síndrome gripal;2
+UBS Planaltina 01 | eSF 01;SE 45;45;Violência interpessoal;0
+UBS Planaltina 01 | eSF 01;SE 46;46;Dengue;3
+UBS Planaltina 01 | eSF 01;SE 46;46;Síndrome gripal;2
+UBS Planaltina 01 | eSF 01;SE 46;46;Violência interpessoal;2
+UBS Planaltina 01 | eSF 01;SE 47;47;Dengue;3
+UBS Planaltina 01 | eSF 01;SE 47;47;Síndrome gripal;2
+UBS Planaltina 01 | eSF 01;SE 47;47;Violência interpessoal;1
+UBS Planaltina 01 | eSF 01;SE 48;48;Dengue;3
+UBS Planaltina 01 | eSF 01;SE 48;48;Síndrome gripal;3
+UBS Planaltina 01 | eSF 01;SE 48;48;Violência interpessoal;1
+UBS Planaltina 01 | eSF 02;SE 37;37;Dengue;3
+UBS Planaltina 01 | eSF 02;SE 37;37;Síndrome gripal;4
+UBS Planaltina 01 | eSF 02;SE 37;37;Violência interpessoal;2
+UBS Planaltina 01 | eSF 02;SE 38;38;Dengue;3
+UBS Planaltina 01 | eSF 02;SE 38;38;Síndrome gripal;3
+UBS Planaltina 01 | eSF 02;SE 38;38;Violência interpessoal;0
+UBS Planaltina 01 | eSF 02;SE 39;39;Dengue;4
+UBS Planaltina 01 | eSF 02;SE 39;39;Síndrome gripal;3
+UBS Planaltina 01 | eSF 02;SE 39;39;Violência interpessoal;1
+UBS Planaltina 01 | eSF 02;SE 40;40;Dengue;5
+UBS Planaltina 01 | eSF 02;SE 40;40;Síndrome gripal;4
+UBS Planaltina 01 | eSF 02;SE 40;40;Violência interpessoal;0
+UBS Planaltina 01 | eSF 02;SE 41;41;Dengue;5
+UBS Planaltina 01 | eSF 02;SE 41;41;Síndrome gripal;4
+UBS Planaltina 01 | eSF 02;SE 41;41;Violência interpessoal;1
+UBS Planaltina 01 | eSF 02;SE 42;42;Dengue;5
+UBS Planaltina 01 | eSF 02;SE 42;42;Síndrome gripal;3
+UBS Planaltina 01 | eSF 02;SE 42;42;Violência interpessoal;0
+UBS Planaltina 01 | eSF 02;SE 43;43;Dengue;6
+UBS Planaltina 01 | eSF 02;SE 43;43;Síndrome gripal;3
+UBS Planaltina 01 | eSF 02;SE 43;43;Violência interpessoal;1
+UBS Planaltina 01 | eSF 02;SE 44;44;Dengue;6
+UBS Planaltina 01 | eSF 02;SE 44;44;Síndrome gripal;4
+UBS Planaltina 01 | eSF 02;SE 44;44;Violência interpessoal;2
+UBS Planaltina 01 | eSF 02;SE 45;45;Dengue;5
+UBS Planaltina 01 | eSF 02;SE 45;45;Síndrome gripal;3
+UBS Planaltina 01 | eSF 02;SE 45;45;Violência interpessoal;1
+UBS Planaltina 01 | eSF 02;SE 46;46;Dengue;5
+UBS Planaltina 01 | eSF 02;SE 46;46;Síndrome gripal;3
+UBS Planaltina 01 | eSF 02;SE 46;46;Violência interpessoal;2
+UBS Planaltina 01 | eSF 02;SE 47;47;Dengue;3
+UBS Planaltina 01 | eSF 02;SE 47;47;Síndrome gripal;1
+UBS Planaltina 01 | eSF 02;SE 47;47;Violência interpessoal;0
+UBS Planaltina 01 | eSF 02;SE 48;48;Dengue;4
+UBS Planaltina 01 | eSF 02;SE 48;48;Síndrome gripal;2
+UBS Planaltina 01 | eSF 02;SE 48;48;Violência interpessoal;1
+UBS Planaltina 02 | eSF 01;SE 37;37;Dengue;2
+UBS Planaltina 02 | eSF 01;SE 37;37;Síndrome gripal;4
+UBS Planaltina 02 | eSF 01;SE 37;37;Violência interpessoal;2
+UBS Planaltina 02 | eSF 01;SE 38;38;Dengue;4
+UBS Planaltina 02 | eSF 01;SE 38;38;Síndrome gripal;4
+UBS Planaltina 02 | eSF 01;SE 38;38;Violência interpessoal;2
+UBS Planaltina 02 | eSF 01;SE 39;39;Dengue;4
+UBS Planaltina 02 | eSF 01;SE 39;39;Síndrome gripal;4
+UBS Planaltina 02 | eSF 01;SE 39;39;Violência interpessoal;1
+UBS Planaltina 02 | eSF 01;SE 40;40;Dengue;4
+UBS Planaltina 02 | eSF 01;SE 40;40;Síndrome gripal;3
+UBS Planaltina 02 | eSF 01;SE 40;40;Violência interpessoal;0
+UBS Planaltina 02 | eSF 01;SE 41;41;Dengue;6
+UBS Planaltina 02 | eSF 01;SE 41;41;Síndrome gripal;3
+UBS Planaltina 02 | eSF 01;SE 41;41;Violência interpessoal;0
+UBS Planaltina 02 | eSF 01;SE 42;42;Dengue;7
+UBS Planaltina 02 | eSF 01;SE 42;42;Síndrome gripal;3
+UBS Planaltina 02 | eSF 01;SE 42;42;Violência interpessoal;0
+UBS Planaltina 02 | eSF 01;SE 43;43;Dengue;5
+UBS Planaltina 02 | eSF 01;SE 43;43;Síndrome gripal;3
+UBS Planaltina 02 | eSF 01;SE 43;43;Violência interpessoal;2
+UBS Planaltina 02 | eSF 01;SE 44;44;Dengue;6
+UBS Planaltina 02 | eSF 01;SE 44;44;Síndrome gripal;4
+UBS Planaltina 02 | eSF 01;SE 44;44;Violência interpessoal;0
+UBS Planaltina 02 | eSF 01;SE 45;45;Dengue;4
+UBS Planaltina 02 | eSF 01;SE 45;45;Síndrome gripal;2
+UBS Planaltina 02 | eSF 01;SE 45;45;Violência interpessoal;3
+UBS Planaltina 02 | eSF 01;SE 46;46;Dengue;4
+UBS Planaltina 02 | eSF 01;SE 46;46;Síndrome gripal;2
+UBS Planaltina 02 | eSF 01;SE 46;46;Violência interpessoal;1
+UBS Planaltina 02 | eSF 01;SE 47;47;Dengue;3
+UBS Planaltina 02 | eSF 01;SE 47;47;Síndrome gripal;3
+UBS Planaltina 02 | eSF 01;SE 47;47;Violência interpessoal;0
+UBS Planaltina 02 | eSF 01;SE 48;48;Dengue;3
+UBS Planaltina 02 | eSF 01;SE 48;48;Síndrome gripal;3
+UBS Planaltina 02 | eSF 01;SE 48;48;Violência interpessoal;1
+UBS Planaltina 02 | eSF 02;SE 37;37;Dengue;2
+UBS Planaltina 02 | eSF 02;SE 37;37;Síndrome gripal;6
+UBS Planaltina 02 | eSF 02;SE 37;37;Violência interpessoal;2
+UBS Planaltina 02 | eSF 02;SE 38;38;Dengue;3
+UBS Planaltina 02 | eSF 02;SE 38;38;Síndrome gripal;4
+UBS Planaltina 02 | eSF 02;SE 38;38;Violência interpessoal;3
+UBS Planaltina 02 | eSF 02;SE 39;39;Dengue;5
+UBS Planaltina 02 | eSF 02;SE 39;39;Síndrome gripal;4
+UBS Planaltina 02 | eSF 02;SE 39;39;Violência interpessoal;2
+UBS Planaltina 02 | eSF 02;SE 40;40;Dengue;4
+UBS Planaltina 02 | eSF 02;SE 40;40;Síndrome gripal;4
+UBS Planaltina 02 | eSF 02;SE 40;40;Violência interpessoal;1
+UBS Planaltina 02 | eSF 02;SE 41;41;Dengue;6
+UBS Planaltina 02 | eSF 02;SE 41;41;Síndrome gripal;3
+UBS Planaltina 02 | eSF 02;SE 41;41;Violência interpessoal;0
+UBS Planaltina 02 | eSF 02;SE 42;42;Dengue;5
+UBS Planaltina 02 | eSF 02;SE 42;42;Síndrome gripal;3
+UBS Planaltina 02 | eSF 02;SE 42;42;Violência interpessoal;0
+UBS Planaltina 02 | eSF 02;SE 43;43;Dengue;5
+UBS Planaltina 02 | eSF 02;SE 43;43;Síndrome gripal;4
+UBS Planaltina 02 | eSF 02;SE 43;43;Violência interpessoal;1
+UBS Planaltina 02 | eSF 02;SE 44;44;Dengue;5
+UBS Planaltina 02 | eSF 02;SE 44;44;Síndrome gripal;4
+UBS Planaltina 02 | eSF 02;SE 44;44;Violência interpessoal;3
+UBS Planaltina 02 | eSF 02;SE 45;45;Dengue;5
+UBS Planaltina 02 | eSF 02;SE 45;45;Síndrome gripal;2
+UBS Planaltina 02 | eSF 02;SE 45;45;Violência interpessoal;2
+UBS Planaltina 02 | eSF 02;SE 46;46;Dengue;4
+UBS Planaltina 02 | eSF 02;SE 46;46;Síndrome gripal;2
+UBS Planaltina 02 | eSF 02;SE 46;46;Violência interpessoal;2
+UBS Planaltina 02 | eSF 02;SE 47;47;Dengue;3
+UBS Planaltina 02 | eSF 02;SE 47;47;Síndrome gripal;2
+UBS Planaltina 02 | eSF 02;SE 47;47;Violência interpessoal;2
+UBS Planaltina 02 | eSF 02;SE 48;48;Dengue;4
+UBS Planaltina 02 | eSF 02;SE 48;48;Síndrome gripal;2
+UBS Planaltina 02 | eSF 02;SE 48;48;Violência interpessoal;1
+UBS Planaltina 02 | eSF 03;SE 37;37;Dengue;2
+UBS Planaltina 02 | eSF 03;SE 37;37;Síndrome gripal;4
+UBS Planaltina 02 | eSF 03;SE 37;37;Violência interpessoal;2
+UBS Planaltina 02 | eSF 03;SE 38;38;Dengue;4
+UBS Planaltina 02 | eSF 03;SE 38;38;Síndrome gripal;6
+UBS Planaltina 02 | eSF 03;SE 38;38;Violência interpessoal;1
+UBS Planaltina 02 | eSF 03;SE 39;39;Dengue;5
+UBS Planaltina 02 | eSF 03;SE 39;39;Síndrome gripal;3
+UBS Planaltina 02 | eSF 03;SE 39;39;Violência interpessoal;2
+UBS Planaltina 02 | eSF 03;SE 40;40;Dengue;6
+UBS Planaltina 02 | eSF 03;SE 40;40;Síndrome gripal;4
+UBS Planaltina 02 | eSF 03;SE 40;40;Violência interpessoal;2
+UBS Planaltina 02 | eSF 03;SE 41;41;Dengue;5
+UBS Planaltina 02 | eSF 03;SE 41;41;Síndrome gripal;4
+UBS Planaltina 02 | eSF 03;SE 41;41;Violência interpessoal;1
+UBS Planaltina 02 | eSF 03;SE 42;42;Dengue;5
+UBS Planaltina 02 | eSF 03;SE 42;42;Síndrome gripal;4
+UBS Planaltina 02 | eSF 03;SE 42;42;Violência interpessoal;0
+UBS Planaltina 02 | eSF 03;SE 43;43;Dengue;5
+UBS Planaltina 02 | eSF 03;SE 43;43;Síndrome gripal;3
+UBS Planaltina 02 | eSF 03;SE 43;43;Violência interpessoal;2
+UBS Planaltina 02 | eSF 03;SE 44;44;Dengue;6
+UBS Planaltina 02 | eSF 03;SE 44;44;Síndrome gripal;4
+UBS Planaltina 02 | eSF 03;SE 44;44;Violência interpessoal;1
+UBS Planaltina 02 | eSF 03;SE 45;45;Dengue;3
+UBS Planaltina 02 | eSF 03;SE 45;45;Síndrome gripal;3
+UBS Planaltina 02 | eSF 03;SE 45;45;Violência interpessoal;0
+UBS Planaltina 02 | eSF 03;SE 46;46;Dengue;4
+UBS Planaltina 02 | eSF 03;SE 46;46;Síndrome gripal;2
+UBS Planaltina 02 | eSF 03;SE 46;46;Violência interpessoal;0
+UBS Planaltina 02 | eSF 03;SE 47;47;Dengue;3
+UBS Planaltina 02 | eSF 03;SE 47;47;Síndrome gripal;2
+UBS Planaltina 02 | eSF 03;SE 47;47;Violência interpessoal;0
+UBS Planaltina 02 | eSF 03;SE 48;48;Dengue;3
+UBS Planaltina 02 | eSF 03;SE 48;48;Síndrome gripal;2
+UBS Planaltina 02 | eSF 03;SE 48;48;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 01;SE 37;37;Dengue;2
+UBS Arapoanga 01 | eSF 01;SE 37;37;Síndrome gripal;5
+UBS Arapoanga 01 | eSF 01;SE 37;37;Violência interpessoal;0
+UBS Arapoanga 01 | eSF 01;SE 38;38;Dengue;3
+UBS Arapoanga 01 | eSF 01;SE 38;38;Síndrome gripal;5
+UBS Arapoanga 01 | eSF 01;SE 38;38;Violência interpessoal;3
+UBS Arapoanga 01 | eSF 01;SE 39;39;Dengue;4
+UBS Arapoanga 01 | eSF 01;SE 39;39;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 01;SE 39;39;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 01;SE 40;40;Dengue;4
+UBS Arapoanga 01 | eSF 01;SE 40;40;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 01;SE 40;40;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 01;SE 41;41;Dengue;7
+UBS Arapoanga 01 | eSF 01;SE 41;41;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 01;SE 41;41;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 01;SE 42;42;Dengue;7
+UBS Arapoanga 01 | eSF 01;SE 42;42;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 01;SE 42;42;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 01;SE 43;43;Dengue;4
+UBS Arapoanga 01 | eSF 01;SE 43;43;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 01;SE 43;43;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 01;SE 44;44;Dengue;3
+UBS Arapoanga 01 | eSF 01;SE 44;44;Síndrome gripal;5
+UBS Arapoanga 01 | eSF 01;SE 44;44;Violência interpessoal;2
+UBS Arapoanga 01 | eSF 01;SE 45;45;Dengue;4
+UBS Arapoanga 01 | eSF 01;SE 45;45;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 01;SE 45;45;Violência interpessoal;3
+UBS Arapoanga 01 | eSF 01;SE 46;46;Dengue;3
+UBS Arapoanga 01 | eSF 01;SE 46;46;Síndrome gripal;2
+UBS Arapoanga 01 | eSF 01;SE 46;46;Violência interpessoal;2
+UBS Arapoanga 01 | eSF 01;SE 47;47;Dengue;4
+UBS Arapoanga 01 | eSF 01;SE 47;47;Síndrome gripal;1
+UBS Arapoanga 01 | eSF 01;SE 47;47;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 01;SE 48;48;Dengue;4
+UBS Arapoanga 01 | eSF 01;SE 48;48;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 01;SE 48;48;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 02;SE 37;37;Dengue;2
+UBS Arapoanga 01 | eSF 02;SE 37;37;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 02;SE 37;37;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 02;SE 38;38;Dengue;4
+UBS Arapoanga 01 | eSF 02;SE 38;38;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 02;SE 38;38;Violência interpessoal;0
+UBS Arapoanga 01 | eSF 02;SE 39;39;Dengue;5
+UBS Arapoanga 01 | eSF 02;SE 39;39;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 02;SE 39;39;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 02;SE 40;40;Dengue;6
+UBS Arapoanga 01 | eSF 02;SE 40;40;Síndrome gripal;2
+UBS Arapoanga 01 | eSF 02;SE 40;40;Violência interpessoal;0
+UBS Arapoanga 01 | eSF 02;SE 41;41;Dengue;4
+UBS Arapoanga 01 | eSF 02;SE 41;41;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 02;SE 41;41;Violência interpessoal;0
+UBS Arapoanga 01 | eSF 02;SE 42;42;Dengue;6
+UBS Arapoanga 01 | eSF 02;SE 42;42;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 02;SE 42;42;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 02;SE 43;43;Dengue;5
+UBS Arapoanga 01 | eSF 02;SE 43;43;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 02;SE 43;43;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 02;SE 44;44;Dengue;5
+UBS Arapoanga 01 | eSF 02;SE 44;44;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 02;SE 44;44;Violência interpessoal;0
+UBS Arapoanga 01 | eSF 02;SE 45;45;Dengue;5
+UBS Arapoanga 01 | eSF 02;SE 45;45;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 02;SE 45;45;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 02;SE 46;46;Dengue;4
+UBS Arapoanga 01 | eSF 02;SE 46;46;Síndrome gripal;2
+UBS Arapoanga 01 | eSF 02;SE 46;46;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 02;SE 47;47;Dengue;4
+UBS Arapoanga 01 | eSF 02;SE 47;47;Síndrome gripal;2
+UBS Arapoanga 01 | eSF 02;SE 47;47;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 02;SE 48;48;Dengue;4
+UBS Arapoanga 01 | eSF 02;SE 48;48;Síndrome gripal;2
+UBS Arapoanga 01 | eSF 02;SE 48;48;Violência interpessoal;0
+UBS Arapoanga 01 | eSF 03;SE 37;37;Dengue;2
+UBS Arapoanga 01 | eSF 03;SE 37;37;Síndrome gripal;5
+UBS Arapoanga 01 | eSF 03;SE 37;37;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 03;SE 38;38;Dengue;3
+UBS Arapoanga 01 | eSF 03;SE 38;38;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 03;SE 38;38;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 03;SE 39;39;Dengue;5
+UBS Arapoanga 01 | eSF 03;SE 39;39;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 03;SE 39;39;Violência interpessoal;3
+UBS Arapoanga 01 | eSF 03;SE 40;40;Dengue;4
+UBS Arapoanga 01 | eSF 03;SE 40;40;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 03;SE 40;40;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 03;SE 41;41;Dengue;5
+UBS Arapoanga 01 | eSF 03;SE 41;41;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 03;SE 41;41;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 03;SE 42;42;Dengue;5
+UBS Arapoanga 01 | eSF 03;SE 42;42;Síndrome gripal;4
+UBS Arapoanga 01 | eSF 03;SE 42;42;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 03;SE 43;43;Dengue;4
+UBS Arapoanga 01 | eSF 03;SE 43;43;Síndrome gripal;5
+UBS Arapoanga 01 | eSF 03;SE 43;43;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 03;SE 44;44;Dengue;4
+UBS Arapoanga 01 | eSF 03;SE 44;44;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 03;SE 44;44;Violência interpessoal;3
+UBS Arapoanga 01 | eSF 03;SE 45;45;Dengue;6
+UBS Arapoanga 01 | eSF 03;SE 45;45;Síndrome gripal;2
+UBS Arapoanga 01 | eSF 03;SE 45;45;Violência interpessoal;1
+UBS Arapoanga 01 | eSF 03;SE 46;46;Dengue;4
+UBS Arapoanga 01 | eSF 03;SE 46;46;Síndrome gripal;2
+UBS Arapoanga 01 | eSF 03;SE 46;46;Violência interpessoal;2
+UBS Arapoanga 01 | eSF 03;SE 47;47;Dengue;3
+UBS Arapoanga 01 | eSF 03;SE 47;47;Síndrome gripal;1
+UBS Arapoanga 01 | eSF 03;SE 47;47;Violência interpessoal;0
+UBS Arapoanga 01 | eSF 03;SE 48;48;Dengue;4
+UBS Arapoanga 01 | eSF 03;SE 48;48;Síndrome gripal;3
+UBS Arapoanga 01 | eSF 03;SE 48;48;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 01;SE 37;37;Dengue;3
+UBS Sobradinho 01 | eSF 01;SE 37;37;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 01;SE 37;37;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 01;SE 38;38;Dengue;3
+UBS Sobradinho 01 | eSF 01;SE 38;38;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 01;SE 38;38;Violência interpessoal;0
+UBS Sobradinho 01 | eSF 01;SE 39;39;Dengue;3
+UBS Sobradinho 01 | eSF 01;SE 39;39;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 01;SE 39;39;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 01;SE 40;40;Dengue;4
+UBS Sobradinho 01 | eSF 01;SE 40;40;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 01;SE 40;40;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 01;SE 41;41;Dengue;4
+UBS Sobradinho 01 | eSF 01;SE 41;41;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 01;SE 41;41;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 01;SE 42;42;Dengue;5
+UBS Sobradinho 01 | eSF 01;SE 42;42;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 01;SE 42;42;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 01;SE 43;43;Dengue;6
+UBS Sobradinho 01 | eSF 01;SE 43;43;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 01;SE 43;43;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 01;SE 44;44;Dengue;5
+UBS Sobradinho 01 | eSF 01;SE 44;44;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 01;SE 44;44;Violência interpessoal;0
+UBS Sobradinho 01 | eSF 01;SE 45;45;Dengue;4
+UBS Sobradinho 01 | eSF 01;SE 45;45;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 01;SE 45;45;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 01;SE 46;46;Dengue;5
+UBS Sobradinho 01 | eSF 01;SE 46;46;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 01;SE 46;46;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 01;SE 47;47;Dengue;3
+UBS Sobradinho 01 | eSF 01;SE 47;47;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 01;SE 47;47;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 01;SE 48;48;Dengue;3
+UBS Sobradinho 01 | eSF 01;SE 48;48;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 01;SE 48;48;Violência interpessoal;0
+UBS Sobradinho 01 | eSF 02;SE 37;37;Dengue;2
+UBS Sobradinho 01 | eSF 02;SE 37;37;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 02;SE 37;37;Violência interpessoal;0
+UBS Sobradinho 01 | eSF 02;SE 38;38;Dengue;3
+UBS Sobradinho 01 | eSF 02;SE 38;38;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 02;SE 38;38;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 02;SE 39;39;Dengue;5
+UBS Sobradinho 01 | eSF 02;SE 39;39;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 02;SE 39;39;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 02;SE 40;40;Dengue;4
+UBS Sobradinho 01 | eSF 02;SE 40;40;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 02;SE 40;40;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 02;SE 41;41;Dengue;6
+UBS Sobradinho 01 | eSF 02;SE 41;41;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 02;SE 41;41;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 02;SE 42;42;Dengue;6
+UBS Sobradinho 01 | eSF 02;SE 42;42;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 02;SE 42;42;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 02;SE 43;43;Dengue;4
+UBS Sobradinho 01 | eSF 02;SE 43;43;Síndrome gripal;5
+UBS Sobradinho 01 | eSF 02;SE 43;43;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 02;SE 44;44;Dengue;4
+UBS Sobradinho 01 | eSF 02;SE 44;44;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 02;SE 44;44;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 02;SE 45;45;Dengue;3
+UBS Sobradinho 01 | eSF 02;SE 45;45;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 02;SE 45;45;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 02;SE 46;46;Dengue;5
+UBS Sobradinho 01 | eSF 02;SE 46;46;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 02;SE 46;46;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 02;SE 47;47;Dengue;3
+UBS Sobradinho 01 | eSF 02;SE 47;47;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 02;SE 47;47;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 02;SE 48;48;Dengue;4
+UBS Sobradinho 01 | eSF 02;SE 48;48;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 02;SE 48;48;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 03;SE 37;37;Dengue;2
+UBS Sobradinho 01 | eSF 03;SE 37;37;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 03;SE 37;37;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 03;SE 38;38;Dengue;4
+UBS Sobradinho 01 | eSF 03;SE 38;38;Síndrome gripal;5
+UBS Sobradinho 01 | eSF 03;SE 38;38;Violência interpessoal;3
+UBS Sobradinho 01 | eSF 03;SE 39;39;Dengue;5
+UBS Sobradinho 01 | eSF 03;SE 39;39;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 03;SE 39;39;Violência interpessoal;3
+UBS Sobradinho 01 | eSF 03;SE 40;40;Dengue;4
+UBS Sobradinho 01 | eSF 03;SE 40;40;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 03;SE 40;40;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 03;SE 41;41;Dengue;5
+UBS Sobradinho 01 | eSF 03;SE 41;41;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 03;SE 41;41;Violência interpessoal;0
+UBS Sobradinho 01 | eSF 03;SE 42;42;Dengue;7
+UBS Sobradinho 01 | eSF 03;SE 42;42;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 03;SE 42;42;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 03;SE 43;43;Dengue;6
+UBS Sobradinho 01 | eSF 03;SE 43;43;Síndrome gripal;4
+UBS Sobradinho 01 | eSF 03;SE 43;43;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 03;SE 44;44;Dengue;5
+UBS Sobradinho 01 | eSF 03;SE 44;44;Síndrome gripal;3
+UBS Sobradinho 01 | eSF 03;SE 44;44;Violência interpessoal;0
+UBS Sobradinho 01 | eSF 03;SE 45;45;Dengue;5
+UBS Sobradinho 01 | eSF 03;SE 45;45;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 03;SE 45;45;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 03;SE 46;46;Dengue;3
+UBS Sobradinho 01 | eSF 03;SE 46;46;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 03;SE 46;46;Violência interpessoal;2
+UBS Sobradinho 01 | eSF 03;SE 47;47;Dengue;4
+UBS Sobradinho 01 | eSF 03;SE 47;47;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 03;SE 47;47;Violência interpessoal;1
+UBS Sobradinho 01 | eSF 03;SE 48;48;Dengue;4
+UBS Sobradinho 01 | eSF 03;SE 48;48;Síndrome gripal;2
+UBS Sobradinho 01 | eSF 03;SE 48;48;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 01;SE 37;37;Dengue;2
+UBS Sobradinho II 01 | eSF 01;SE 37;37;Síndrome gripal;4
+UBS Sobradinho II 01 | eSF 01;SE 37;37;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 01;SE 38;38;Dengue;4
+UBS Sobradinho II 01 | eSF 01;SE 38;38;Síndrome gripal;4
+UBS Sobradinho II 01 | eSF 01;SE 38;38;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 01;SE 39;39;Dengue;5
+UBS Sobradinho II 01 | eSF 01;SE 39;39;Síndrome gripal;5
+UBS Sobradinho II 01 | eSF 01;SE 39;39;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 01;SE 40;40;Dengue;5
+UBS Sobradinho II 01 | eSF 01;SE 40;40;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 01;SE 40;40;Violência interpessoal;2
+UBS Sobradinho II 01 | eSF 01;SE 41;41;Dengue;4
+UBS Sobradinho II 01 | eSF 01;SE 41;41;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 01;SE 41;41;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 01;SE 42;42;Dengue;4
+UBS Sobradinho II 01 | eSF 01;SE 42;42;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 01;SE 42;42;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 01;SE 43;43;Dengue;6
+UBS Sobradinho II 01 | eSF 01;SE 43;43;Síndrome gripal;5
+UBS Sobradinho II 01 | eSF 01;SE 43;43;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 01;SE 44;44;Dengue;4
+UBS Sobradinho II 01 | eSF 01;SE 44;44;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 01;SE 44;44;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 01;SE 45;45;Dengue;4
+UBS Sobradinho II 01 | eSF 01;SE 45;45;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 01;SE 45;45;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 01;SE 46;46;Dengue;3
+UBS Sobradinho II 01 | eSF 01;SE 46;46;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 01;SE 46;46;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 01;SE 47;47;Dengue;3
+UBS Sobradinho II 01 | eSF 01;SE 47;47;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 01;SE 47;47;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 01;SE 48;48;Dengue;3
+UBS Sobradinho II 01 | eSF 01;SE 48;48;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 01;SE 48;48;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 02;SE 37;37;Dengue;3
+UBS Sobradinho II 01 | eSF 02;SE 37;37;Síndrome gripal;5
+UBS Sobradinho II 01 | eSF 02;SE 37;37;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 02;SE 38;38;Dengue;4
+UBS Sobradinho II 01 | eSF 02;SE 38;38;Síndrome gripal;5
+UBS Sobradinho II 01 | eSF 02;SE 38;38;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 02;SE 39;39;Dengue;4
+UBS Sobradinho II 01 | eSF 02;SE 39;39;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 02;SE 39;39;Violência interpessoal;2
+UBS Sobradinho II 01 | eSF 02;SE 40;40;Dengue;5
+UBS Sobradinho II 01 | eSF 02;SE 40;40;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 02;SE 40;40;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 02;SE 41;41;Dengue;5
+UBS Sobradinho II 01 | eSF 02;SE 41;41;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 02;SE 41;41;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 02;SE 42;42;Dengue;7
+UBS Sobradinho II 01 | eSF 02;SE 42;42;Síndrome gripal;4
+UBS Sobradinho II 01 | eSF 02;SE 42;42;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 02;SE 43;43;Dengue;6
+UBS Sobradinho II 01 | eSF 02;SE 43;43;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 02;SE 43;43;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 02;SE 44;44;Dengue;5
+UBS Sobradinho II 01 | eSF 02;SE 44;44;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 02;SE 44;44;Violência interpessoal;2
+UBS Sobradinho II 01 | eSF 02;SE 45;45;Dengue;4
+UBS Sobradinho II 01 | eSF 02;SE 45;45;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 02;SE 45;45;Violência interpessoal;2
+UBS Sobradinho II 01 | eSF 02;SE 46;46;Dengue;5
+UBS Sobradinho II 01 | eSF 02;SE 46;46;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 02;SE 46;46;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 02;SE 47;47;Dengue;4
+UBS Sobradinho II 01 | eSF 02;SE 47;47;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 02;SE 47;47;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 02;SE 48;48;Dengue;4
+UBS Sobradinho II 01 | eSF 02;SE 48;48;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 02;SE 48;48;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 03;SE 37;37;Dengue;2
+UBS Sobradinho II 01 | eSF 03;SE 37;37;Síndrome gripal;6
+UBS Sobradinho II 01 | eSF 03;SE 37;37;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 03;SE 38;38;Dengue;3
+UBS Sobradinho II 01 | eSF 03;SE 38;38;Síndrome gripal;5
+UBS Sobradinho II 01 | eSF 03;SE 38;38;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 03;SE 39;39;Dengue;3
+UBS Sobradinho II 01 | eSF 03;SE 39;39;Síndrome gripal;4
+UBS Sobradinho II 01 | eSF 03;SE 39;39;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 03;SE 40;40;Dengue;4
+UBS Sobradinho II 01 | eSF 03;SE 40;40;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 03;SE 40;40;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 03;SE 41;41;Dengue;5
+UBS Sobradinho II 01 | eSF 03;SE 41;41;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 03;SE 41;41;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 03;SE 42;42;Dengue;6
+UBS Sobradinho II 01 | eSF 03;SE 42;42;Síndrome gripal;4
+UBS Sobradinho II 01 | eSF 03;SE 42;42;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 03;SE 43;43;Dengue;7
+UBS Sobradinho II 01 | eSF 03;SE 43;43;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 03;SE 43;43;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 03;SE 44;44;Dengue;5
+UBS Sobradinho II 01 | eSF 03;SE 44;44;Síndrome gripal;3
+UBS Sobradinho II 01 | eSF 03;SE 44;44;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 03;SE 45;45;Dengue;5
+UBS Sobradinho II 01 | eSF 03;SE 45;45;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 03;SE 45;45;Violência interpessoal;1
+UBS Sobradinho II 01 | eSF 03;SE 46;46;Dengue;5
+UBS Sobradinho II 01 | eSF 03;SE 46;46;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 03;SE 46;46;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 03;SE 47;47;Dengue;3
+UBS Sobradinho II 01 | eSF 03;SE 47;47;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 03;SE 47;47;Violência interpessoal;0
+UBS Sobradinho II 01 | eSF 03;SE 48;48;Dengue;4
+UBS Sobradinho II 01 | eSF 03;SE 48;48;Síndrome gripal;2
+UBS Sobradinho II 01 | eSF 03;SE 48;48;Violência interpessoal;0
+UBS Fercal 01 | eSF 01;SE 37;37;Dengue;3
+UBS Fercal 01 | eSF 01;SE 37;37;Síndrome gripal;4
+UBS Fercal 01 | eSF 01;SE 37;37;Violência interpessoal;0
+UBS Fercal 01 | eSF 01;SE 38;38;Dengue;3
+UBS Fercal 01 | eSF 01;SE 38;38;Síndrome gripal;4
+UBS Fercal 01 | eSF 01;SE 38;38;Violência interpessoal;2
+UBS Fercal 01 | eSF 01;SE 39;39;Dengue;5
+UBS Fercal 01 | eSF 01;SE 39;39;Síndrome gripal;3
+UBS Fercal 01 | eSF 01;SE 39;39;Violência interpessoal;0
+UBS Fercal 01 | eSF 01;SE 40;40;Dengue;4
+UBS Fercal 01 | eSF 01;SE 40;40;Síndrome gripal;3
+UBS Fercal 01 | eSF 01;SE 40;40;Violência interpessoal;1
+UBS Fercal 01 | eSF 01;SE 41;41;Dengue;6
+UBS Fercal 01 | eSF 01;SE 41;41;Síndrome gripal;3
+UBS Fercal 01 | eSF 01;SE 41;41;Violência interpessoal;0
+UBS Fercal 01 | eSF 01;SE 42;42;Dengue;6
+UBS Fercal 01 | eSF 01;SE 42;42;Síndrome gripal;4
+UBS Fercal 01 | eSF 01;SE 42;42;Violência interpessoal;1
+UBS Fercal 01 | eSF 01;SE 43;43;Dengue;5
+UBS Fercal 01 | eSF 01;SE 43;43;Síndrome gripal;4
+UBS Fercal 01 | eSF 01;SE 43;43;Violência interpessoal;2
+UBS Fercal 01 | eSF 01;SE 44;44;Dengue;6
+UBS Fercal 01 | eSF 01;SE 44;44;Síndrome gripal;4
+UBS Fercal 01 | eSF 01;SE 44;44;Violência interpessoal;2
+UBS Fercal 01 | eSF 01;SE 45;45;Dengue;4
+UBS Fercal 01 | eSF 01;SE 45;45;Síndrome gripal;2
+UBS Fercal 01 | eSF 01;SE 45;45;Violência interpessoal;0
+UBS Fercal 01 | eSF 01;SE 46;46;Dengue;5
+UBS Fercal 01 | eSF 01;SE 46;46;Síndrome gripal;2
+UBS Fercal 01 | eSF 01;SE 46;46;Violência interpessoal;1
+UBS Fercal 01 | eSF 01;SE 47;47;Dengue;4
+UBS Fercal 01 | eSF 01;SE 47;47;Síndrome gripal;2
+UBS Fercal 01 | eSF 01;SE 47;47;Violência interpessoal;1
+UBS Fercal 01 | eSF 01;SE 48;48;Dengue;4
+UBS Fercal 01 | eSF 01;SE 48;48;Síndrome gripal;2
+UBS Fercal 01 | eSF 01;SE 48;48;Violência interpessoal;0
+UBS Fercal 01 | eSF 02;SE 37;37;Dengue;2
+UBS Fercal 01 | eSF 02;SE 37;37;Síndrome gripal;4
+UBS Fercal 01 | eSF 02;SE 37;37;Violência interpessoal;1
+UBS Fercal 01 | eSF 02;SE 38;38;Dengue;4
+UBS Fercal 01 | eSF 02;SE 38;38;Síndrome gripal;4
+UBS Fercal 01 | eSF 02;SE 38;38;Violência interpessoal;1
+UBS Fercal 01 | eSF 02;SE 39;39;Dengue;3
+UBS Fercal 01 | eSF 02;SE 39;39;Síndrome gripal;5
+UBS Fercal 01 | eSF 02;SE 39;39;Violência interpessoal;3
+UBS Fercal 01 | eSF 02;SE 40;40;Dengue;5
+UBS Fercal 01 | eSF 02;SE 40;40;Síndrome gripal;4
+UBS Fercal 01 | eSF 02;SE 40;40;Violência interpessoal;1
+UBS Fercal 01 | eSF 02;SE 41;41;Dengue;4
+UBS Fercal 01 | eSF 02;SE 41;41;Síndrome gripal;3
+UBS Fercal 01 | eSF 02;SE 41;41;Violência interpessoal;1
+UBS Fercal 01 | eSF 02;SE 42;42;Dengue;7
+UBS Fercal 01 | eSF 02;SE 42;42;Síndrome gripal;3
+UBS Fercal 01 | eSF 02;SE 42;42;Violência interpessoal;1
+UBS Fercal 01 | eSF 02;SE 43;43;Dengue;4
+UBS Fercal 01 | eSF 02;SE 43;43;Síndrome gripal;3
+UBS Fercal 01 | eSF 02;SE 43;43;Violência interpessoal;2
+UBS Fercal 01 | eSF 02;SE 44;44;Dengue;5
+UBS Fercal 01 | eSF 02;SE 44;44;Síndrome gripal;3
+UBS Fercal 01 | eSF 02;SE 44;44;Violência interpessoal;2
+UBS Fercal 01 | eSF 02;SE 45;45;Dengue;5
+UBS Fercal 01 | eSF 02;SE 45;45;Síndrome gripal;4
+UBS Fercal 01 | eSF 02;SE 45;45;Violência interpessoal;1
+UBS Fercal 01 | eSF 02;SE 46;46;Dengue;5
+UBS Fercal 01 | eSF 02;SE 46;46;Síndrome gripal;2
+UBS Fercal 01 | eSF 02;SE 46;46;Violência interpessoal;2
+UBS Fercal 01 | eSF 02;SE 47;47;Dengue;4
+UBS Fercal 01 | eSF 02;SE 47;47;Síndrome gripal;1
+UBS Fercal 01 | eSF 02;SE 47;47;Violência interpessoal;1
+UBS Fercal 01 | eSF 02;SE 48;48;Dengue;3
+UBS Fercal 01 | eSF 02;SE 48;48;Síndrome gripal;2
+UBS Fercal 01 | eSF 02;SE 48;48;Violência interpessoal;0

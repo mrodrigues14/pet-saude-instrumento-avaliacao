@@ -1,0 +1,35 @@
+Código;Linha;Letra;Boa prática;Pontos;Rótulo
+C2;Criança;A;1ª consulta até o 30º dia de vida;20;(A) 1ª consulta até o 30º dia de vida
+C2;Criança;B;9 ou mais consultas até 2 anos;20;(B) 9 ou mais consultas até 2 anos
+C2;Criança;C;9 ou mais registros de peso e altura;20;(C) 9 ou mais registros de peso e altura
+C2;Criança;D;2 visitas do ACS (até 30 dias e até 6 meses);20;(D) 2 visitas do ACS (até 30 dias e até 6 meses)
+C2;Criança;E;Vacinas com todas as doses;20;(E) Vacinas com todas as doses
+C3;Gestante;A;1ª consulta até 12 semanas;10;(A) 1ª consulta até 12 semanas
+C3;Gestante;B;7 ou mais consultas;9;(B) 7 ou mais consultas
+C3;Gestante;C;7 ou mais aferições de pressão;9;(C) 7 ou mais aferições de pressão
+C3;Gestante;D;7 ou mais registros de peso e altura;9;(D) 7 ou mais registros de peso e altura
+C3;Gestante;E;3 visitas do ACS após a 1ª consulta;9;(E) 3 visitas do ACS após a 1ª consulta
+C3;Gestante;F;dTpa a partir da 20ª semana;9;(F) dTpa a partir da 20ª semana
+C3;Gestante;G;Testes de sífilis, HIV e hepatites no 1º trimestre;9;(G) Testes de sífilis, HIV e hepatites no 1º trimestre
+C3;Gestante;H;Testes de sífilis e HIV no 3º trimestre;9;(H) Testes de sífilis e HIV no 3º trimestre
+C3;Gestante;I;Consulta no puerpério;9;(I) Consulta no puerpério
+C3;Gestante;J;Visita do ACS no puerpério;9;(J) Visita do ACS no puerpério
+C3;Gestante;K;Atividade de saúde bucal na gestação;9;(K) Atividade de saúde bucal na gestação
+C4;Diabetes;A;Consulta nos últimos 6 meses;20;(A) Consulta nos últimos 6 meses
+C4;Diabetes;B;Pressão aferida nos últimos 6 meses;15;(B) Pressão aferida nos últimos 6 meses
+C4;Diabetes;C;Peso e altura em 12 meses;15;(C) Peso e altura em 12 meses
+C4;Diabetes;D;2 visitas do ACS em 12 meses;20;(D) 2 visitas do ACS em 12 meses
+C4;Diabetes;E;Hemoglobina glicada em 12 meses;15;(E) Hemoglobina glicada em 12 meses
+C4;Diabetes;F;Avaliação dos pés em 12 meses;15;(F) Avaliação dos pés em 12 meses
+C5;Hipertensão;A;Consulta nos últimos 6 meses;25;(A) Consulta nos últimos 6 meses
+C5;Hipertensão;B;Pressão aferida nos últimos 6 meses;25;(B) Pressão aferida nos últimos 6 meses
+C5;Hipertensão;C;Peso e altura em 12 meses;25;(C) Peso e altura em 12 meses
+C5;Hipertensão;D;2 visitas do ACS em 12 meses;25;(D) 2 visitas do ACS em 12 meses
+C6;Pessoa idosa;A;Consulta em 12 meses;25;(A) Consulta em 12 meses
+C6;Pessoa idosa;B;Peso e altura em 12 meses;25;(B) Peso e altura em 12 meses
+C6;Pessoa idosa;C;2 visitas do ACS em 12 meses;25;(C) 2 visitas do ACS em 12 meses
+C6;Pessoa idosa;D;Vacina contra influenza em 12 meses;25;(D) Vacina contra influenza em 12 meses
+C7;Mulher;A;Citopatológico (25 a 64 anos) em 36 meses;20;(A) Citopatológico (25 a 64 anos) em 36 meses
+C7;Mulher;B;Vacina HPV (9 a 14 anos);30;(B) Vacina HPV (9 a 14 anos)
+C7;Mulher;C;Saúde sexual e reprodutiva (14 a 69 anos);30;(C) Saúde sexual e reprodutiva (14 a 69 anos)
+C7;Mulher;D;Mamografia (50 a 69 anos) em 24 meses;20;(D) Mamografia (50 a 69 anos) em 24 meses

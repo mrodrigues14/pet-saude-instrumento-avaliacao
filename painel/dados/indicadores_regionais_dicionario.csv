@@ -1,0 +1,48 @@
+Código;Rede;OrdemRede;Indicador;Fórmula;Fonte;Periodicidade;Unidade;Polaridade;Essencial;Ordem
+MI01;Materno-infantil;1;Número de nascidos vivos;Total de nascidos vivos no período;SINASC;Mensal (preliminar) e anual;n;neutro;Não;1
+MI02;Materno-infantil;1;Nascidos vivos de mães com 7 ou mais consultas de pré-natal;NV de mães com 7 ou mais consultas ÷ total de NV × 100;SINASC;Anual;%;maior;Não;2
+MI03;Materno-infantil;1;Nascidos vivos com baixo peso ao nascer;NV com menos de 2.500 g ÷ total de NV × 100;SINASC;Anual;%;menor;Não;3
+MI04;Materno-infantil;1;Taxa de incidência de sífilis congênita em menores de 1 ano;Casos novos em menores de 1 ano ÷ NV de mães residentes × 1.000;SINAN e SINASC;Anual;por 1.000 NV;menor;Não;4
+MI05;Materno-infantil;1;Cobertura vacinal infantil;Doses aplicadas na população-alvo ÷ população-alvo estimada × 100;SI-PNI;Anual;%;maior;Não;5
+MI06;Materno-infantil;1;Coeficiente de mortalidade infantil;Óbitos de menores de 1 ano ÷ NV × 1.000;SIM e SINASC;Anual;por 1.000 NV;menor;Não;6
+MI07;Materno-infantil;1;Razão de mortalidade materna;Óbitos maternos ÷ NV × 100.000;SIM e SINASC;Anual;por 100 mil NV;menor;Não;7
+MI08;Materno-infantil;1;Taxa de mortalidade fetal;Óbitos fetais ÷ (NV + óbitos fetais) × 1.000;SIM e SINASC;Anual;por 1.000;menor;Não;8
+MI09;Materno-infantil;1;Taxa de detecção de hepatite B em gestantes;Casos de hepatite B em gestantes ÷ NV × 1.000;SINAN e SINASC;Anual;por 1.000 NV;neutro;Não;9
+PS01;Atenção psicossocial;2;Número de atendimentos nos CAPS;Total de atendimentos registrados nos CAPS;RAAS e SIA/SUS;Mensal;n;neutro;Não;10
+PS02;Atenção psicossocial;2;Atendimentos de retorno nos CAPS;Usuários que retornaram ao CAPS ÷ usuários atendidos × 100;RAAS e prontuário;Mensal;%;maior;Não;11
+PS03;Atenção psicossocial;2;Atendimentos relacionados ao uso de álcool e outras drogas;Notificações ou atendimentos por álcool e drogas ÷ população × 100.000;SINAN e CAPS AD;Mensal;por 100 mil hab.;neutro;Não;12
+PS04;Atenção psicossocial;2;Notificações de violência autoprovocada (tentativa de suicídio);Tentativas de suicídio notificadas ÷ população × 100.000;SINAN;Mensal;por 100 mil hab.;menor;Não;13
+PS05;Atenção psicossocial;2;Internações psiquiátricas;Internações por transtornos mentais e comportamentais ÷ população × 100.000;SIH/SUS;Mensal;por 100 mil hab.;menor;Não;14
+UE01;Urgência e emergência;3;Atendimentos de urgência e emergência;Atendimentos em UPA e hospital ÷ população × 1.000;SIA/SUS e SIH/SUS;Mensal;por 1.000 hab.;neutro;Não;15
+UE02;Urgência e emergência;3;Tempo médio de permanência hospitalar;Pacientes-dia ÷ saídas hospitalares;SIH/SUS;Mensal;dias;menor;Não;16
+UE03;Urgência e emergência;3;Taxa de ocupação hospitalar;Pacientes-dia ÷ leitos-dia × 100;Censo hospitalar e SIH/SUS;Mensal;%;neutro;Não;17
+UE04;Urgência e emergência;3;Taxa de mortalidade hospitalar;Óbitos ÷ saídas (altas + óbitos) × 100;SIH/SUS;Mensal;%;menor;Não;18
+UE05;Urgência e emergência;3;Internações por condições sensíveis à APS;Internações por condições sensíveis à APS ÷ população × 10.000;SIH/SUS;Mensal;por 10 mil hab.;menor;Não;19
+UE06;Urgência e emergência;3;Razão de leitos hospitalares por habitante;Leitos hospitalares SUS ÷ população × 1.000;CNES;Anual;por 1.000 hab.;maior;Não;20
+DC01;Doenças crônicas;4;Pessoas cadastradas com hipertensão e diabetes;Pessoas cadastradas com HAS ou DM ÷ população adscrita × 100;e-SUS APS;Mensal;%;maior;Não;21
+DC02;Doenças crônicas;4;Cobertura do exame citopatológico do colo do útero;Mulheres de 25 a 64 anos com exame ÷ população-alvo × 100;e-SUS APS e SISCAN;Semestral ou anual;%;maior;Não;22
+DC03;Doenças crônicas;4;Cobertura de mamografia de rastreamento;Mulheres de 50 a 69 anos com mamografia ÷ população-alvo × 100;e-SUS APS e SISCAN;Semestral ou anual;%;maior;Não;23
+DC04;Doenças crônicas;4;Internações por complicações das doenças crônicas;Internações por complicações de DCNT ÷ população × 10.000;SIH/SUS;Mensal;por 10 mil hab.;menor;Não;24
+DC05;Doenças crônicas;4;Amputações de membros inferiores relacionadas ao diabetes;Amputações por diabetes ÷ pessoas com diabetes × 100.000;SIH/SUS e e-SUS APS;Anual;por 100 mil pessoas com DM;menor;Não;25
+DC06;Doenças crônicas;4;Taxa de mortalidade por doenças crônicas não transmissíveis;Óbitos de 30 a 69 anos por DCNT ÷ população de 30 a 69 anos × 100.000;SIM e IBGE;Anual;por 100 mil hab.;menor;Não;26
+PD01;Pessoa com deficiência;5;Número de pessoas com deficiência cadastradas;Total de pessoas com deficiência cadastradas;e-SUS APS e CadÚnico;Mensal;n;neutro;Não;27
+PD02;Pessoa com deficiência;5;Crianças identificadas com deficiência;Crianças com deficiência identificadas ÷ crianças avaliadas ou cadastradas × 100;e-SUS APS;Mensal;%;neutro;Não;28
+PD03;Pessoa com deficiência;5;Pessoas com deficiência acompanhadas pela APS;Pessoas com deficiência acompanhadas ÷ cadastradas × 100;e-SUS APS;Mensal;%;maior;Não;29
+PD04;Pessoa com deficiência;5;Pessoas com deficiência em reabilitação;Pessoas com deficiência em reabilitação ÷ cadastradas × 100;SIA/SUS e CER;Mensal;%;maior;Não;30
+PD05;Pessoa com deficiência;5;Concessões de órteses, próteses e meios auxiliares de locomoção;Total de OPM concedidas no período;SIA/SUS;Mensal;n;neutro;Não;31
+VI01;Situações de violência;6;Notificações de violência interpessoal e autoprovocada;Notificações ÷ população × 100.000;SINAN;Mensal;por 100 mil hab.;neutro;Sim;32
+VI02;Situações de violência;6;Notificações de violência doméstica, familiar e outras;Notificações de violência doméstica ou familiar ÷ população × 100.000;SINAN;Mensal;por 100 mil hab.;neutro;Não;33
+VI03;Situações de violência;6;Notificações de violência sexual;Casos de violência sexual notificados ÷ população × 100.000;SINAN;Mensal;por 100 mil hab.;neutro;Não;34
+VI04;Situações de violência;6;Proporção de vítimas do sexo feminino;Vítimas do sexo feminino ÷ total de vítimas notificadas × 100;SINAN;Mensal;%;neutro;Não;35
+VI05;Situações de violência;6;Notificações feitas no prazo;Casos notificados dentro do prazo ÷ casos notificados × 100;SINAN;Mensal;%;maior;Não;36
+VS01;Vigilância em saúde;7;Taxa de detecção de tuberculose;Casos novos de tuberculose ÷ população × 100.000;SINAN;Mensal;por 100 mil hab.;neutro;Não;37
+VS02;Vigilância em saúde;7;Taxa de detecção de hanseníase;Casos novos de hanseníase ÷ população × 100.000;SINAN;Mensal;por 100 mil hab.;neutro;Não;38
+VS03;Vigilância em saúde;7;Taxa de incidência de dengue;Casos prováveis de dengue ÷ população × 100.000;SINAN;Semanal;por 100 mil hab.;menor;Sim;39
+VS04;Vigilância em saúde;7;Óbitos por dengue;Total de óbitos por dengue;SINAN e SIM;Semanal;n;menor;Não;40
+VS05;Vigilância em saúde;7;Casos de síndrome gripal;Total de casos notificados;e-SUS Notifica;Semanal;n;neutro;Sim;41
+VS06;Vigilância em saúde;7;Casos de síndrome respiratória aguda grave (SRAG);Total de casos notificados;SIVEP-Gripe;Semanal;n;neutro;Não;42
+VS07;Vigilância em saúde;7;Ocupação de leitos clínicos e de UTI por SRAG;Leitos ocupados por SRAG ÷ leitos disponíveis × 100;Censo hospitalar;Diária ou semanal;%;menor;Não;43
+VS08;Vigilância em saúde;7;Taxa de mortalidade por SRAG;Óbitos por SRAG ÷ população × 100.000;SIVEP-Gripe;Semanal;por 100 mil hab.;menor;Não;44
+VS09;Vigilância em saúde;7;Taxa de detecção de sífilis adquirida;Casos de sífilis adquirida ÷ população × 100.000;SINAN;Mensal;por 100 mil hab.;neutro;Sim;45
+VS10;Vigilância em saúde;7;Acidentes por animais peçonhentos;Total de acidentes notificados;SINAN;Mensal;n;neutro;Não;46
+VS11;Vigilância em saúde;7;Atendimentos antirrábicos humanos;Total de atendimentos antirrábicos notificados;SINAN;Mensal;n;neutro;Não;47
