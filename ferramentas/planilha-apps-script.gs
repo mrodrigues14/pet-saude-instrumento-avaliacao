@@ -15,6 +15,8 @@ const CAB_VERSOES = ['Versão', 'Criada em', 'Criada por', 'Itens', 'Dados (não
 const CAB_ITENS = ['AvaliacaoID', 'SalaID', 'Região', 'Sala', 'Data', 'Função', 'Respondente', 'Dimensão', 'Item',
   'Descrição', 'NotaAvaliador', 'NotaEquipe', 'Evidência'];
 
+function norm_(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase(); }
+
 function aba_(nome, cab) {
   const ss = SpreadsheetApp.getActive();
   let s = ss.getSheetByName(nome);
@@ -30,7 +32,9 @@ function doPost(e) {
   let corpo;
   try { corpo = JSON.parse(e.postData.contents); } catch (err) { return resposta_({ ok: false, erro: 'formato' }); }
   const chave = PropertiesService.getScriptProperties().getProperty('CHAVE');
-  const temChave = !!chave && corpo.chave === chave;
+  // Quem pode entrar na coordenação (vazio = qualquer nome). Comparação sem acento e sem maiúsculas.
+  const usuarios = (PropertiesService.getScriptProperties().getProperty('USUARIOS') || '').split(',').map(norm_).filter(Boolean);
+  const temChave = !!chave && corpo.chave === chave && (!usuarios.length || usuarios.includes(norm_(corpo.usuario)));
   const trava = LockService.getScriptLock();
   trava.waitLock(20000);
   try {
@@ -118,4 +122,5 @@ function excluir_(id) {
 /** Rode uma vez pelo editor (Executar > definirChave) depois de trocar o texto abaixo. */
 function definirChave() {
   PropertiesService.getScriptProperties().setProperty('CHAVE', 'TROQUE-POR-UMA-CHAVE-DA-EQUIPE');
+  PropertiesService.getScriptProperties().setProperty('USUARIOS', 'Nome1,Nome2');
 }

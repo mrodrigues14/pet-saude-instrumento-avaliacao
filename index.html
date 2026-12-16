@@ -39,6 +39,9 @@ main{max-width:1180px;margin:auto;padding:20px 20px 90px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 18px}
 label.f{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+
+.item.falta{border-left:4px solid var(--z0);background:light-dark(#fdf1f0,#2a1719)}
+.lista button.sr{min-height:44px;color:var(--mut);border-style:dashed}
 label.f textarea{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px;font:500 15px/1.4 Montserrat,system-ui,sans-serif;color:var(--ink);resize:vertical;width:100%}
 label.f select,label.f input{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px;font-size:16px;font-weight:500;color:var(--ink);min-height:44px}
 .prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
@@ -138,7 +141,7 @@ td small{display:block;color:var(--mut);font-size:12px}
 <script>
 {
 // Instrumento: a versão base vem de instrumento.js; as Configurações criam versões novas (v1, v2...).
-const BASE=JSON.parse(JSON.stringify(window.INSTRUMENTO));BASE.rotulo=BASE.versao;BASE.versao='base';BASE.numero=0;BASE.reavaliacaoDias=90;BASE.divergencia=2;BASE.travaEvidencia=true;BASE.dimensoes.forEach(d=>{if(d.peso==null)d.peso=1});
+const BASE=JSON.parse(JSON.stringify(window.INSTRUMENTO));BASE.rotulo=BASE.versao;BASE.versao='base';BASE.numero=0;BASE.reavaliacaoDias=90;BASE.divergencia=2;BASE.travaEvidencia=true;BASE.obrigatorias=true;BASE.semResposta='Sem resposta';BASE.dimensoes.forEach(d=>{if(d.peso==null)d.peso=1});
 let versoes={base:BASE},INS=BASE,DIM=BASE.dimensoes,NIV=BASE.niveis,N=0;
 function aplicar(cfg){INS={...BASE,...cfg,salas:BASE.salas,regioes:BASE.regioes};DIM=INS.dimensoes;NIV=INS.niveis;N=DIM.reduce((s,d)=>s+d.itens.length,0)}
 aplicar(BASE);
@@ -171,7 +174,7 @@ function exemplo(){
 
 // Estado
 let remotas=[],convites=[],salasExtra=[],carregou=false,semLista=false,db=null,dl=null,user=null,uid=null,podeEscrever=true,nomes={},modo='local',erroAcesso='',conviteAtivo=null;
-const PLAN=window.SDS_PLANILHA||'';let acesso=store.get('sds-acesso',{nome:'',chave:''})||{nome:'',chave:''};
+const PLAN=window.SDS_PLANILHA||'';const USUARIOS=Array.isArray(window.SDS_USUARIOS)?window.SDS_USUARIOS:[];let acesso=store.get('sds-acesso',{nome:'',chave:''})||{nome:'',chave:''};
 if(window.claude&&window.claude.use)modo='claude';else if(PLAN){modo='planilha';uid=acesso.nome}
 const locais=(store.get('sds-avaliacoes-v3',[])||[]).filter(a=>a&&!a.exemplo);
 if(modo==='local'){convites=store.get('sds-convites',[])||[];salasExtra=store.get('sds-salas',[])||[];receberVersoes(store.get('sds-instrumento',[]))}
@@ -182,9 +185,9 @@ const ROTAS={identificacao:'preencher',avaliacao:'preencher',salvas:'avaliacoes'
 let aba='avaliacoes',aberta=0,filtro={sala:'',regiao:''},salvando=false,novoConvite={salaId:'',tipo:'avaliador',para:'',prazo:somaDias(hoje(),15)},ultimoLink='';
 const ABAS=[['avaliacoes','Avaliações'],['gestao','Gestão'],['resultado','Resultado'],['config','Configurações'],['pdf','Formulário PDF'],['sobre','Como aplicar']];
 let cfgEd=null,cfgSujo=false;
-const CFG_CAMPOS=['dimensoes','escala','evidencia','funcoes','respondentes','niveis','reavaliacaoDias','divergencia','travaEvidencia'];
-const copiaCfg=C=>{const o={};CFG_CAMPOS.forEach(k=>o[k]=JSON.parse(JSON.stringify(C[k])));return o};
-let viaLink=false;
+const CFG_CAMPOS=['dimensoes','escala','evidencia','funcoes','respondentes','niveis','reavaliacaoDias','divergencia','travaEvidencia','obrigatorias','semResposta'];
+const copiaCfg=C=>{const o={};CFG_CAMPOS.forEach(k=>o[k]=JSON.parse(JSON.stringify(C[k]??BASE[k])));return o};
+let viaLink=false,mostrarFalta=false;
 const rasc=()=>store.set('sds-rascunho-v3',atual);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3400)}
 const todas=()=>semLista?locais:remotas;
@@ -210,14 +213,15 @@ function calc(a){
   const ga=med(va,'a'),ge=med(ve,'e');
   const itens=[];D.forEach((d,i)=>d.itens.forEach((t,j)=>{const r=(a.r||{})[`${i}.${j}`]||{};itens.push({k:`${i+1}.${j+1}`,dim:d.n,t:t[0],op:t[2],...r})}));
   const resp=itens.filter(x=>ehEquipe(a)?x.e!=null:x.a!=null).length,g=ehEquipe(a)?ge:ga;
-  return{dims,ga,ge,g,resp,n:itens.length,C,nivel:g==null?null:C.niveis.find(n=>g>=n[1]&&g<n[2]),itens}}
+  const feito=x=>ehEquipe(a)?(x.e!=null||!!x.ne):(x.a!=null||!!x.na),feitos=itens.filter(feito).length,sem=itens.filter(x=>ehEquipe(a)?x.ne:x.na).length;
+  return{dims,ga,ge,g,resp,feitos,sem,feito,n:itens.length,C,nivel:g==null?null:C.niveis.find(n=>g>=n[1]&&g<n[2]),itens}}
 
 const faixa=n=>n[1]<=0?`abaixo de ${n[2]}%`:n[2]>100?`${n[1]}% ou mais`:`${n[1]}% a ${n[2]-1}%`;
 const rotuloV=C=>C.versao==='base'?'original':C.versao;
 const opt=(f,ops)=>`<option value="">Selecione</option>${ops.map(o=>`<option${atual[f]===o?' selected':''}>${esc(o)}</option>`).join('')}`;
 const selSala=(attr,val,dis)=>`<select ${attr}${dis?' disabled':''}><option value="">Selecione</option>${REGIOES().map(r=>{const ss=SALAS().filter(s=>s.regiao===r);return ss.length?`<optgroup label="${esc(r)}">${ss.map(x=>`<option value="${esc(x.id)}"${val===x.id?' selected':''}>${esc(x.nome)}</option>`).join('')}</optgroup>`:''}).join('')}</select>`;
-const entrar=()=>`<div class="bar"><h1>Entrar na lista do GT 2</h1></div><div class="card" style="max-width:560px"><p class="note">As avaliações ficam numa planilha do grupo. Informe seu nome, que aparece como quem salvou, e a chave da equipe, que a coordenação passa.</p>${erroAcesso==='chave'?'<p class="warn">Chave incorreta. Confira com a coordenação.</p>':''}
-   <div class="grid" style="margin-top:10px"><label class="f">Seu nome<input id="ac-nome" type="text" autocomplete="name" value="${esc(acesso.nome)}"></label><label class="f">Chave da equipe<input id="ac-chave" type="password" autocomplete="off" value=""></label></div>
+const entrar=()=>`<div class="bar"><h1>Entrar na lista do GT 2</h1></div><div class="card" style="max-width:560px"><p class="note">Acesso da coordenação. Escolha seu nome, que aparece como quem salvou, e digite a chave.</p>${erroAcesso==='chave'?'<p class="warn">Nome ou chave incorretos.</p>':''}
+   <div class="grid" style="margin-top:10px"><label class="f">Seu nome${USUARIOS.length?`<select id="ac-nome"><option value="">Selecione</option>${USUARIOS.map(u=>`<option${acesso.nome===u?' selected':''}>${esc(u)}</option>`).join('')}</select>`:`<input id="ac-nome" type="text" autocomplete="name" value="${esc(acesso.nome)}">`}</label><label class="f">Chave da equipe<input id="ac-chave" type="password" autocomplete="off" value=""></label></div>
    <div class="acts" style="margin-top:12px"><button class="btn p" data-act="entrar">Entrar</button></div><p class="note" style="margin-top:12px">Recebeu um link para avaliar uma sala? Abra o próprio link: ele não pede a chave.</p></div>`;
 const precisaEntrar=()=>modo==='planilha'&&(!acesso.chave||!acesso.nome||erroAcesso==='chave');
 
@@ -296,16 +300,18 @@ preencher(){
   ${eq?'':`<label class="f">Função de quem avalia<select data-f="funcao">${opt('funcao',c.C.funcoes)}</select></label>`}
   <label class="f">${eq?'Quem respondeu':'Quem respondeu pela equipe'}<select data-f="respondente">${opt('respondente',c.C.respondentes)}</select></label></div>
   <p class="st${atual.atualizadoEm?' ok':''}">${esc(st)}</p></div>
- <div class="card"><h2 style="font-size:16px;margin-bottom:8px">2. Itens</h2><div class="prog"><span>${c.resp} de ${c.n} itens ${eq?'respondidos':'avaliados'}</span><div class="t"><i style="width:${c.resp/c.n*100}%"></i></div></div>
-  <p class="note" style="margin:10px 0 0">${eq?'Em cada item, marque a opção que melhor descreve a sala hoje, na visão da equipe. Não há resposta certa: isso ajuda a preparar a visita.':'Em cada item, marque a opção que você confirmou na visita. Depois registre a evidência e se a equipe disse a mesma coisa. Sem evidência vista, não marque acima de 1.'}</p></div>
- ${c.C.dimensoes.map((d,i)=>`<details class="dim"${aberta===i?' open':''} data-dim="${i}"><summary><span class="num">${i+1}</span><div><h2>${esc(d.n)}</h2><p>${esc(d.d)}</p></div><span class="sc">${pct(eq?c.dims[i].e:c.dims[i].a)}</span></summary>
+ <div class="card"><h2 style="font-size:16px;margin-bottom:8px">2. Itens</h2><div class="prog"><span>${c.feitos} de ${c.n} respondidas${c.sem?` (${c.sem} sem resposta)`:''}</span><div class="t"><i style="width:${c.feitos/c.n*100}%"></i></div></div>
+  <p class="note" style="margin:10px 0 0">${eq?'Em cada item, marque a opção que melhor descreve a sala hoje, na visão da equipe. Não há resposta certa: isso ajuda a preparar a visita.':'Em cada item, marque a opção que você confirmou na visita. Depois registre a evidência e se a equipe disse a mesma coisa. Sem evidência vista, não marque acima de 1.'}${c.C.obrigatorias!==false?` Todas as perguntas são obrigatórias: se não tiver como responder, marque "${esc(c.C.semResposta||'Sem resposta')}".`:''}</p></div>
+ ${c.C.dimensoes.map((d,i)=>`<details class="dim"${aberta===i?' open':''} data-dim="${i}"><summary><span class="num">${i+1}</span><div><h2>${esc(d.n)}</h2><p>${esc(d.d)}</p></div><span class="sc">${(()=>{const f=d.itens.filter((_,j)=>!c.feito(c.itens.find(x=>x.k===`${i+1}.${j+1}`))).length;return mostrarFalta&&f?`<span class="tag" style="background:var(--z0);color:#fff">faltam ${f}</span>`:pct(eq?c.dims[i].e:c.dims[i].a)})()}</span></summary>
   ${d.itens.map(([t,ev,ops],j)=>{const k=`${i}.${j}`,r=atual.r[k]||{};
-   if(eq)return `<div class="item" data-k="${k}"><div class="q"><b>${i+1}.${j+1} ${esc(t)}</b></div><div class="lista" role="radiogroup" aria-label="Como a equipe vê">${ops.map((o,v)=>`<button type="button" role="radio" aria-checked="${r.e===v}" data-set="e" data-v="${v}"><span class="rd"></span><span><span class="n">${v}</span>${esc(o)}</span></button>`).join('')}</div></div>`;
+   const falta=mostrarFalta&&!(eq?(r.e!=null||r.ne):(r.a!=null||r.na)),SR=esc(c.C.semResposta||'Sem resposta');
+   const aviso=falta?'<p class="warn">Responda esta pergunta ou marque "'+SR+'".</p>':'';
+   if(eq)return `<div class="item${falta?' falta':''}" data-k="${k}"><div class="q"><b>${i+1}.${j+1} ${esc(t)}</b></div><div class="lista" role="radiogroup" aria-label="Como a equipe vê">${ops.map((o,v)=>`<button type="button" role="radio" aria-checked="${r.e===v}" data-set="e" data-v="${v}"><span class="rd"></span><span><span class="n">${v}</span>${esc(o)}</span></button>`).join('')}<button type="button" role="radio" class="sr" aria-checked="${!!r.ne}" data-set="ne" data-v="1"><span class="rd"></span><span>${SR}</span></button></div>${aviso}</div>`;
    const alerta=c.C.travaEvidencia!==false&&r.a>1&&r.v!=null&&r.v!==0;
-   return `<div class="item" data-k="${k}"><div class="q"><b>${i+1}.${j+1} ${esc(t)}</b><small>Evidência a verificar: ${esc(ev)}</small></div>
-   <div class="lista" role="radiogroup" aria-label="O que você confirmou">${ops.map((o,v)=>`<button type="button" role="radio" aria-checked="${r.a===v}" data-set="a" data-v="${v}"><span class="rd"></span><span><span class="n">${v}</span>${esc(o)}</span>${r.e===v&&r.a!==v?'<span class="tag eq">equipe disse</span>':''}</button>`).join('')}</div>
+   return `<div class="item${falta?' falta':''}" data-k="${k}"><div class="q"><b>${i+1}.${j+1} ${esc(t)}</b><small>Evidência a verificar: ${esc(ev)}</small></div>
+   <div class="lista" role="radiogroup" aria-label="O que você confirmou">${ops.map((o,v)=>`<button type="button" role="radio" aria-checked="${r.a===v}" data-set="a" data-v="${v}"><span class="rd"></span><span><span class="n">${v}</span>${esc(o)}</span>${r.e===v&&r.a!==v?'<span class="tag eq">equipe disse</span>':''}</button>`).join('')}<button type="button" role="radio" class="sr" aria-checked="${!!r.na}" data-set="na" data-v="1"><span class="rd"></span><span>${SR}</span></button></div>${aviso}
    ${r.a!=null?`<div class="lbl">Evidência</div><div class="seg" role="group" aria-label="Evidência">${c.C.evidencia.map((e,v)=>`<button type="button" data-set="v" data-v="${v}" aria-pressed="${r.v===v}">${esc(e)}</button>`).join('')}</div>${alerta?'<span class="warn">Nota acima de 1 sem evidência vista. Confira antes de seguir.</span>':''}
-   <div class="lbl">A equipe disse a mesma coisa?</div><div class="seg" role="group" aria-label="Visão da equipe"><button type="button" data-set="e" data-v="${r.a}" aria-pressed="${r.e===r.a}">Sim</button>${ops.map((o,v)=>v===r.a?'':`<button type="button" data-set="e" data-v="${v}" aria-pressed="${r.e===v}">Não, disse ${v}</button>`).join('')}</div>`:`<p class="dica">${r.e!=null?`A equipe disse ${r.e}. Marque o que você confirmou na visita.`:'Marque o que você confirmou na visita.'}</p>`}
+   <div class="lbl">A equipe disse a mesma coisa?</div><div class="seg" role="group" aria-label="Visão da equipe"><button type="button" data-set="e" data-v="${r.a}" aria-pressed="${r.e===r.a}">Sim</button>${ops.map((o,v)=>v===r.a?'':`<button type="button" data-set="e" data-v="${v}" aria-pressed="${r.e===v}">Não, disse ${v}</button>`).join('')}</div>`:r.na?'':`<p class="dica">${r.e!=null?`A equipe disse ${r.e}. Marque o que você confirmou na visita.`:'Marque o que você confirmou na visita.'}</p>`}
 </div>`}).join('')}</details>`).join('')}`},
 
 config(){
@@ -324,6 +330,8 @@ config(){
    <p class="note">A nota da sala é a média das dimensões ponderada pelo peso de cada uma (em Perguntas). Peso 1 em todas dá a média simples.</p></div>
   <div class="card"><h2 style="font-size:17px;margin-bottom:12px">Respostas</h2>
    <div class="grid">${E.escala.map((n,i)=>`<label class="f">Nome da nota ${i}${inp(`escala.${i}`,n)}</label>`).join('')}</div>
+   <div class="grid" style="margin-top:12px"><label class="f">Perguntas obrigatórias<select data-cfg="obrigatorias" data-bool="1"><option value="1"${E.obrigatorias!==false?' selected':''}>Sim: só envia com todas respondidas</option><option value="0"${E.obrigatorias===false?' selected':''}>Não: pode enviar com perguntas em branco</option></select></label>
+    <label class="f">Texto da opção para quem não tem como responder${inp('semResposta',E.semResposta||'Sem resposta')}</label></div>
    <div class="grid" style="margin-top:12px">${lista('evidencia','Opções de evidência')}${lista('funcoes','Função de quem avalia')}${lista('respondentes','Quem respondeu pela equipe')}</div>
    <p class="note">Cada item tem 4 opções, da nota 0 à nota 3: o texto delas fica em cada pergunta, abaixo. A primeira opção de evidência é a "vista", usada na regra da evidência.</p></div>
   <div class="bar" style="margin-top:20px"><h2 style="font-size:20px">Perguntas (${E.dimensoes.reduce((s,d)=>s+d.itens.length,0)} itens em ${E.dimensoes.length} dimensões)</h2><button class="btn" data-act="cfg-adddim">Adicionar dimensão</button></div>
@@ -338,7 +346,7 @@ config(){
    <p class="note">O formulário PDF segue a versão original. Se mudar as perguntas, o PDF precisa ser gerado de novo (ferramentas/gerar-pdf.mjs).</p></div>`},
 enviado(){const c=calc(atual),eq=ehEquipe(atual);
  return `<div class="card" style="max-width:680px"><h1 style="font-size:24px;margin-bottom:8px">${eq?'Autoavaliação enviada':'Avaliação enviada'}</h1>
-  <p>${esc(nome(atual))}, ${eq?'respondida':'visita'} em ${esc(br(atual.data))}. ${c.resp} de ${c.n} itens ${eq?'respondidos':'avaliados'}${c.g!=null?`, ${pct(c.g)} do esperado (${c.nivel?esc(c.nivel[0]):''})`:''}.</p>
+  <p>${esc(nome(atual))}, ${eq?'respondida':'visita'} em ${esc(br(atual.data))}. ${c.feitos} de ${c.n} perguntas respondidas${c.sem?` (${c.sem} marcadas como "${esc(c.C.semResposta||'Sem resposta')}", fora da nota)`:''}${c.g!=null?`, ${pct(c.g)} do esperado (${c.nivel?esc(c.nivel[0]):''})`:''}.</p>
   ${modo==='local'||semLista?'<p class="warn">Atenção: a lista do grupo não está ligada neste momento, então esta resposta ficou salva só neste aparelho. Avise a coordenação.</p>':''}<p class="note">${eq?'Obrigado! A coordenação já recebeu as respostas, e o avaliador vai encontrá-las na visita.':'A coordenação já recebeu a avaliação. Mostre o resultado à equipe e combine de 2 a 3 prioridades para o plano de ação.'}</p>
   <div class="acts">${eq?'':'<button class="btn p" data-a="resultado">Ver resultado com a equipe</button>'}<button class="btn" data-a="preencher">Corrigir respostas</button></div></div>`},
 pdf(){return `<div class="bar"><h1>Formulário PDF</h1></div>
@@ -386,12 +394,12 @@ function rodape(){const f=$('foot');
   if(aba==='config'&&cfgEd&&!precisaEntrar()){f.hidden=false;f.innerHTML=`<div><span class="note">${cfgSujo?'Alterações ainda não salvas':'Sem alterações'}</span><div class="acts"><button class="btn" data-act="cfg-desc"${cfgSujo?'':' disabled'}>Descartar alterações</button><button class="btn" data-act="cfg-padrao">Voltar ao original</button><button class="btn p" data-act="cfg-salvar"${cfgSujo&&!salvando?'':' disabled'}>${salvando?'Salvando...':'Salvar nova versão'}</button></div></div>`;return}
   if(aba!=='preencher'){f.hidden=true;return}
   const c=calc(atual);f.hidden=false;
-  f.innerHTML=`<div><span class="note">${c.resp} de ${c.n} itens | ${esc(nome(atual))}</span><div class="acts"><button class="btn" data-a="resultado">Ver resultado</button><button class="btn p" data-act="salvar"${atual.exemplo||salvando?' disabled':''}>${salvando?'Salvando...':atual.atualizadoEm?'Salvar alterações':ehEquipe(atual)?'Enviar autoavaliação':'Salvar avaliação'}</button></div></div>`}
+  f.innerHTML=`<div><span class="note">${c.feitos} de ${c.n} respondidas | ${esc(nome(atual))}</span><div class="acts"><button class="btn" data-a="resultado">Ver resultado</button><button class="btn p" data-act="salvar"${atual.exemplo||salvando?' disabled':''}>${salvando?'Salvando...':atual.atualizadoEm?'Salvar alterações':ehEquipe(atual)?'Enviar autoavaliação':'Salvar avaliação'}</button></div></div>`}
 function render(){const iso=viaLink&&['preencher','resultado','enviado'].includes(aba);$('nav').hidden=iso;$('nav').innerHTML=iso?'':ABAS.map(([k,n])=>`<button type="button" data-a="${k}"${k===aba?' aria-current="page"':''}>${n}</button>`).join('');$('main').innerHTML=(V[aba]||V.avaliacoes)();rodape();if(aba==='pdf')ligarPdf()}
 function go(a){
   if(a&&a.startsWith('convite-')){const r=a.slice(8),i=r.indexOf('-');abrirConvite(i<0?r:r.slice(0,i),i<0?'':r.slice(i+1));return}
   aba=ROTAS[a]||(ABAS.some(x=>x[0]===a)||a==='preencher'||a==='enviado'?a:'avaliacoes');if(viaLink&&!['preencher','resultado','enviado'].includes(aba)){viaLink=false;try{sessionStorage.removeItem('sds-vialink')}catch(e){}}render();window.scrollTo(0,0)}
-function linhas(a){const c=calc(a),out=[];c.itens.forEach(x=>out.push([a.id,a.salaId||'',a.regiao,a.sala,a.data,a.funcao,a.respondente,x.dim,x.k,x.t,x.a??'',x.e??'',x.v!=null?(cfgDe(a).evidencia[x.v]||''):''].map(v=>String(v).replace(/[;\n\r]/g,',')).join(';')));return out}
+function linhas(a){const c=calc(a),out=[];c.itens.forEach(x=>out.push([a.id,a.salaId||'',a.regiao,a.sala,a.data,a.funcao,a.respondente,x.dim,x.k,x.t,x.a??'',x.e??'',x.na?(cfgDe(a).semResposta||'Sem resposta'):x.v!=null?(cfgDe(a).evidencia[x.v]||''):''].map(v=>String(v).replace(/[;\n\r]/g,',')).join(';')));return out}
 const CAB='AvaliacaoID;SalaID;Região;Sala;Data;Função;Respondente;Dimensão;Item;Descrição;NotaAvaliador;NotaEquipe;Evidência';
 const csvTodas=()=>[CAB,...avaliacoesSo().flatMap(linhas)].join('\n');
 function copiar(t,ok){try{navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast('O navegador bloqueou a cópia. Selecione o texto e copie.'))}catch(e){toast('O navegador bloqueou a cópia.')}}
@@ -402,7 +410,7 @@ const arq=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w
 async function baixar(nomeArq,data,ok){if(!dl){if(modo==='claude')return;const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=nomeArq;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(ok);return}try{await dl.save({filename:nomeArq,data});toast(ok)}catch(e){toast(e&&e.code==='declined'?'Download cancelado.':e&&e.code==='rate_limited'?'Aguarde um instante e tente de novo.':'Não foi possível baixar aqui. Use o botão de copiar.')}}
 
 // Armazenamento: claude.ai (db), planilha Google (Apps Script) ou este navegador
-async function api(corpo){const r=await fetch(PLAN,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...corpo,chave:acesso.chave})});const j=await r.json();if(!j.ok)throw {code:j.erro||'erro'};return j}
+async function api(corpo){const r=await fetch(PLAN,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...corpo,chave:acesso.chave,usuario:acesso.nome})});const j=await r.json();if(!j.ok)throw {code:j.erro||'erro'};return j}
 function resumoPlan(a){const c=calc(a);return{nota:c.g==null?'':Math.round(c.g),nivel:c.nivel?c.nivel[0]:'',itens:c.resp}}
 const LOCAL={convites:'sds-convites',salas:'sds-salas',instrumento:'sds-instrumento'};
 async function gravarCol(col,doc){
@@ -428,12 +436,16 @@ async function salvar(){
   if(atual.exemplo){toast('O exemplo não é salvo. Use "Nova avaliação".');return}
   if(!atual.salaId){toast('Escolha a sala avaliada antes de salvar.');window.scrollTo(0,0);return}
   if(!atual.data){toast('Informe a data antes de salvar.');window.scrollTo(0,0);return}
+  {const c=calc(atual),faltam=c.itens.filter(x=>!c.feito(x));
+   if(c.C.obrigatorias!==false&&faltam.length){mostrarFalta=true;aberta=Number(faltam[0].k.split('.')[0])-1;render();
+    const el=document.querySelector(`.item[data-k="${aberta}.${Number(faltam[0].k.split('.')[1])-1}"]`);if(el)el.scrollIntoView({block:'center'});
+    toast(`Falta${faltam.length>1?'m':''} ${faltam.length} pergunta${faltam.length>1?'s':''}. Responda ou marque "${c.C.semResposta||'Sem resposta'}".`);return}}
   if(modo==='planilha'&&!atual.conviteId&&(!acesso.chave||!acesso.nome)){toast('Entre na lista (nome e chave da equipe) para salvar.');location.hash='avaliacoes';return}
   const agora=new Date().toISOString(),novo=!atual.atualizadoEm,por=uid||atual.avaliador||'';
   const doc=limpa(atual);doc.atualizadoEm=agora;doc.atualizadoPor=por;if(novo){doc.criadoEm=agora;doc.criadoPor=por}
   doc.historico=[...(atual.historico||[]),{em:agora,por,acao:novo?(atual.conviteId?'enviada pelo link':atual.origem==='pdf'?'criada a partir do PDF':'criada'):'editada'}].slice(-30);
   if(semLista||modo==='local'){salvarLocal(doc);atual=doc;rasc();if(viaLink){location.hash='enviado';toast('Salva neste navegador.');return}render();toast(modo==='local'?'Salva neste navegador.':'Salva neste navegador (sem acesso à lista compartilhada).');return}
-  salvando=true;rodape();
+  salvando=true;mostrarFalta=false;rodape();
   try{await gravar(doc);if(doc.conviteId){const env=store.get('sds-enviadas',[])||[];if(!env.includes(doc.id)){env.push(doc.id);store.set('sds-enviadas',env)}}atual=doc;rasc();toast(ehEquipe(doc)?'Autoavaliação enviada. Obrigado!':novo?'Avaliação salva na lista':'Alterações salvas');if(viaLink){salvando=false;location.hash='enviado';return}}
   catch(e){toast(e&&e.code==='chave'?'Chave ou link sem permissão. Peça um link novo à coordenação.':e&&e.code==='invalid_argument'?'Você não tem permissão para salvar nesta lista. Peça acesso de Colaborador a quem compartilhou.':e&&e.code==='quota_exceeded'?'A lista está cheia. Exclua avaliações antigas.':'Não foi possível salvar agora. Tente de novo.')}
   salvando=false;render()}
@@ -494,7 +506,7 @@ function prepararConvite(c,auto){
   const a=vazio();Object.assign(a,{conviteInfo:{prazo:c.prazo,para:c.para},tipo:c.tipo==='equipe'?'autoavaliacao':'avaliacao',conviteId:c.id,salaId:c.salaId,sala:s.nome,regiao:s.regiao,avaliador:c.para||''});
   if(c.tipo!=='equipe'){const eq0=auto||todas().filter(x=>ehEquipe(x)&&x.salaId===c.salaId&&x.data>=somaDias(hoje(),-90)).sort((x,y)=>(y.data||'').localeCompare(x.data||''))[0];
     const eq=eq0&&(eq0.versao||'base')===a.versao?eq0:null;if(eq){Object.entries(eq.r||{}).forEach(([k,v])=>{if(v&&v.e!=null)a.r[k]={e:v.e}});a.daEquipe=eq.data}}
-  atual=a;conviteAtivo=c;viaLink=true;try{sessionStorage.setItem('sds-vialink',c.id)}catch(e){}rasc();location.hash='preencher'}
+  atual=a;conviteAtivo=c;viaLink=true;mostrarFalta=false;try{sessionStorage.setItem('sds-vialink',c.id)}catch(e){}rasc();location.hash='preencher'}
 async function abrirConvite(id,hex){
   aba='preencher';$('main').innerHTML='<div class="card"><p class="note">Abrindo o link de avaliação...</p></div>';
   const tenta=async(n)=>{
@@ -526,11 +538,13 @@ function ligarPdf(){const inp=$('arq'),dr=$('drop');if(!inp)return;
   dr.addEventListener('dragover',e=>{e.preventDefault();dr.classList.add('over')});dr.addEventListener('dragleave',()=>dr.classList.remove('over'));
   dr.addEventListener('drop',e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)lerPdf(f)})}
 
-function abrir(id,destino){const a=todas().find(x=>x.id===id);if(!a)return;atual=JSON.parse(JSON.stringify(a));conviteAtivo=null;viaLink=false;try{sessionStorage.removeItem('sds-vialink')}catch(e){}rasc();if(location.hash==='#'+destino)go(destino);else location.hash=destino}
+function abrir(id,destino){const a=todas().find(x=>x.id===id);if(!a)return;atual=JSON.parse(JSON.stringify(a));conviteAtivo=null;viaLink=false;mostrarFalta=false;try{sessionStorage.removeItem('sds-vialink')}catch(e){}rasc();if(location.hash==='#'+destino)go(destino);else location.hash=destino}
 document.addEventListener('click',e=>{
   const nav=e.target.closest('[data-a]');if(nav&&!nav.closest('.item')){location.hash=nav.dataset.a;return}
   const b=e.target.closest('button');if(!b)return;const it=b.closest('.item');
-  if(it&&b.dataset.set){const k=it.dataset.k,c=b.dataset.set,v=Number(b.dataset.v);atual.r[k]=atual.r[k]||{};if(atual.r[k][c]===v)delete atual.r[k][c];else{atual.r[k][c]=v;if(c==='a'&&atual.r[k].e==null)atual.r[k].e=v}
+  if(it&&b.dataset.set){const k=it.dataset.k,c=b.dataset.set,v=Number(b.dataset.v);atual.r[k]=atual.r[k]||{};const rr=atual.r[k];
+    if(c==='na'||c==='ne'){if(rr[c])delete rr[c];else{rr[c]=true;if(c==='na'){delete rr.a;delete rr.v}else delete rr.e}aberta=Number(k.split('.')[0]);rasc();const y=window.scrollY;render();window.scrollTo(0,y);return}
+    if(c==='a')delete rr.na;if(c==='e'&&ehEquipe(atual))delete rr.ne;if(atual.r[k][c]===v)delete atual.r[k][c];else{atual.r[k][c]=v;if(c==='a'&&atual.r[k].e==null)atual.r[k].e=v}
     aberta=Number(k.split('.')[0]);rasc();const y=window.scrollY;render();window.scrollTo(0,y);return}
   const act=b.dataset.act,id=b.dataset.id;
   if(act==='salvar')salvar();
